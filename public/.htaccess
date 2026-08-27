@@ -1,0 +1,100 @@
+# Apache Configuration — Aadeo Vibes
+# Place this in the web root: domains/aadeo.digitalrubix.site/public_html/
+
+# ──────────────────────────────────────────
+# Security Headers
+# ──────────────────────────────────────────
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
+# ──────────────────────────────────────────
+# URL Rewriting (Front Controller Pattern)
+# ──────────────────────────────────────────
+<IfModule mod_rewrite.c>
+    Options -MultiViews
+    RewriteEngine On
+    RewriteBase /
+
+    # Allow direct access to existing files and directories
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Route everything else to index.php
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
+
+# ──────────────────────────────────────────
+# PHP Configuration
+# ──────────────────────────────────────────
+<IfModule mod_php.c>
+    php_flag display_errors Off
+    php_flag log_errors On
+    php_value error_log ../storage/logs/php_error.log
+    php_value upload_max_filesize 10M
+    php_value post_max_size 12M
+    php_value max_execution_time 60
+    php_value memory_limit 256M
+</IfModule>
+
+# ──────────────────────────────────────────
+# Deny Access to Sensitive Files
+# ──────────────────────────────────────────
+<FilesMatch "^\.env">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<FilesMatch "\.(md|sql|log|json|lock|yaml|yml|ini|sh|bat)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Block access to hidden directories
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# ──────────────────────────────────────────
+# Directory Protection
+# ──────────────────────────────────────────
+Options -Indexes
+
+# ──────────────────────────────────────────
+# MIME Types
+# ──────────────────────────────────────────
+<IfModule mod_mime.c>
+    AddType image/webp .webp
+    AddType image/avif .avif
+    AddType application/font-woff2 .woff2
+</IfModule>
+
+# ──────────────────────────────────────────
+# Browser Caching
+# ──────────────────────────────────────────
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/png  "access plus 1 month"
+    ExpiresByType image/gif  "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType text/css   "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType application/font-woff2 "access plus 1 year"
+</IfModule>
+
+# ──────────────────────────────────────────
+# Compression
+# ──────────────────────────────────────────
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css
+    AddOutputFilterByType DEFLATE application/javascript application/json
+    AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>

@@ -1,0 +1,151 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * Admin routes
+ *
+ * @var \AadeoVibes\App\Core\Router $router
+ */
+
+use AadeoVibes\App\Controllers\Admin\DashboardController;
+use AadeoVibes\App\Controllers\Admin\ProductController;
+use AadeoVibes\App\Controllers\Admin\CategoryController;
+use AadeoVibes\App\Controllers\Admin\BrandController;
+use AadeoVibes\App\Controllers\Admin\OrderController;
+use AadeoVibes\App\Controllers\Admin\CustomerController;
+use AadeoVibes\App\Controllers\Admin\InventoryController;
+use AadeoVibes\App\Controllers\Admin\CouponController;
+use AadeoVibes\App\Controllers\Admin\ReviewController;
+use AadeoVibes\App\Controllers\Admin\ReturnController;
+use AadeoVibes\App\Controllers\Admin\ShippingController;
+use AadeoVibes\App\Controllers\Admin\ReportController;
+use AadeoVibes\App\Controllers\Admin\SettingsController;
+use AadeoVibes\App\Controllers\Admin\StaffController;
+use AadeoVibes\App\Controllers\Admin\MediaController;
+use AadeoVibes\App\Controllers\Admin\AuditController;
+
+// ──────────────────────────────────────────
+// Admin Dashboard
+// ──────────────────────────────────────────
+$router->get('/admin',           DashboardController::class . '@index');
+$router->get('/admin/dashboard', DashboardController::class . '@index');
+$router->get('/admin/api/dashboard/stats', DashboardController::class . '@stats');
+
+// ──────────────────────────────────────────
+// Admin Products
+// ──────────────────────────────────────────
+$router->get('/admin/products',               ProductController::class . '@index');
+$router->get('/admin/products/create',        ProductController::class . '@create');
+$router->post('/admin/products/create',       ProductController::class . '@store');
+$router->get('/admin/products/{id}/edit',     ProductController::class . '@edit');
+$router->post('/admin/products/{id}/edit',    ProductController::class . '@update');
+$router->post('/admin/products/{id}/delete',  ProductController::class . '@delete');
+$router->post('/admin/products/{id}/status',  ProductController::class . '@updateStatus');
+$router->post('/admin/products/{id}/images',  ProductController::class . '@uploadImages');
+$router->post('/admin/products/bulk',         ProductController::class . '@bulk');
+
+// ──────────────────────────────────────────
+// Admin Categories
+// ──────────────────────────────────────────
+$router->get('/admin/categories',            CategoryController::class . '@index');
+$router->post('/admin/categories',           CategoryController::class . '@store');
+$router->post('/admin/categories/{id}/edit', CategoryController::class . '@update');
+$router->post('/admin/categories/{id}/delete', CategoryController::class . '@delete');
+
+// ──────────────────────────────────────────
+// Admin Brands
+// ──────────────────────────────────────────
+$router->get('/admin/brands',              BrandController::class . '@index');
+$router->post('/admin/brands',             BrandController::class . '@store');
+$router->post('/admin/brands/{id}/edit',   BrandController::class . '@update');
+$router->post('/admin/brands/{id}/delete', BrandController::class . '@delete');
+
+// ──────────────────────────────────────────
+// Admin Orders
+// ──────────────────────────────────────────
+$router->get('/admin/orders',                  OrderController::class . '@index');
+$router->get('/admin/orders/{id}',             OrderController::class . '@show');
+$router->post('/admin/orders/{id}/status',     OrderController::class . '@updateStatus');
+$router->post('/admin/orders/{id}/shipment',   OrderController::class . '@updateShipment');
+
+// ──────────────────────────────────────────
+// Admin Customers
+// ──────────────────────────────────────────
+$router->get('/admin/customers',         CustomerController::class . '@index');
+$router->get('/admin/customers/{id}',    CustomerController::class . '@show');
+$router->post('/admin/customers/{id}/status', CustomerController::class . '@updateStatus');
+
+// ──────────────────────────────────────────
+// Admin Inventory
+// ──────────────────────────────────────────
+$router->get('/admin/inventory',              InventoryController::class . '@index');
+$router->post('/admin/api/inventory/adjust',  InventoryController::class . '@adjust');
+$router->get('/admin/inventory/low-stock',    InventoryController::class . '@lowStock');
+$router->get('/admin/inventory/transactions/{variantId}', InventoryController::class . '@transactions');
+
+// ──────────────────────────────────────────
+// Admin Coupons
+// ──────────────────────────────────────────
+$router->get('/admin/coupons',             CouponController::class . '@index');
+$router->get('/admin/coupons/create',      CouponController::class . '@create');
+$router->post('/admin/coupons',            CouponController::class . '@store');
+$router->post('/admin/coupons/{id}/edit',  CouponController::class . '@update');
+$router->post('/admin/coupons/{id}/delete', CouponController::class . '@delete');
+
+// ──────────────────────────────────────────
+// Admin Reviews
+// ──────────────────────────────────────────
+$router->get('/admin/reviews',              ReviewController::class . '@index');
+$router->post('/admin/reviews/{id}/approve', ReviewController::class . '@approve');
+$router->post('/admin/reviews/{id}/reject',  ReviewController::class . '@reject');
+
+// ──────────────────────────────────────────
+// Admin Returns
+// ──────────────────────────────────────────
+$router->get('/admin/returns',               ReturnController::class . '@index');
+$router->get('/admin/returns/{id}',          ReturnController::class . '@show');
+$router->post('/admin/returns/{id}/status',  ReturnController::class . '@updateStatus');
+
+// ──────────────────────────────────────────
+// Admin Shipping
+// ──────────────────────────────────────────
+$router->get('/admin/shipping',            ShippingController::class . '@index');
+$router->post('/admin/shipping',           ShippingController::class . '@store');
+$router->post('/admin/shipping/{id}/edit', ShippingController::class . '@update');
+
+// ──────────────────────────────────────────
+// Admin Reports
+// ──────────────────────────────────────────
+$router->get('/admin/reports',              ReportController::class . '@index');
+$router->get('/admin/api/reports/revenue',  ReportController::class . '@revenue');
+$router->get('/admin/api/reports/orders',   ReportController::class . '@orders');
+$router->get('/admin/api/reports/products', ReportController::class . '@topProducts');
+$router->get('/admin/reports/export',       ReportController::class . '@export');
+
+// ──────────────────────────────────────────
+// Admin Settings
+// ──────────────────────────────────────────
+$router->get('/admin/settings',        SettingsController::class . '@index');
+$router->post('/admin/settings',       SettingsController::class . '@update');
+
+// ──────────────────────────────────────────
+// Admin Staff / Roles
+// ──────────────────────────────────────────
+$router->get('/admin/staff',             StaffController::class . '@index');
+$router->post('/admin/staff',            StaffController::class . '@store');
+$router->post('/admin/staff/{id}/edit',  StaffController::class . '@update');
+$router->post('/admin/staff/{id}/delete', StaffController::class . '@delete');
+$router->get('/admin/roles',             StaffController::class . '@roles');
+$router->post('/admin/roles/{id}/permissions', StaffController::class . '@updatePermissions');
+
+// ──────────────────────────────────────────
+// Admin Media
+// ──────────────────────────────────────────
+$router->get('/admin/media',         MediaController::class . '@index');
+$router->post('/admin/media/upload', MediaController::class . '@upload');
+$router->post('/admin/media/{id}/delete', MediaController::class . '@delete');
+
+// ──────────────────────────────────────────
+// Admin Audit Logs
+// ──────────────────────────────────────────
+$router->get('/admin/audit-logs', AuditController::class . '@index');
