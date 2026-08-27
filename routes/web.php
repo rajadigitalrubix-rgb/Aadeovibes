@@ -14,6 +14,7 @@ use AadeoVibes\App\Controllers\Customer\AccountController;
 use AadeoVibes\App\Controllers\Customer\AuthController;
 use AadeoVibes\App\Controllers\Customer\WishlistController;
 use AadeoVibes\App\Controllers\Customer\CheckoutController;
+use AadeoVibes\App\Controllers\Customer\OrderController;
 // Add other controllers as needed
 
 // ──────────────────────────────────────────
@@ -66,5 +67,9 @@ $router->get('/checkout/success/{order}', CheckoutController::class . '@success'
 // Account
 // ──────────────────────────────────────────
 $router->get('/account',             AccountController::class . '@index');
+$router->get('/account/orders',              OrderController::class . '@index');
+$router->get('/account/orders/{id}',         OrderController::class . '@show');
+$router->post('/account/orders/{id}/cancel', OrderController::class . '@cancel');
+
 $router->get('/account/profile',     AccountController::class . '@profile');
 $router->post('/account/profile',    AccountController::class . '@updateProfile');
