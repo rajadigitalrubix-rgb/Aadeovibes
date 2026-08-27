@@ -67,8 +67,18 @@ class HomeController extends BaseController
         $pageTitle       = 'Aadeo Vibes — Premium Fashion Store India';
         $pageDescription = 'Shop premium clothing, ethnic wear, western fashion and accessories at Aadeo Vibes. Free shipping above ₹999.';
 
+        // Fetch sliders
+        $sliders = $this->db->fetchAll('SELECT * FROM hero_sliders WHERE is_active = 1 ORDER BY sort_order ASC');
+
+        // Fetch homepage settings
+        $settingsRaw = $this->db->fetchAll("SELECT setting_key, setting_value FROM settings WHERE setting_key LIKE 'home_%'");
+        $homeSettings = [];
+        foreach ($settingsRaw as $row) {
+            $homeSettings[$row['setting_key']] = $row['setting_value'];
+        }
+
         $this->render('customer/home/index', compact(
-            'featured', 'newArrivals', 'bestSellers', 'categories', 'pageTitle', 'pageDescription'
+            'featured', 'newArrivals', 'bestSellers', 'categories', 'sliders', 'homeSettings', 'pageTitle', 'pageDescription'
         ));
     }
 }

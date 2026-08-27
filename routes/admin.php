@@ -23,6 +23,18 @@ use AadeoVibes\App\Controllers\Admin\SettingsController;
 use AadeoVibes\App\Controllers\Admin\StaffController;
 use AadeoVibes\App\Controllers\Admin\MediaController;
 use AadeoVibes\App\Controllers\Admin\AuditController;
+use AadeoVibes\App\Controllers\Admin\AdminAuthController;
+
+// ──────────────────────────────────────────
+// Admin Auth
+// ──────────────────────────────────────────
+$router->get('/admin/login',             AdminAuthController::class . '@showLogin');
+$router->post('/admin/login',            AdminAuthController::class . '@login');
+$router->post('/admin/logout',           AdminAuthController::class . '@logout');
+$router->get('/admin/forgot-password',   AdminAuthController::class . '@showForgotPassword');
+$router->post('/admin/forgot-password',  AdminAuthController::class . '@sendResetLink');
+$router->get('/admin/reset-password/{token}',  AdminAuthController::class . '@showResetPassword');
+$router->post('/admin/reset-password/{token}', AdminAuthController::class . '@resetPassword');
 
 // ──────────────────────────────────────────
 // Admin Dashboard
@@ -132,6 +144,10 @@ $router->get('/admin/reports/export',       ReportController::class . '@export')
 $router->get('/admin/settings',        SettingsController::class . '@index');
 $router->post('/admin/settings',       SettingsController::class . '@update');
 
+use AadeoVibes\App\Controllers\Admin\HomepageSettingsController;
+$router->get('/admin/homepage-settings', HomepageSettingsController::class . '@index');
+$router->post('/admin/homepage-settings', HomepageSettingsController::class . '@update');
+
 // ──────────────────────────────────────────
 // Admin Staff / Roles
 // ──────────────────────────────────────────
@@ -153,3 +169,14 @@ $router->post('/admin/media/{id}/delete', MediaController::class . '@delete');
 // Admin Audit Logs
 // ──────────────────────────────────────────
 $router->get('/admin/audit-logs', AuditController::class . '@index');
+
+// ──────────────────────────────────────────
+// Admin Sliders
+// ──────────────────────────────────────────
+use AadeoVibes\App\Controllers\Admin\SliderController;
+$router->get('/admin/sliders',             SliderController::class . '@index');
+$router->get('/admin/sliders/create',      SliderController::class . '@create');
+$router->post('/admin/sliders/store',      SliderController::class . '@store');
+$router->get('/admin/sliders/edit/{id}',   SliderController::class . '@edit');
+$router->post('/admin/sliders/update/{id}',SliderController::class . '@update');
+$router->post('/admin/sliders/delete/{id}',SliderController::class . '@delete');

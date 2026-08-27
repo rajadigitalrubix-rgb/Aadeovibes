@@ -6,13 +6,13 @@
 </main><!-- /#main-content -->
 
 <!-- Site Footer -->
-<footer class="site-footer" role="contentinfo">
+<footer class="site-footer" role="contentinfo" style="background-color: #163E3E; color: #F8F6F3;">
     <div class="container">
         <div class="site-footer__grid">
 
             <!-- Brand Column -->
             <div class="footer-brand">
-                <div class="footer-brand__logo">Aadeo <span>Vibes</span></div>
+                <div class="footer-brand__logo" style="color: #F8F6F3;">Aadeo <span>Vibes</span></div>
                 <p class="footer-brand__desc">
                     Premium fashion for every occasion. Discover curated collections that blend style,
                     comfort, and quality at prices you'll love.
@@ -107,6 +107,19 @@
     });
     </script>
 <?php endif; ?>
+
+<style>
+.site-footer a, 
+.site-footer .footer-col__title,
+.site-footer .site-footer__title,
+.site-footer .footer-brand__desc,
+.site-footer p {
+    color: #F8F6F3 !important;
+}
+.site-footer a:hover {
+    color: #f0d080 !important; /* Gold hover */
+}
+</style>
 
 </body>
 </html>
