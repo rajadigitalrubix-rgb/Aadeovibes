@@ -55,13 +55,13 @@ if ($isProduction) {
 // ──────────────────────────────────────────
 spl_autoload_register(function (string $class): void {
     // Namespace: AadeoVibes\App\Controllers\... → app/Controllers/...
-    $prefix = 'AadeoVibes\\';
+    $prefix = 'AadeoVibes\\App\\';
     if (!str_starts_with($class, $prefix)) {
         return;
     }
 
     $relative = substr($class, strlen($prefix));
-    $file = ROOT_PATH . '/' . str_replace('\\', '/', $relative) . '.php';
+    $file = ROOT_PATH . '/app/' . str_replace('\\', '/', $relative) . '.php';
 
     if (file_exists($file)) {
         require_once $file;
