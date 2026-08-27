@@ -13,7 +13,8 @@ use AadeoVibes\App\Controllers\Customer\CartController;
 use AadeoVibes\App\Controllers\Customer\AccountController;
 use AadeoVibes\App\Controllers\Customer\AuthController;
 use AadeoVibes\App\Controllers\Customer\WishlistController;
-// Add other controllers as needed (CheckoutController, etc.)
+use AadeoVibes\App\Controllers\Customer\CheckoutController;
+// Add other controllers as needed
 
 // ──────────────────────────────────────────
 // Homepage
@@ -53,6 +54,13 @@ $router->get('/cart/remove/{cartKey}', CartController::class . '@remove');
 // Wishlist
 // ──────────────────────────────────────────
 $router->get('/wishlist',            WishlistController::class . '@index');
+
+// ──────────────────────────────────────────
+// Checkout
+// ──────────────────────────────────────────
+$router->get('/checkout',            CheckoutController::class . '@index');
+$router->post('/checkout',           CheckoutController::class . '@process');
+$router->get('/checkout/success/{order}', CheckoutController::class . '@success');
 
 // ──────────────────────────────────────────
 // Account
