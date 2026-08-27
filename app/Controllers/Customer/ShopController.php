@@ -1,0 +1,138 @@
+<?php
+declare(strict_types=1);
+
+namespace AadeoVibes\App\Controllers\Customer;
+
+use AadeoVibes\App\Core\BaseController;
+
+/**
+ * ShopController
+ * Handles public-facing product catalog, categories, search, and product details.
+ */
+class ShopController extends BaseController
+{
+    public function index(): void
+    {
+        $page = max(1, (int)($_GET['page'] ?? 1));
+        $limit = 16;
+        $offset = ($page - 1) * $limit;
+
+        // Fetch products
+        $products = $this->db->fetchAll(
+            "SELECT p.*, c.name as category_name, b.name as brand_name 
+             FROM products p
+             LEFT JOIN categories c ON p.category_id = c.id
+             LEFT JOIN brands b ON p.brand_id = b.id
+             WHERE p.is_active = 1
+             ORDER BY p.created_at DESC
+             LIMIT $limit OFFSET $offset"
+        );
+
+        $totalProducts = $this->db->fetchOne("SELECT COUNT(id) as cnt FROM products WHERE is_active = 1")['cnt'] ?? 0;
+        $totalPages = ceil($totalProducts / $limit);
+
+        // Fetch categories for sidebar filter
+        $categories = $this->db->fetchAll("SELECT * FROM categories WHERE is_active = 1 AND parent_id IS NULL ORDER BY name");
+
+        $pageTitle = 'Shop All Products';
+        $this->render('customer/shop/index', compact('pageTitle', 'products', 'categories', 'page', 'totalPages'));
+    }
+
+    public function category(string $slug): void
+    {
+        $category = $this->db->fetchOne("SELECT * FROM categories WHERE slug = ? AND is_active = 1", [$slug]);
+        if (!$category) {
+            $this->redirect('/404');
+        }
+
+        $page = max(1, (int)($_GET['page'] ?? 1));
+        $limit = 16;
+        $offset = ($page - 1) * $limit;
+
+        $products = $this->db->fetchAll(
+            "SELECT p.*, c.name as category_name, b.name as brand_name 
+             FROM products p
+             LEFT JOIN categories c ON p.category_id = c.id
+             LEFT JOIN brands b ON p.brand_id = b.id
+             WHERE p.is_active = 1 AND p.category_id = ?
+             ORDER BY p.created_at DESC
+             LIMIT $limit OFFSET $offset",
+            [$category['id']]
+        );
+
+        $totalProducts = $this->db->fetchOne("SELECT COUNT(id) as cnt FROM products WHERE is_active = 1 AND category_id = ?", [$category['id']])['cnt'] ?? 0;
+        $totalPages = ceil($totalProducts / $limit);
+
+        $categories = $this->db->fetchAll("SELECT * FROM categories WHERE is_active = 1 AND parent_id IS NULL ORDER BY name");
+
+        $pageTitle = $category['name'];
+        $this->render('customer/shop/index', compact('pageTitle', 'products', 'categories', 'page', 'totalPages', 'category'));
+    }
+
+    public function search(): void
+    {
+        $query = trim($_GET['q'] ?? '');
+        
+        $page = max(1, (int)($_GET['page'] ?? 1));
+        $limit = 16;
+        $offset = ($page - 1) * $limit;
+
+        if ($query) {
+            $likeQuery = '%' . $query . '%';
+            $products = $this->db->fetchAll(
+                "SELECT p.*, c.name as category_name, b.name as brand_name 
+                 FROM products p
+                 LEFT JOIN categories c ON p.category_id = c.id
+                 LEFT JOIN brands b ON p.brand_id = b.id
+                 WHERE p.is_active = 1 AND (p.name LIKE ? OR p.description LIKE ? OR p.sku LIKE ?)
+                 ORDER BY p.created_at DESC
+                 LIMIT $limit OFFSET $offset",
+                [$likeQuery, $likeQuery, $likeQuery]
+            );
+            $totalProducts = $this->db->fetchOne(
+                "SELECT COUNT(id) as cnt FROM products WHERE is_active = 1 AND (name LIKE ? OR description LIKE ? OR sku LIKE ?)", 
+                [$likeQuery, $likeQuery, $likeQuery]
+            )['cnt'] ?? 0;
+        } else {
+            $products = [];
+            $totalProducts = 0;
+        }
+
+        $totalPages = ceil($totalProducts / $limit);
+        $categories = $this->db->fetchAll("SELECT * FROM categories WHERE is_active = 1 AND parent_id IS NULL ORDER BY name");
+
+        $pageTitle = 'Search Results for "' . htmlspecialchars($query) . '"';
+        $this->render('customer/shop/index', compact('pageTitle', 'products', 'categories', 'page', 'totalPages', 'query'));
+    }
+
+    public function show(string $slug): void
+    {
+        $product = $this->db->fetchOne(
+            "SELECT p.*, c.name as category_name, c.slug as category_slug, b.name as brand_name 
+             FROM products p
+             LEFT JOIN categories c ON p.category_id = c.id
+             LEFT JOIN brands b ON p.brand_id = b.id
+             WHERE p.slug = ? AND p.is_active = 1",
+            [$slug]
+        );
+
+        if (!$product) {
+            $this->redirect('/404');
+        }
+
+        // Fetch variants
+        $variants = $this->db->fetchAll("SELECT * FROM product_variants WHERE product_id = ?", [$product['id']]);
+        
+        // Fetch images
+        $images = $this->db->fetchAll("SELECT * FROM product_images WHERE product_id = ? ORDER BY sort_order ASC", [$product['id']]);
+
+        // Fetch related products
+        $relatedProducts = $this->db->fetchAll(
+            "SELECT * FROM products WHERE category_id = ? AND id != ? AND is_active = 1 LIMIT 4",
+            [$product['category_id'], $product['id']]
+        );
+
+        $pageTitle = $product['name'];
+        $this->render('customer/shop/show', compact('pageTitle', 'product', 'variants', 'images', 'relatedProducts'));
+    }
+}

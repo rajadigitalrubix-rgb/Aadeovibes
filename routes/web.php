@@ -8,16 +8,12 @@ declare(strict_types=1);
  */
 
 use AadeoVibes\App\Controllers\Customer\HomeController;
-use AadeoVibes\App\Controllers\Customer\ProductController;
-use AadeoVibes\App\Controllers\Customer\CategoryController;
-use AadeoVibes\App\Controllers\Customer\SearchController;
+use AadeoVibes\App\Controllers\Customer\ShopController;
 use AadeoVibes\App\Controllers\Customer\CartController;
-use AadeoVibes\App\Controllers\Customer\CheckoutController;
-use AadeoVibes\App\Controllers\Customer\OrderController;
-use AadeoVibes\App\Controllers\Customer\WishlistController;
 use AadeoVibes\App\Controllers\Customer\AccountController;
 use AadeoVibes\App\Controllers\Customer\AuthController;
-use AadeoVibes\App\Controllers\Customer\ReviewController;
+use AadeoVibes\App\Controllers\Customer\WishlistController;
+// Add other controllers as needed (CheckoutController, etc.)
 
 // ──────────────────────────────────────────
 // Homepage
@@ -38,73 +34,29 @@ $router->get('/reset-password/{token}',  AuthController::class . '@showResetPass
 $router->post('/reset-password/{token}', AuthController::class . '@resetPassword');
 
 // ──────────────────────────────────────────
-// Products
+// Shop / Catalog
 // ──────────────────────────────────────────
-$router->get('/products',            ProductController::class . '@index');
-$router->get('/products/{slug}',     ProductController::class . '@show');
-
-// ──────────────────────────────────────────
-// Categories
-// ──────────────────────────────────────────
-$router->get('/category/{slug}',       CategoryController::class . '@show');
-$router->get('/category/{slug}/{sub}', CategoryController::class . '@showSub');
-
-// ──────────────────────────────────────────
-// Search
-// ──────────────────────────────────────────
-$router->get('/search',          SearchController::class . '@index');
-$router->get('/api/search',      SearchController::class . '@apiSearch');
-$router->get('/api/search/suggest', SearchController::class . '@suggest');
+$router->get('/shop',                ShopController::class . '@index');
+$router->get('/product/{slug}',      ShopController::class . '@show');
+$router->get('/category/{slug}',     ShopController::class . '@category');
+$router->get('/search',              ShopController::class . '@search');
 
 // ──────────────────────────────────────────
 // Cart
 // ──────────────────────────────────────────
-$router->get('/cart',             CartController::class . '@index');
-$router->post('/api/cart/add',    CartController::class . '@add');
-$router->put('/api/cart/update',  CartController::class . '@update');
-$router->delete('/api/cart/remove', CartController::class . '@remove');
-$router->post('/api/cart/coupon', CartController::class . '@applyCoupon');
+$router->get('/cart',                CartController::class . '@index');
+$router->post('/cart/add',           CartController::class . '@add');
+$router->post('/cart/update',        CartController::class . '@update');
+$router->get('/cart/remove/{cartKey}', CartController::class . '@remove');
 
 // ──────────────────────────────────────────
 // Wishlist
 // ──────────────────────────────────────────
-$router->post('/api/wishlist/toggle', WishlistController::class . '@toggle');
-$router->get('/wishlist',             WishlistController::class . '@index');
-
-// ──────────────────────────────────────────
-// Checkout
-// ──────────────────────────────────────────
-$router->get('/checkout',         CheckoutController::class . '@index');
-$router->post('/checkout',        CheckoutController::class . '@process');
-$router->get('/checkout/success/{order}', CheckoutController::class . '@success');
-
-// ──────────────────────────────────────────
-// Orders (customer)
-// ──────────────────────────────────────────
-$router->get('/account/orders',              OrderController::class . '@index');
-$router->get('/account/orders/{id}',         OrderController::class . '@show');
-$router->post('/account/orders/{id}/cancel', OrderController::class . '@cancel');
-$router->post('/account/orders/{id}/return', OrderController::class . '@returnRequest');
+$router->get('/wishlist',            WishlistController::class . '@index');
 
 // ──────────────────────────────────────────
 // Account
 // ──────────────────────────────────────────
-$router->get('/account',                 AccountController::class . '@dashboard');
-$router->get('/account/profile',         AccountController::class . '@profile');
-$router->post('/account/profile',        AccountController::class . '@updateProfile');
-$router->get('/account/addresses',       AccountController::class . '@addresses');
-$router->post('/account/addresses',      AccountController::class . '@addAddress');
-$router->delete('/account/addresses/{id}', AccountController::class . '@deleteAddress');
-$router->get('/account/notifications',   AccountController::class . '@notifications');
-$router->post('/api/notifications/read', AccountController::class . '@markNotificationsRead');
-
-// ──────────────────────────────────────────
-// Reviews
-// ──────────────────────────────────────────
-$router->post('/api/products/{id}/reviews', ReviewController::class . '@store');
-
-// ──────────────────────────────────────────
-// Payment Webhooks
-// ──────────────────────────────────────────
-// NOTE: Webhooks bypass CSRF protection but must verify gateway signatures
-// $router->post('/webhooks/razorpay', PaymentController::class . '@razorpayWebhook');
+$router->get('/account',             AccountController::class . '@index');
+$router->get('/account/profile',     AccountController::class . '@profile');
+$router->post('/account/profile',    AccountController::class . '@updateProfile');
