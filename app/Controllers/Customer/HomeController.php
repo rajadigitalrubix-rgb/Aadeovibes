@@ -71,10 +71,10 @@ class HomeController extends BaseController
         $sliders = $this->db->fetchAll('SELECT * FROM hero_sliders WHERE is_active = 1 ORDER BY sort_order ASC');
 
         // Fetch homepage settings
-        $settingsRaw = $this->db->fetchAll("SELECT setting_key, setting_value FROM settings WHERE setting_key LIKE 'home_%'");
+        $settingsRaw = $this->db->fetchAll("SELECT `key`, `value` FROM settings WHERE `key` LIKE 'home_%'");
         $homeSettings = [];
         foreach ($settingsRaw as $row) {
-            $homeSettings[$row['setting_key']] = $row['setting_value'];
+            $homeSettings[$row['key']] = $row['value'];
         }
 
         $this->render('customer/home/index', compact(

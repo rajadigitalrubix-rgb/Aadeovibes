@@ -19,11 +19,11 @@ class SettingsController extends BaseController
 
     public function index(): void
     {
-        $settings = $this->db->fetchAll("SELECT setting_key, setting_value FROM settings");
+        $settings = $this->db->fetchAll("SELECT `key`, `value` FROM settings");
         
         $config = [];
         foreach ($settings as $setting) {
-            $config[$setting['setting_key']] = $setting['setting_value'];
+            $config[$setting['key']] = $setting['value'];
         }
 
         $pageTitle = 'Site Settings';
@@ -48,16 +48,16 @@ class SettingsController extends BaseController
         foreach ($_POST as $key => $value) {
             if (in_array($key, $allowedKeys)) {
                 // Insert or update setting
-                $exists = $this->db->fetchOne("SELECT id FROM settings WHERE setting_key = ?", [$key]);
+                $exists = $this->db->fetchOne("SELECT id FROM settings WHERE `key` = ?", [$key]);
                 
                 if ($exists) {
                     $this->db->update(
-                        "UPDATE settings SET setting_value = ?, updated_at = NOW() WHERE setting_key = ?",
+                        "UPDATE settings SET `value` = ?, updated_at = NOW() WHERE `key` = ?",
                         [$value, $key]
                     );
                 } else {
                     $this->db->insert(
-                        "INSERT INTO settings (setting_key, setting_value) VALUES (?, ?)",
+                        "INSERT INTO settings (`key`, `value`, `type`, `group`) VALUES (?, ?, 'string', 'general')",
                         [$key, $value]
                     );
                 }

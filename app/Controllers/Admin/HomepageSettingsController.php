@@ -19,11 +19,11 @@ class HomepageSettingsController extends BaseController
 
     public function index(): void
     {
-        $settings = $this->db->fetchAll("SELECT setting_key, setting_value FROM settings WHERE setting_key LIKE 'home_%'");
+        $settings = $this->db->fetchAll("SELECT `key`, `value` FROM settings WHERE `key` LIKE 'home_%'");
         
         $config = [];
         foreach ($settings as $setting) {
-            $config[$setting['setting_key']] = $setting['setting_value'];
+            $config[$setting['key']] = $setting['value'];
         }
 
         $pageTitle = 'Homepage Settings';
@@ -70,16 +70,16 @@ class HomepageSettingsController extends BaseController
                     $value = json_encode(array_values($filtered));
                 }
 
-                $exists = $this->db->fetchOne("SELECT id FROM settings WHERE setting_key = ?", [$key]);
+                $exists = $this->db->fetchOne("SELECT id FROM settings WHERE `key` = ?", [$key]);
                 
                 if ($exists) {
                     $this->db->update(
-                        "UPDATE settings SET setting_value = ?, updated_at = NOW() WHERE setting_key = ?",
+                        "UPDATE settings SET `value` = ?, updated_at = NOW() WHERE `key` = ?",
                         [$value, $key]
                     );
                 } else {
                     $this->db->insert(
-                        "INSERT INTO settings (setting_key, setting_value) VALUES (?, ?)",
+                        "INSERT INTO settings (`key`, `value`, `type`, `group`) VALUES (?, ?, 'string', 'general')",
                         [$key, $value]
                     );
                 }
@@ -106,15 +106,16 @@ class HomepageSettingsController extends BaseController
                 if (move_uploaded_file($_FILES[$fileInput]['tmp_name'], $targetPath)) {
                     $value = '/uploads/settings/' . $fileName;
                     
-                    $exists = $this->db->fetchOne("SELECT id FROM settings WHERE setting_key = ?", [$settingKey]);
+                    $exists = $this->db->fetchOne("SELECT id FROM settings WHERE `key` = ?", [$settingKey]);
+                    
                     if ($exists) {
                         $this->db->update(
-                            "UPDATE settings SET setting_value = ?, updated_at = NOW() WHERE setting_key = ?",
+                            "UPDATE settings SET `value` = ?, updated_at = NOW() WHERE `key` = ?",
                             [$value, $settingKey]
                         );
                     } else {
                         $this->db->insert(
-                            "INSERT INTO settings (setting_key, setting_value) VALUES (?, ?)",
+                            "INSERT INTO settings (`key`, `value`, `type`, `group`) VALUES (?, ?, 'string', 'general')",
                             [$settingKey, $value]
                         );
                     }

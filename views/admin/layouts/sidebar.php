@@ -63,6 +63,16 @@ function isActive($prefix, $path) {
         </div>
 
         <div class="admin-nav-group">
+            <div class="admin-nav-group__title">Content</div>
+            <a href="/admin/sliders" class="admin-nav-link <?= isActive('/admin/sliders', $path) ?>">
+                <span>ğŸ–¼ï¸ </span> Sliders
+            </a>
+            <a href="/admin/settings/homepage" class="admin-nav-link <?= isActive('/admin/settings/homepage', $path) ?>">
+                <span>ğŸ </span> Home Sections
+            </a>
+        </div>
+
+        <div class="admin-nav-group">
             <div class="admin-nav-group__title">System</div>
             <a href="/admin/settings" class="admin-nav-link <?= isActive('/admin/settings', $path) ?>">
                 <span>âš™ï¸</span> Settings
@@ -83,3 +93,4 @@ function isActive($prefix, $path) {
         </form>
     </div>
 </aside>
+

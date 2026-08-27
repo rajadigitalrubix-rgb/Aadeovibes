@@ -109,3 +109,4 @@ JS;
 
 require VIEWS_PATH . '/customer/layouts/auth_footer.php';
 ?>
+
