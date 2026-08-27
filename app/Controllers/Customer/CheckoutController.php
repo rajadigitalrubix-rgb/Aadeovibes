@@ -88,10 +88,11 @@ class CheckoutController extends BaseController
 
             // 2. Create Order Items
             foreach ($cartItems as $item) {
+                $price = $item['product']['sale_price'] && $item['product']['sale_price'] < $item['product']['base_price'] ? $item['product']['sale_price'] : $item['product']['base_price'];
                 $this->db->insert(
                     "INSERT INTO order_items (order_id, product_id, product_name, quantity, price, total) 
                      VALUES (?, ?, ?, ?, ?, ?)",
-                    [$orderId, $item['product']['id'], $item['product']['name'], $item['quantity'], $item['product']['price'], $item['line_total']]
+                    [$orderId, $item['product']['id'], $item['product']['name'], $item['quantity'], $price, $item['line_total']]
                 );
             }
 
@@ -147,7 +148,7 @@ class CheckoutController extends BaseController
         $placeholders = implode(',', array_fill(0, count($productIds), '?'));
         
         $products = $this->db->fetchAll(
-            "SELECT id, name, slug, price FROM products WHERE id IN ($placeholders) AND is_active = 1",
+            "SELECT id, name, slug, base_price, sale_price FROM products WHERE id IN ($placeholders) AND status = 'active'",
             $productIds
         );
 
@@ -161,12 +162,13 @@ class CheckoutController extends BaseController
             if (isset($productsById[$productId])) {
                 $product = $productsById[$productId];
                 $quantity = (int)$itemData['quantity'];
+                $price = $product['sale_price'] && $product['sale_price'] < $product['base_price'] ? $product['sale_price'] : $product['base_price'];
                 $cartItems[$cartKey] = [
                     'product' => $product,
                     'quantity' => $quantity,
                     'color' => $itemData['color'] ?? '',
                     'size' => $itemData['size'] ?? '',
-                    'line_total' => $product['price'] * $quantity
+                    'line_total' => $price * $quantity
                 ];
             }
         }
