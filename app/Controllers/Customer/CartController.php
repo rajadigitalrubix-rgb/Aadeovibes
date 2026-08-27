@@ -127,6 +127,33 @@ class CartController extends BaseController
         $this->redirect('/cart');
     }
 
+    public function applyCoupon(): void
+    {
+        $this->validateCsrf();
+        
+        $code = strtoupper(trim($_POST['coupon_code'] ?? ''));
+        
+        if (empty($code)) {
+            $this->flash('error', 'Please enter a coupon code.');
+            $this->redirect('/cart');
+        }
+
+        $coupon = $this->db->fetchOne(
+            "SELECT * FROM coupons WHERE code = ? AND is_active = 1 AND (expires_at IS NULL OR expires_at > NOW()) AND (starts_at IS NULL OR starts_at <= NOW())",
+            [$code]
+        );
+
+        if (!$coupon) {
+            $this->flash('error', 'Invalid or expired coupon code.');
+            $this->redirect('/cart');
+        }
+
+        // Basic validation passed, store in session
+        $_SESSION['applied_coupon'] = $coupon;
+        $this->flash('success', 'Coupon applied successfully!');
+        $this->redirect('/cart');
+    }
+
     public function remove(string $cartKey): void
     {
         // For simplicity using GET to remove (though technically should be POST, we'll allow GET for easy link)

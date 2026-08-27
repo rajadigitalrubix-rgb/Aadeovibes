@@ -50,6 +50,7 @@ $router->get('/cart',                CartController::class . '@index');
 $router->post('/cart/add',           CartController::class . '@add');
 $router->post('/cart/update',        CartController::class . '@update');
 $router->get('/cart/remove/{cartKey}', CartController::class . '@remove');
+$router->post('/cart/coupon',        CartController::class . '@applyCoupon');
 
 // ──────────────────────────────────────────
 // Wishlist
