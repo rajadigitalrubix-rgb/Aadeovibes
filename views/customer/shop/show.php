@@ -11,6 +11,8 @@ require VIEWS_PATH . '/customer/layouts/header.php';
     <nav style="margin-bottom: var(--space-6); font-size: var(--text-sm); color: var(--color-gray-500);">
         <a href="/" style="color: inherit; text-decoration: none;">Home</a> 
         <span style="margin: 0 var(--space-2);">/</span>
+        <a href="/shop" style="color: inherit; text-decoration: none;">Shop</a>
+        <span style="margin: 0 var(--space-2);">/</span>
         <?php if ($product['category_slug']): ?>
             <a href="/category/<?= htmlspecialchars($product['category_slug']) ?>" style="color: inherit; text-decoration: none;">
                 <?= htmlspecialchars($product['category_name']) ?>
@@ -19,6 +21,17 @@ require VIEWS_PATH . '/customer/layouts/header.php';
         <?php endif; ?>
         <span style="color: var(--color-charcoal);"><?= htmlspecialchars($product['name']) ?></span>
     </nav>
+
+    <?php if (!empty($flash['success'])): ?>
+        <div class="alert alert--success" style="margin-bottom: var(--space-6);">
+            <?= htmlspecialchars($flash['success']) ?>
+        </div>
+    <?php endif; ?>
+    <?php if (!empty($flash['error'])): ?>
+        <div class="alert alert--error" style="margin-bottom: var(--space-6);">
+            <?= htmlspecialchars($flash['error']) ?>
+        </div>
+    <?php endif; ?>
 
     <!-- Product Top Section -->
     <div style="display: grid; grid-template-columns: 1fr; gap: var(--space-12); align-items: start;">
@@ -113,8 +126,15 @@ require VIEWS_PATH . '/customer/layouts/header.php';
                             <button type="button" class="quantity-btn" onclick="this.previousElementSibling.stepUp()">+</button>
                         </div>
                         <button type="submit" class="btn btn--primary" style="flex-grow: 1;">Add to Cart</button>
-                        <button type="button" class="btn btn--outline" aria-label="Add to Wishlist">♡</button>
                     </div>
+                </form>
+
+                <form action="/wishlist/add" method="POST" style="margin-top: -var(--space-4); margin-bottom: var(--space-8);">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken ?? '') ?>">
+                    <input type="hidden" name="product_id" value="<?= $product['id'] ?>">
+                    <button type="submit" class="btn btn--outline" style="width: 100%; display: flex; justify-content: center; align-items: center; gap: 8px;">
+                        <span>♡</span> Add to Wishlist
+                    </button>
                 </form>
 
                 <!-- Description -->
@@ -124,6 +144,91 @@ require VIEWS_PATH . '/customer/layouts/header.php';
                         <?= nl2br(htmlspecialchars($product['description'] ?: 'No description available.')) ?>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <div style="margin-top: var(--space-16); padding-top: var(--space-8); border-top: 1px solid var(--color-gray-200);">
+        <h2 style="font-family: var(--font-heading); font-size: var(--text-2xl); margin-bottom: var(--space-8);">Customer Reviews</h2>
+        
+        <div style="display: grid; gap: var(--space-12); grid-template-columns: 1fr;">
+            <style>
+                @media (min-width: 768px) {
+                    .reviews-grid { grid-template-columns: 1fr 2fr; }
+                }
+            </style>
+            <div class="reviews-grid" style="display: grid; gap: var(--space-8);">
+                
+                <!-- Review Form -->
+                <div style="background: var(--color-gray-50); padding: var(--space-6); border-radius: var(--radius-md); align-self: start;">
+                    <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-4);">Write a Review</h3>
+                    <?php if (isset($_SESSION['user_id'])): ?>
+                        <form action="/product/<?= $product['id'] ?>/review" method="POST">
+                            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken ?? '') ?>">
+                            
+                            <div class="form-group" style="margin-bottom: var(--space-4);">
+                                <label class="form-label">Rating</label>
+                                <select name="rating" class="form-input" required>
+                                    <option value="">Select a rating</option>
+                                    <option value="5">5 - Excellent</option>
+                                    <option value="4">4 - Very Good</option>
+                                    <option value="3">3 - Average</option>
+                                    <option value="2">2 - Poor</option>
+                                    <option value="1">1 - Terrible</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group" style="margin-bottom: var(--space-4);">
+                                <label class="form-label">Review Title (Optional)</label>
+                                <input type="text" name="title" class="form-input" placeholder="Summarize your thoughts">
+                            </div>
+                            
+                            <div class="form-group" style="margin-bottom: var(--space-4);">
+                                <label class="form-label">Your Review</label>
+                                <textarea name="comment" class="form-input" rows="4" required placeholder="What did you like or dislike?"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn--primary" style="width: 100%;">Submit Review</button>
+                        </form>
+                    <?php else: ?>
+                        <p style="color: var(--color-gray-600); margin-bottom: var(--space-4);">You must be logged in to write a review.</p>
+                        <a href="/login" class="btn btn--outline" style="display: block; text-align: center;">Log In</a>
+                    <?php endif; ?>
+                </div>
+
+                <!-- Reviews List -->
+                <div>
+                    <?php if (empty($reviews)): ?>
+                        <p style="color: var(--color-gray-500);">No reviews yet. Be the first to review this product!</p>
+                    <?php else: ?>
+                        <div style="display: flex; flex-direction: column; gap: var(--space-6);">
+                            <?php foreach ($reviews as $review): ?>
+                                <div style="padding-bottom: var(--space-6); border-bottom: 1px solid var(--color-gray-200);">
+                                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-2);">
+                                        <div>
+                                            <div style="color: #fbbf24; font-size: var(--text-lg); margin-bottom: 4px;">
+                                                <?= str_repeat('★', (int)$review['rating']) ?><?= str_repeat('☆', 5 - (int)$review['rating']) ?>
+                                            </div>
+                                            <?php if ($review['title']): ?>
+                                                <h4 style="font-weight: var(--weight-bold); font-size: var(--text-md); margin-bottom: 2px;">
+                                                    <?= htmlspecialchars($review['title']) ?>
+                                                </h4>
+                                            <?php endif; ?>
+                                            <div style="font-size: var(--text-sm); color: var(--color-gray-500);">
+                                                By <?= htmlspecialchars($review['first_name'] . ' ' . $review['last_name']) ?> on <?= date('M d, Y', strtotime($review['created_at'])) ?>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p style="color: var(--color-gray-700); line-height: 1.6; margin-top: var(--space-3);">
+                                        <?= nl2br(htmlspecialchars($review['comment'])) ?>
+                                    </p>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endif; ?>
+                </div>
+                
             </div>
         </div>
     </div>

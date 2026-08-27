@@ -105,9 +105,38 @@ class CheckoutController extends BaseController
             if ($paymentMethod === 'cod') {
                 $this->redirect("/checkout/success/$orderNumber");
             } else {
-                // Here we would integrate Razorpay
-                // $this->redirect("/payment/razorpay/$orderNumber");
-                $this->redirect("/checkout/success/$orderNumber");
+                // Initialize Razorpay
+                $keyId = $_ENV['RAZORPAY_KEY_ID'] ?? '';
+                $keySecret = $_ENV['RAZORPAY_KEY_SECRET'] ?? '';
+                
+                if (empty($keyId) || empty($keySecret)) {
+                    // Fallback to COD if keys are missing
+                    $this->db->update("UPDATE orders SET payment_method = 'cod' WHERE id = ?", [$orderId]);
+                    $this->flash('warning', 'Online payment is currently unavailable. Order placed as Cash on Delivery.');
+                    $this->redirect("/checkout/success/$orderNumber");
+                }
+
+                // Call Razorpay API to create order
+                $razorpayOrder = $this->createRazorpayOrder($total, $orderNumber, $keyId, $keySecret);
+                
+                if ($razorpayOrder && isset($razorpayOrder['id'])) {
+                    // Save razorpay_order_id in our DB (optional, but good for verification)
+                    // Pass to the payment view
+                    $this->render('customer/checkout/razorpay', [
+                        'pageTitle' => 'Complete Payment',
+                        'orderNumber' => $orderNumber,
+                        'total' => $total,
+                        'user' => $_SESSION['user_name'] ?? 'Customer',
+                        'email' => 'customer@example.com', // Would normally fetch from user
+                        'phone' => '9999999999',
+                        'razorpayOrderId' => $razorpayOrder['id'],
+                        'keyId' => $keyId
+                    ]);
+                    exit;
+                } else {
+                    $this->flash('error', 'Failed to initialize payment gateway.');
+                    $this->redirect('/checkout');
+                }
             }
 
         } catch (\Exception $e) {
@@ -174,5 +203,73 @@ class CheckoutController extends BaseController
         }
 
         return $cartItems;
+    }
+
+    /**
+     * Create Razorpay Order via API
+     */
+    private function createRazorpayOrder(float $amount, string $receipt, string $keyId, string $keySecret): ?array
+    {
+        $url = 'https://api.razorpay.com/v1/orders';
+        $data = [
+            'amount' => (int)($amount * 100), // paise
+            'currency' => 'INR',
+            'receipt' => $receipt,
+            'payment_capture' => 1
+        ];
+
+        $ch = curl_init($url);
+        curl_setopt($ch, CURLOPT_USERPWD, $keyId . ':' . $keySecret);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+        curl_setopt($ch, CURLOPT_HTTPHEADER, [
+            'Content-Type: application/json'
+        ]);
+
+        $response = curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+
+        if ($httpCode === 200 && $response) {
+            return json_decode($response, true);
+        }
+
+        return null;
+    }
+
+    /**
+     * Verify Razorpay Payment Signature
+     */
+    public function verifyPayment(): void
+    {
+        $this->validateCsrf();
+        
+        $razorpayPaymentId = $_POST['razorpay_payment_id'] ?? '';
+        $razorpayOrderId = $_POST['razorpay_order_id'] ?? '';
+        $razorpaySignature = $_POST['razorpay_signature'] ?? '';
+        $localOrderNumber = $_POST['order_number'] ?? '';
+
+        $keySecret = $_ENV['RAZORPAY_KEY_SECRET'] ?? '';
+
+        if (empty($razorpayPaymentId) || empty($razorpaySignature) || empty($keySecret)) {
+            $this->flash('error', 'Invalid payment verification request.');
+            $this->redirect('/account/orders');
+        }
+
+        $generatedSignature = hash_hmac('sha256', $razorpayOrderId . '|' . $razorpayPaymentId, $keySecret);
+
+        if (hash_equals($generatedSignature, $razorpaySignature)) {
+            // Success
+            $this->db->update(
+                "UPDATE orders SET payment_status = 'paid', status = 'processing', updated_at = NOW() WHERE order_number = ?",
+                [$localOrderNumber]
+            );
+            $this->redirect("/checkout/success/$localOrderNumber");
+        } else {
+            // Failure
+            $this->flash('error', 'Payment verification failed. If money was deducted, it will be refunded.');
+            $this->redirect('/account/orders');
+        }
     }
 }

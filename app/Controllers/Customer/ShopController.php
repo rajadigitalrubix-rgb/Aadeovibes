@@ -132,7 +132,19 @@ class ShopController extends BaseController
             [$product['category_id'], $product['id']]
         );
 
+        // Fetch reviews
+        $reviews = $this->db->fetchAll(
+            "SELECT r.*, u.first_name, u.last_name 
+             FROM product_reviews r 
+             JOIN users u ON r.user_id = u.id 
+             WHERE r.product_id = ? AND r.status = 'approved' 
+             ORDER BY r.created_at DESC",
+            [$product['id']]
+        );
+
+        $flash = $this->getFlash();
+
         $pageTitle = $product['name'];
-        $this->render('customer/shop/show', compact('pageTitle', 'product', 'variants', 'images', 'relatedProducts'));
+        $this->render('customer/shop/show', compact('pageTitle', 'product', 'variants', 'images', 'relatedProducts', 'reviews', 'flash'));
     }
 }

@@ -43,6 +43,7 @@ $router->post('/reset-password/{token}', AuthController::class . '@resetPassword
 // ──────────────────────────────────────────
 $router->get('/shop',                ShopController::class . '@index');
 $router->get('/product/{slug}',      ShopController::class . '@show');
+$router->post('/product/{id}/review', ReviewController::class . '@store');
 $router->get('/category/{slug}',     ShopController::class . '@category');
 $router->get('/search',              HomeController::class . '@search');
 
@@ -62,12 +63,15 @@ $router->post('/cart/coupon',        CartController::class . '@applyCoupon');
 // Wishlist
 // ──────────────────────────────────────────
 $router->get('/wishlist',            WishlistController::class . '@index');
+$router->post('/wishlist/add',       WishlistController::class . '@add');
+$router->post('/wishlist/remove',    WishlistController::class . '@remove');
 
 // ──────────────────────────────────────────
 // Checkout
 // ──────────────────────────────────────────
 $router->get('/checkout',            CheckoutController::class . '@index');
 $router->post('/checkout',           CheckoutController::class . '@process');
+$router->post('/checkout/verify',    CheckoutController::class . '@verifyPayment');
 $router->get('/checkout/success/{order}', CheckoutController::class . '@success');
 
 // ──────────────────────────────────────────
