@@ -637,3 +637,22 @@ INSERT IGNORE INTO `settings` (`key`, `value`, `type`, `group`) VALUES
 ('free_shipping_above', '999',                               'integer', 'shipping'),
 ('maintenance_mode',  '0',                                   'boolean', 'general'),
 ('announcement_text', 'Free shipping on orders above ₹999 | Use code WELCOME10 for 10% off', 'string', 'general');
+
+CREATE TABLE IF NOT EXISTS addresses (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT UNSIGNED NOT NULL,
+    first_name VARCHAR(100) NOT NULL,
+    last_name VARCHAR(100) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    address_line1 VARCHAR(255) NOT NULL,
+    address_line2 VARCHAR(255),
+    city VARCHAR(100) NOT NULL,
+    state VARCHAR(100) NOT NULL,
+    postal_code VARCHAR(20) NOT NULL,
+    country VARCHAR(100) NOT NULL DEFAULT 'India',
+    is_default BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+

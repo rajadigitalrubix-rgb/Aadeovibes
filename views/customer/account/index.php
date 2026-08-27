@@ -32,6 +32,9 @@ require VIEWS_PATH . '/customer/layouts/header.php';
                     <a href="/account/profile" style="padding: 12px 16px; border-radius: var(--radius-md); color: var(--color-gray-700); text-decoration: none; font-weight: 500; display: flex; align-items: center; gap: 12px; transition: all 0.3s ease;" onmouseover="this.style.background='var(--color-gray-100)'" onmouseout="this.style.background='transparent'">
                         <span style="opacity: 0.5;">👤</span> Edit Profile
                     </a>
+                    <a href="/account/addresses" style="padding: 12px 16px; border-radius: var(--radius-md); color: var(--color-gray-700); text-decoration: none; font-weight: 500; display: flex; align-items: center; gap: 12px; transition: all 0.3s ease;" onmouseover="this.style.background='var(--color-gray-100)'" onmouseout="this.style.background='transparent'">
+                        <span style="opacity: 0.5;">📍</span> Addresses
+                    </a>
                     <a href="/orders" style="padding: 12px 16px; border-radius: var(--radius-md); color: var(--color-gray-700); text-decoration: none; font-weight: 500; display: flex; align-items: center; gap: 12px; transition: all 0.3s ease;" onmouseover="this.style.background='var(--color-gray-100)'" onmouseout="this.style.background='transparent'">
                         <span style="opacity: 0.5;">📦</span> My Orders
                     </a>

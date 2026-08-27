@@ -84,3 +84,12 @@ $router->post('/account/orders/{id}/cancel', OrderController::class . '@cancel')
 
 $router->get('/account/profile',     AccountController::class . '@profile');
 $router->post('/account/profile',    AccountController::class . '@updateProfile');
+
+use AadeoVibes\App\Controllers\Customer\AddressController;
+$router->get('/account/addresses',             AddressController::class . '@index');
+$router->get('/account/addresses/add',         AddressController::class . '@create');
+$router->post('/account/addresses/store',      AddressController::class . '@store');
+$router->get('/account/addresses/edit/{id}',   AddressController::class . '@edit');
+$router->post('/account/addresses/update/{id}',AddressController::class . '@update');
+$router->post('/account/addresses/delete/{id}',AddressController::class . '@destroy');
+$router->post('/account/addresses/default/{id}',AddressController::class . '@makeDefault');

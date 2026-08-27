@@ -20,7 +20,7 @@ require VIEWS_PATH . '/customer/layouts/header.php';
                 <nav style="display: flex; flex-direction: column; gap: var(--space-2);">
                     <a href="/account" style="padding: var(--space-3); border-radius: var(--radius-md); color: var(--color-gray-600); text-decoration: none;">Dashboard</a>
                     <a href="/account/profile" style="padding: var(--space-3); background: var(--color-white); border-radius: var(--radius-md); font-weight: var(--weight-medium); color: var(--color-charcoal); text-decoration: none; box-shadow: var(--shadow-sm);">Edit Profile</a>
-                    <a href="#" style="padding: var(--space-3); border-radius: var(--radius-md); color: var(--color-gray-600); text-decoration: none;">Addresses</a>
+                    <a href="/account/addresses" style="padding: var(--space-3); border-radius: var(--radius-md); color: var(--color-gray-600); text-decoration: none;">Addresses</a>
                     <form action="/logout" method="POST" style="margin-top: var(--space-4);">
                         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken) ?>">
                         <button type="submit" style="width: 100%; text-align: left; padding: var(--space-3); background: none; border: none; color: var(--color-error); cursor: pointer; font-family: inherit; font-size: inherit;">Log Out</button>
