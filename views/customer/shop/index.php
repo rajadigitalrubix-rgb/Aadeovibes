@@ -74,7 +74,7 @@ require VIEWS_PATH . '/customer/layouts/header.php';
                                     </div>
                                 </a>
                                 <button class="btn-wishlist" aria-label="Add to wishlist">♡</button>
-                                <?php if ($prod['compare_at_price']): ?>
+                                <?php if ($prod['sale_price']): ?>
                                     <span class="product-badge product-badge--sale">Sale</span>
                                 <?php endif; ?>
                             </div>
@@ -86,9 +86,9 @@ require VIEWS_PATH . '/customer/layouts/header.php';
                                     <a href="/product/<?= htmlspecialchars($prod['slug']) ?>"><?= htmlspecialchars($prod['name']) ?></a>
                                 </h3>
                                 <div class="product-card__price">
-                                    <span class="current">₹<?= number_format((float)$prod['price'], 2) ?></span>
-                                    <?php if ($prod['compare_at_price']): ?>
-                                        <span class="original">₹<?= number_format((float)$prod['compare_at_price'], 2) ?></span>
+                                    <span class="current">₹<?= number_format((float)$prod['base_price'], 2) ?></span>
+                                    <?php if ($prod['sale_price']): ?>
+                                        <span class="original">₹<?= number_format((float)$prod['sale_price'], 2) ?></span>
                                     <?php endif; ?>
                                 </div>
                             </div>

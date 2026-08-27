@@ -23,12 +23,12 @@ class ShopController extends BaseController
              FROM products p
              LEFT JOIN categories c ON p.category_id = c.id
              LEFT JOIN brands b ON p.brand_id = b.id
-             WHERE p.is_active = 1
+             WHERE p.status = 'published'
              ORDER BY p.created_at DESC
              LIMIT $limit OFFSET $offset"
         );
 
-        $totalProducts = $this->db->fetchOne("SELECT COUNT(id) as cnt FROM products WHERE is_active = 1")['cnt'] ?? 0;
+        $totalProducts = $this->db->fetchOne("SELECT COUNT(id) as cnt FROM products WHERE status = 'published'")['cnt'] ?? 0;
         $totalPages = ceil($totalProducts / $limit);
 
         // Fetch categories for sidebar filter
@@ -54,13 +54,13 @@ class ShopController extends BaseController
              FROM products p
              LEFT JOIN categories c ON p.category_id = c.id
              LEFT JOIN brands b ON p.brand_id = b.id
-             WHERE p.is_active = 1 AND p.category_id = ?
+             WHERE p.status = 'published' AND p.category_id = ?
              ORDER BY p.created_at DESC
              LIMIT $limit OFFSET $offset",
             [$category['id']]
         );
 
-        $totalProducts = $this->db->fetchOne("SELECT COUNT(id) as cnt FROM products WHERE is_active = 1 AND category_id = ?", [$category['id']])['cnt'] ?? 0;
+        $totalProducts = $this->db->fetchOne("SELECT COUNT(id) as cnt FROM products WHERE status = 'published' AND category_id = ?", [$category['id']])['cnt'] ?? 0;
         $totalPages = ceil($totalProducts / $limit);
 
         $categories = $this->db->fetchAll("SELECT * FROM categories WHERE is_active = 1 AND parent_id IS NULL ORDER BY name");
@@ -84,13 +84,13 @@ class ShopController extends BaseController
                  FROM products p
                  LEFT JOIN categories c ON p.category_id = c.id
                  LEFT JOIN brands b ON p.brand_id = b.id
-                 WHERE p.is_active = 1 AND (p.name LIKE ? OR p.description LIKE ? OR p.sku LIKE ?)
+                 WHERE p.status = 'published' AND (p.name LIKE ? OR p.description LIKE ? OR p.sku LIKE ?)
                  ORDER BY p.created_at DESC
                  LIMIT $limit OFFSET $offset",
                 [$likeQuery, $likeQuery, $likeQuery]
             );
             $totalProducts = $this->db->fetchOne(
-                "SELECT COUNT(id) as cnt FROM products WHERE is_active = 1 AND (name LIKE ? OR description LIKE ? OR sku LIKE ?)", 
+                "SELECT COUNT(id) as cnt FROM products WHERE status = 'published' AND (name LIKE ? OR description LIKE ? OR sku LIKE ?)", 
                 [$likeQuery, $likeQuery, $likeQuery]
             )['cnt'] ?? 0;
         } else {
@@ -112,7 +112,7 @@ class ShopController extends BaseController
              FROM products p
              LEFT JOIN categories c ON p.category_id = c.id
              LEFT JOIN brands b ON p.brand_id = b.id
-             WHERE p.slug = ? AND p.is_active = 1",
+             WHERE p.slug = ? AND p.status = 'published'",
             [$slug]
         );
 
@@ -128,7 +128,7 @@ class ShopController extends BaseController
 
         // Fetch related products
         $relatedProducts = $this->db->fetchAll(
-            "SELECT * FROM products WHERE category_id = ? AND id != ? AND is_active = 1 LIMIT 4",
+            "SELECT * FROM products WHERE category_id = ? AND id != ? AND status = 'published' LIMIT 4",
             [$product['category_id'], $product['id']]
         );
 

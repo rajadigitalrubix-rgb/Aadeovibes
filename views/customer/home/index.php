@@ -20,7 +20,7 @@ function productCard(array $p, $ctrl): string {
     return '
     <article class="product-card" aria-label="' . htmlspecialchars($p['name']) . '">
         <div class="product-card__image-wrap">
-            <a href="/products/' . htmlspecialchars($p['slug']) . '" tabindex="-1" aria-hidden="true">
+            <a href="/product/' . htmlspecialchars($p['slug']) . '" tabindex="-1" aria-hidden="true">
                 <img class="product-card__img"
                      src="' . htmlspecialchars($image) . '"
                      alt="' . htmlspecialchars($p['name']) . '"
@@ -41,7 +41,7 @@ function productCard(array $p, $ctrl): string {
         </div>
         <div class="product-card__body">
             ' . ($p['brand_name'] ? '<div class="product-card__brand">' . htmlspecialchars($p['brand_name']) . '</div>' : '') . '
-            <a href="/products/' . htmlspecialchars($p['slug']) . '" class="product-card__name">' . htmlspecialchars($p['name']) . '</a>
+            <a href="/product/' . htmlspecialchars($p['slug']) . '" class="product-card__name">' . htmlspecialchars($p['name']) . '</a>
             ' . ($p['average_rating'] > 0 ? '
             <div class="product-card__rating" aria-label="Rating: ' . $p['average_rating'] . ' out of 5">
                 <span class="product-card__stars" aria-hidden="true">' . $stars . '</span>
@@ -82,10 +82,10 @@ function productCard(array $p, $ctrl): string {
                 Premium quality. Unbeatable prices.
             </p>
             <div class="hero__ctas">
-                <a href="/products?filter=new_arrival" class="btn btn--primary btn--lg">
+                <a href="/shop?filter=new_arrival" class="btn btn--primary btn--lg">
                     Shop New Arrivals
                 </a>
-                <a href="/products" class="btn btn--ghost btn--lg" style="color:white; border-color:rgba(255,255,255,0.35);">
+                <a href="/shop" class="btn btn--ghost btn--lg" style="color:white; border-color:rgba(255,255,255,0.35);">
                     Explore All
                 </a>
             </div>
@@ -138,7 +138,7 @@ function productCard(array $p, $ctrl): string {
                 <p class="section-header__eyebrow">Browse by Category</p>
                 <h2 class="section-header__title" id="categories-heading">Shop by Collection</h2>
             </div>
-            <a href="/products" class="section-header__view-all">View all →</a>
+            <a href="/shop" class="section-header__view-all">View all →</a>
         </div>
         <div class="category-grid">
             <?php foreach ($categories as $cat): ?>
@@ -170,7 +170,7 @@ function productCard(array $p, $ctrl): string {
                 <p class="section-header__eyebrow">Curated for You</p>
                 <h2 class="section-header__title" id="featured-heading">Featured Products</h2>
             </div>
-            <a href="/products?filter=featured" class="section-header__view-all">View all →</a>
+            <a href="/shop?filter=featured" class="section-header__view-all">View all →</a>
         </div>
         <div class="product-grid">
             <?php foreach ($featured as $p): ?>
@@ -192,7 +192,7 @@ function productCard(array $p, $ctrl): string {
                 <p class="section-header__eyebrow">Just Dropped</p>
                 <h2 class="section-header__title" id="new-arrivals-heading">New Arrivals ✨</h2>
             </div>
-            <a href="/products?filter=new_arrival" class="section-header__view-all">View all →</a>
+            <a href="/shop?filter=new_arrival" class="section-header__view-all">View all →</a>
         </div>
         <div class="product-grid">
             <?php foreach ($newArrivals as $p): ?>
@@ -215,7 +215,7 @@ function productCard(array $p, $ctrl): string {
         <p style="color: rgba(255,255,255,0.7); margin-bottom: var(--space-8); font-size: var(--text-md);">
             Don't miss our biggest sale of the season.
         </p>
-        <a href="/products?sale=1" class="btn btn--primary btn--xl">Shop the Sale</a>
+        <a href="/shop?sale=1" class="btn btn--primary btn--xl">Shop the Sale</a>
     </div>
 </section>
 
@@ -230,7 +230,7 @@ function productCard(array $p, $ctrl): string {
                 <p class="section-header__eyebrow">Customer Favourites</p>
                 <h2 class="section-header__title" id="best-sellers-heading">Best Sellers 🔥</h2>
             </div>
-            <a href="/products?filter=best_seller" class="section-header__view-all">View all →</a>
+            <a href="/shop?filter=best_seller" class="section-header__view-all">View all →</a>
         </div>
         <div class="product-grid">
             <?php foreach ($bestSellers as $p): ?>

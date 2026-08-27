@@ -30,9 +30,9 @@
             <div>
                 <h3 class="footer-col__title">Quick Links</h3>
                 <nav class="footer-links" aria-label="Quick links">
-                    <a href="/products?filter=new_arrival" class="footer-links__item">New Arrivals</a>
-                    <a href="/products?filter=best_seller"  class="footer-links__item">Best Sellers</a>
-                    <a href="/products?sale=1"              class="footer-links__item">Sale</a>
+                    <a href="/shop?filter=new_arrival" class="footer-links__item">New Arrivals</a>
+                    <a href="/shop?filter=best_seller"  class="footer-links__item">Best Sellers</a>
+                    <a href="/shop?sale=1"              class="footer-links__item">Sale</a>
                     <a href="/category/women"               class="footer-links__item">Women</a>
                     <a href="/category/men"                 class="footer-links__item">Men</a>
                     <a href="/category/accessories"         class="footer-links__item">Accessories</a>

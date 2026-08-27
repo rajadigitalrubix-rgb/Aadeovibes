@@ -55,13 +55,13 @@ require VIEWS_PATH . '/customer/layouts/header.php';
                 </h1>
                 
                 <div style="font-size: var(--text-2xl); font-weight: var(--weight-medium); margin-bottom: var(--space-6); display: flex; gap: var(--space-3); align-items: center;">
-                    <span>₹<?= number_format((float)$product['price'], 2) ?></span>
-                    <?php if ($product['compare_at_price']): ?>
+                    <span>₹<?= number_format((float)$product['base_price'], 2) ?></span>
+                    <?php if ($product['sale_price']): ?>
                         <span style="color: var(--color-gray-400); text-decoration: line-through; font-size: var(--text-lg);">
-                            ₹<?= number_format((float)$product['compare_at_price'], 2) ?>
+                            ₹<?= number_format((float)$product['sale_price'], 2) ?>
                         </span>
                         <?php 
-                            $discount = round((($product['compare_at_price'] - $product['price']) / $product['compare_at_price']) * 100);
+                            $discount = round((($product['sale_price'] - $product['base_price']) / $product['sale_price']) * 100);
                         ?>
                         <span style="color: var(--color-error); font-size: var(--text-sm); font-weight: var(--weight-bold); background: #ffebee; padding: 2px 8px; border-radius: var(--radius-sm);">
                             <?= $discount ?>% OFF

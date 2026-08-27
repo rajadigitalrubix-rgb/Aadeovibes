@@ -93,7 +93,7 @@ $announcementText = $siteSettings['announcement_text'] ?? 'Free shipping on orde
         <!-- Desktop Navigation -->
         <nav class="site-nav" aria-label="Main navigation">
             <div class="site-nav__item">
-                <a href="/products" class="site-nav__link">New Arrivals</a>
+                <a href="/shop" class="site-nav__link">New Arrivals</a>
             </div>
             <div class="site-nav__item">
                 <a href="/category/women" class="site-nav__link">Women ▾</a>
@@ -118,7 +118,7 @@ $announcementText = $siteSettings['announcement_text'] ?? 'Free shipping on orde
                 <a href="/category/accessories" class="site-nav__link">Accessories</a>
             </div>
             <div class="site-nav__item">
-                <a href="/products?sale=1" class="site-nav__link" style="color: var(--color-cta);">Sale 🔥</a>
+                <a href="/shop?sale=1" class="site-nav__link" style="color: var(--color-cta);">Sale 🔥</a>
             </div>
         </nav>
 
@@ -184,11 +184,11 @@ $announcementText = $siteSettings['announcement_text'] ?? 'Free shipping on orde
         </div>
 
         <div class="mobile-nav">
-            <a href="/products"         class="mobile-nav__link">New Arrivals</a>
+            <a href="/shop"         class="mobile-nav__link">New Arrivals</a>
             <a href="/category/women"   class="mobile-nav__link">Women</a>
             <a href="/category/men"     class="mobile-nav__link">Men</a>
             <a href="/category/accessories" class="mobile-nav__link">Accessories</a>
-            <a href="/products?sale=1"  class="mobile-nav__link" style="color:var(--color-cta)">Sale 🔥</a>
+            <a href="/shop?sale=1"  class="mobile-nav__link" style="color:var(--color-cta)">Sale 🔥</a>
             <a href="/search"           class="mobile-nav__link">Search</a>
         </div>
 
