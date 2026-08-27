@@ -24,7 +24,8 @@ use AadeoVibes\App\Controllers\Admin\StaffController;
 use AadeoVibes\App\Controllers\Admin\MediaController;
 use AadeoVibes\App\Controllers\Admin\AuditController;
 use AadeoVibes\App\Controllers\Admin\AdminAuthController;
-
+use AadeoVibes\App\Controllers\Admin\HomepageSettingsController;
+use AadeoVibes\App\Controllers\Admin\SliderController;
 // ──────────────────────────────────────────
 // Admin Auth
 // ──────────────────────────────────────────
@@ -144,7 +145,6 @@ $router->get('/admin/reports/export',       ReportController::class . '@export')
 $router->get('/admin/settings',        SettingsController::class . '@index');
 $router->post('/admin/settings',       SettingsController::class . '@update');
 
-use AadeoVibes\App\Controllers\Admin\HomepageSettingsController;
 $router->get('/admin/homepage-settings', HomepageSettingsController::class . '@index');
 $router->post('/admin/homepage-settings', HomepageSettingsController::class . '@update');
 
@@ -173,7 +173,6 @@ $router->get('/admin/audit-logs', AuditController::class . '@index');
 // ──────────────────────────────────────────
 // Admin Sliders
 // ──────────────────────────────────────────
-use AadeoVibes\App\Controllers\Admin\SliderController;
 $router->get('/admin/sliders',             SliderController::class . '@index');
 $router->get('/admin/sliders/create',      SliderController::class . '@create');
 $router->post('/admin/sliders/store',      SliderController::class . '@store');

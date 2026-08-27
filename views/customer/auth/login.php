@@ -3,12 +3,15 @@
  * Customer Login View
  */
 $extraCss = ['/assets/css/auth.css'];
-require VIEWS_PATH . '/customer/layouts/header.php';
+require VIEWS_PATH . '/customer/layouts/auth_header.php';
 ?>
 
 <div class="auth-page">
     <!-- Left Decorative Panel -->
     <div class="auth-panel">
+        <a href="/" class="auth-panel__logo" aria-label="Aadeo Vibes home">
+            Aadeo <span>Vibes</span>
+        </a>
         <div class="auth-panel__content">
             <p class="auth-panel__eyebrow">Welcome Back</p>
             <h1 class="auth-panel__heading">
@@ -23,7 +26,8 @@ require VIEWS_PATH . '/customer/layouts/header.php';
 
     <!-- Right Form Panel -->
     <div class="auth-form-panel">
-        <div class="auth-form">
+        <div class="auth-form-container">
+            <div class="auth-form">
             <div class="auth-form-header">
                 <h2 class="auth-form-header__title">Sign In</h2>
                 <p class="auth-form-header__subtitle">Enter your email and password to access your account.</p>
@@ -82,6 +86,7 @@ require VIEWS_PATH . '/customer/layouts/header.php';
                 </div>
             </form>
         </div>
+        </div>
     </div>
 </div>
 
@@ -102,5 +107,5 @@ document.querySelectorAll('.auth-password-toggle').forEach(btn => {
 });
 JS;
 
-require VIEWS_PATH . '/customer/layouts/footer.php';
+require VIEWS_PATH . '/customer/layouts/auth_footer.php';
 ?>

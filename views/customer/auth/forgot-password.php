@@ -3,7 +3,7 @@
  * Customer Forgot Password View
  */
 $extraCss = ['/assets/css/auth.css'];
-require VIEWS_PATH . '/customer/layouts/header.php';
+require VIEWS_PATH . '/customer/layouts/auth_header.php';
 ?>
 
 <div class="auth-page">
@@ -65,4 +65,6 @@ require VIEWS_PATH . '/customer/layouts/header.php';
     </div>
 </div>
 
-<?php require VIEWS_PATH . '/customer/layouts/footer.php'; ?>
+<?php
+require VIEWS_PATH . '/customer/layouts/auth_footer.php';
+?>

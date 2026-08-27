@@ -20,21 +20,21 @@
   /* ── Color Palette ── */
 
   /* Brand / Primary */
-  --color-charcoal:     #1a1a2e;
-  --color-deep-plum:    #16213e;
-  --color-midnight:     #0f3460;
+  --color-charcoal:     #1a1a1a;
+  --color-deep-plum:    #1B4D4D;
+  --color-midnight:     #163E3E;
 
   /* Accent */
-  --color-cta:          #e94560;
-  --color-cta-hover:    #c73850;
-  --color-cta-light:    #fde8ec;
+  --color-cta:          #1B4D4D;
+  --color-cta-hover:    #163E3E;
+  --color-cta-light:    #e8efee;
   --color-blush:        #f5a7a7;
   --color-gold:         #f0d080;
   --color-gold-dark:    #d4a800;
 
   /* Neutral */
   --color-white:        #ffffff;
-  --color-off-white:    #fafaf8;
+  --color-off-white:    #F8F6F3;
   --color-gray-50:      #f9f9f7;
   --color-gray-100:     #f4f4f2;
   --color-gray-200:     #e8e8e5;

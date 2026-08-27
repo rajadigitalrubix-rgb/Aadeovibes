@@ -3,7 +3,7 @@
  * Customer Register View
  */
 $extraCss = ['/assets/css/auth.css'];
-require VIEWS_PATH . '/customer/layouts/header.php';
+require VIEWS_PATH . '/customer/layouts/auth_header.php';
 
 $errors = $_SESSION['form_errors'] ?? [];
 $input  = $_SESSION['form_input']  ?? [];
@@ -13,6 +13,9 @@ unset($_SESSION['form_errors'], $_SESSION['form_input']);
 <div class="auth-page">
     <!-- Left Decorative Panel -->
     <div class="auth-panel" style="background: linear-gradient(145deg, var(--color-midnight) 0%, var(--color-charcoal) 100%);">
+        <a href="/" class="auth-panel__logo" aria-label="Aadeo Vibes home">
+            Aadeo <span>Vibes</span>
+        </a>
         <div class="auth-panel__content">
             <p class="auth-panel__eyebrow">Join the Club</p>
             <h1 class="auth-panel__heading">
@@ -205,5 +208,5 @@ if (pwInput && pwFill && pwText) {
 }
 JS;
 
-require VIEWS_PATH . '/customer/layouts/footer.php';
+require VIEWS_PATH . '/customer/layouts/auth_footer.php';
 ?>

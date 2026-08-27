@@ -55,8 +55,8 @@ $announcementText = $siteSettings['announcement_text'] ?? 'Free shipping on orde
     <!-- Stylesheets -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="/assets/css/design-system.css">
-    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/css/design-system.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/assets/css/main.css?v=<?= time() ?>">
     <?php if (!empty($extraCss)): ?>
         <?php foreach ($extraCss as $css): ?>
             <link rel="stylesheet" href="<?= $this->escape($css) ?>">
@@ -68,11 +68,7 @@ $announcementText = $siteSettings['announcement_text'] ?? 'Free shipping on orde
 <!-- Skip link for accessibility -->
 <a href="#main-content" class="skip-link">Skip to main content</a>
 
-<!-- Announcement Bar -->
-<div id="announcement-bar" class="announcement-bar" role="banner">
-    <p class="announcement-bar__text"><?= $this->escape($announcementText) ?></p>
-    <button class="announcement-bar__close" aria-label="Close announcement">✕</button>
-</div>
+
 
 <!-- Site Header -->
 <header class="site-header" role="banner">
@@ -98,20 +94,20 @@ $announcementText = $siteSettings['announcement_text'] ?? 'Free shipping on orde
             <div class="site-nav__item">
                 <a href="/category/women" class="site-nav__link">Women ▾</a>
                 <div class="site-nav__dropdown">
-                    <a href="/category/women/tops" class="site-nav__dropdown-item">Tops & Blouses</a>
-                    <a href="/category/women/dresses" class="site-nav__dropdown-item">Dresses</a>
-                    <a href="/category/women/bottoms" class="site-nav__dropdown-item">Bottoms</a>
-                    <a href="/category/women/western" class="site-nav__dropdown-item">Western Wear</a>
-                    <a href="/category/women/ethnic" class="site-nav__dropdown-item">Ethnic Wear</a>
+                    <a href="/category/women-tops" class="site-nav__dropdown-item">Tops & Blouses</a>
+                    <a href="/category/women-dresses" class="site-nav__dropdown-item">Dresses</a>
+                    <a href="/category/women-bottoms" class="site-nav__dropdown-item">Bottoms</a>
+                    <a href="/category/women-western" class="site-nav__dropdown-item">Western Wear</a>
+                    <a href="/category/women-ethnic" class="site-nav__dropdown-item">Ethnic Wear</a>
                 </div>
             </div>
             <div class="site-nav__item">
                 <a href="/category/men" class="site-nav__link">Men ▾</a>
                 <div class="site-nav__dropdown">
-                    <a href="/category/men/shirts" class="site-nav__dropdown-item">Shirts</a>
-                    <a href="/category/men/t-shirts" class="site-nav__dropdown-item">T-Shirts</a>
-                    <a href="/category/men/bottoms" class="site-nav__dropdown-item">Trousers & Jeans</a>
-                    <a href="/category/men/ethnic" class="site-nav__dropdown-item">Ethnic Wear</a>
+                    <a href="/category/men-shirts" class="site-nav__dropdown-item">Shirts</a>
+                    <a href="/category/men-tshirts" class="site-nav__dropdown-item">T-Shirts</a>
+                    <a href="/category/men-bottoms" class="site-nav__dropdown-item">Trousers & Jeans</a>
+                    <a href="/category/men-ethnic" class="site-nav__dropdown-item">Ethnic Wear</a>
                 </div>
             </div>
             <div class="site-nav__item">

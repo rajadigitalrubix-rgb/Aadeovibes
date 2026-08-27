@@ -130,7 +130,7 @@ abstract class BaseController
 
     protected function validateCsrf(): void
     {
-        $token = $_POST['_csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
+        $token = $_POST['_csrf_token'] ?? $_POST['csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
 
         if (!hash_equals($_SESSION['_csrf_token'] ?? '', $token)) {
             $this->jsonError('Invalid security token. Please refresh and try again.', 403);
