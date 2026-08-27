@@ -47,16 +47,20 @@ $router->post('/admin/products/bulk',         ProductController::class . '@bulk'
 // ──────────────────────────────────────────
 // Admin Categories
 // ──────────────────────────────────────────
-$router->get('/admin/categories',            CategoryController::class . '@index');
-$router->post('/admin/categories',           CategoryController::class . '@store');
-$router->post('/admin/categories/{id}/edit', CategoryController::class . '@update');
+$router->get('/admin/categories',              CategoryController::class . '@index');
+$router->get('/admin/categories/create',       CategoryController::class . '@create');
+$router->post('/admin/categories/create',      CategoryController::class . '@store');
+$router->get('/admin/categories/{id}/edit',    CategoryController::class . '@edit');
+$router->post('/admin/categories/{id}/edit',   CategoryController::class . '@update');
 $router->post('/admin/categories/{id}/delete', CategoryController::class . '@delete');
 
 // ──────────────────────────────────────────
 // Admin Brands
 // ──────────────────────────────────────────
 $router->get('/admin/brands',              BrandController::class . '@index');
-$router->post('/admin/brands',             BrandController::class . '@store');
+$router->get('/admin/brands/create',       BrandController::class . '@create');
+$router->post('/admin/brands/create',      BrandController::class . '@store');
+$router->get('/admin/brands/{id}/edit',    BrandController::class . '@edit');
 $router->post('/admin/brands/{id}/edit',   BrandController::class . '@update');
 $router->post('/admin/brands/{id}/delete', BrandController::class . '@delete');
 
