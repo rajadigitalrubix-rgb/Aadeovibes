@@ -8,7 +8,7 @@
    ============================================================ */
 
 .auth-page {
-  min-height: 100vh;
+  min-height: calc(100vh - 85px); /* Adjusted for header height */
   display: grid;
   grid-template-columns: 1fr 1fr;
 }

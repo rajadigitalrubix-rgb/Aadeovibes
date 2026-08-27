@@ -9,9 +9,6 @@ require VIEWS_PATH . '/customer/layouts/header.php';
 <div class="auth-page">
     <!-- Left Decorative Panel -->
     <div class="auth-panel">
-        <a href="/" class="auth-panel__logo" aria-label="Aadeo Vibes home">
-            Aadeo <span>Vibes</span>
-        </a>
         <div class="auth-panel__content">
             <p class="auth-panel__eyebrow">Welcome Back</p>
             <h1 class="auth-panel__heading">
@@ -21,15 +18,6 @@ require VIEWS_PATH . '/customer/layouts/header.php';
             <p class="auth-panel__description">
                 Sign in to manage your orders, track shipments, and access your curated wishlist of exclusive fashion pieces.
             </p>
-
-            <div class="auth-panel__card">
-                <img src="/assets/img/hero-collection.jpg" alt="Featured product" class="auth-panel__card-img">
-                <div class="auth-panel__card-text">
-                    <div class="auth-panel__card-name">Midnight Velvet Dress</div>
-                    <div class="auth-panel__card-price">₹4,999</div>
-                    <span class="auth-panel__card-badge">Back in Stock</span>
-                </div>
-            </div>
         </div>
     </div>
 
