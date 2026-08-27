@@ -32,7 +32,7 @@ jobs:
             mkdir -p "$TARGET"
 
             # Write .env from GitHub Secrets
-            cat > "$TARGET/../.env" <<'ENVEOF'
+            cat > "$TARGET/.env" <<'ENVEOF'
             APP_NAME=Aadeo Vibes
             APP_URL=https://aadeo.digitalrubix.site
             APP_ENV=production
@@ -60,9 +60,9 @@ jobs:
             mkdir -p "$TARGET/uploads/reviews"
             mkdir -p "$TARGET/uploads/avatars"
             mkdir -p "$TARGET/uploads/temp"
-            mkdir -p "$TARGET/../storage/logs"
-            mkdir -p "$TARGET/../storage/cache"
-            chmod 755 "$TARGET/uploads" "$TARGET/../storage"
+            mkdir -p "$TARGET/storage/logs"
+            mkdir -p "$TARGET/storage/cache"
+            chmod 755 "$TARGET/uploads" "$TARGET/storage"
 
       # ──────────────────────────────────────────
       # 3. SCP files to server
