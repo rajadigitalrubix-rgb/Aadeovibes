@@ -10,6 +10,11 @@
 
 declare(strict_types=1);
 
+// TEMPORARY: Enable error reporting for debugging 500 error
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
+error_reporting(E_ALL);
+
 // ──────────────────────────────────────────
 // Define root paths
 // ──────────────────────────────────────────
