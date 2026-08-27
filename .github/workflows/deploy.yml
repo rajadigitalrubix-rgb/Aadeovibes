@@ -91,9 +91,10 @@ jobs:
           script: |
             TARGET=~/domains/aadeo.digitalrubix.site/public_html
 
-            # Move .htaccess and index.php to web root (they are in public/)
-            # The public/ folder IS the web root on Hostinger
-            # Copy public/* to root and keep the rest above
+            # Remove default hostinger files if they exist so they don't override our app
+            rm -f "$TARGET/index.html"
+            rm -f "$TARGET/default.php"
+
             echo "Deployment complete: $(date)"
 
       # ──────────────────────────────────────────
