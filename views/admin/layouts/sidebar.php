@@ -25,8 +25,14 @@ function isActive($prefix, $path) {
             <a href="/admin/orders" class="admin-nav-link <?= isActive('/admin/orders', $path) ?>">
                 <span>🛍️</span> Orders
             </a>
+            <a href="/admin/returns" class="admin-nav-link <?= isActive('/admin/returns', $path) ?>">
+                <span>🔄</span> Returns
+            </a>
             <a href="/admin/customers" class="admin-nav-link <?= isActive('/admin/customers', $path) ?>">
                 <span>👥</span> Customers
+            </a>
+            <a href="/admin/reports" class="admin-nav-link <?= isActive('/admin/reports', $path) ?>">
+                <span>📈</span> Reports
             </a>
         </div>
 
@@ -34,6 +40,9 @@ function isActive($prefix, $path) {
             <div class="admin-nav-group__title">Catalog</div>
             <a href="/admin/products" class="admin-nav-link <?= isActive('/admin/products', $path) ?>">
                 <span>👗</span> Products
+            </a>
+            <a href="/admin/inventory" class="admin-nav-link <?= isActive('/admin/inventory', $path) ?>">
+                <span>📦</span> Inventory
             </a>
             <a href="/admin/categories" class="admin-nav-link <?= isActive('/admin/categories', $path) ?>">
                 <span>📁</span> Categories
