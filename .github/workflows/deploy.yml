@@ -18,9 +18,37 @@ jobs:
         uses: actions/checkout@v4
 
       # ──────────────────────────────────────────
-      # 2. Deploy via SSH — create .env on server + sync files
+      # 2. Create .env file locally from secrets
       # ──────────────────────────────────────────
-      - name: Create .env on server
+      - name: Create .env file
+        run: |
+          cat > .env << EOF
+          APP_NAME=Aadeo Vibes
+          APP_URL=https://aadeo.digitalrubix.site
+          APP_ENV=production
+          APP_DEBUG=false
+          APP_SECRET=${{ secrets.APP_SECRET }}
+          DB_HOST=localhost
+          DB_PORT=3306
+          DB_NAME=u406313474_aadeo
+          DB_USER=u406313474_aadeo
+          DB_PASS=${{ secrets.DB_PASS }}
+          DB_CHARSET=utf8mb4
+          SESSION_NAME=aadeo_sess
+          SESSION_LIFETIME=7200
+          SESSION_DOMAIN=aadeo.digitalrubix.site
+          MAIL_HOST=${{ secrets.MAIL_HOST }}
+          MAIL_PORT=587
+          MAIL_USERNAME=${{ secrets.MAIL_USERNAME }}
+          MAIL_PASSWORD=${{ secrets.MAIL_PASSWORD }}
+          MAIL_ENCRYPTION=tls
+          MAIL_FROM_NAME=Aadeo Vibes
+          EOF
+
+      # ──────────────────────────────────────────
+      # 3. Create required directories on server
+      # ──────────────────────────────────────────
+      - name: Setup server directories
         uses: appleboy/ssh-action@v1.0.3
         with:
           host:     ${{ secrets.HOSTINGER_HOST }}
@@ -29,43 +57,15 @@ jobs:
           port:     ${{ secrets.HOSTINGER_PORT }}
           script: |
             TARGET=~/domains/aadeo.digitalrubix.site/public_html
-            mkdir -p "$TARGET"
-
-            # Write .env from GitHub Secrets
-            cat > "$TARGET/.env" <<'ENVEOF'
-            APP_NAME=Aadeo Vibes
-            APP_URL=https://aadeo.digitalrubix.site
-            APP_ENV=production
-            APP_DEBUG=false
-            APP_SECRET=${{ secrets.APP_SECRET }}
-            DB_HOST=localhost
-            DB_PORT=3306
-            DB_NAME=u406313474_aadeo
-            DB_USER=u406313474_aadeo
-            DB_PASS=${{ secrets.DB_PASS }}
-            DB_CHARSET=utf8mb4
-            SESSION_NAME=aadeo_sess
-            SESSION_LIFETIME=7200
-            SESSION_DOMAIN=aadeo.digitalrubix.site
-            MAIL_HOST=${{ secrets.MAIL_HOST }}
-            MAIL_PORT=587
-            MAIL_USERNAME=${{ secrets.MAIL_USERNAME }}
-            MAIL_PASSWORD=${{ secrets.MAIL_PASSWORD }}
-            MAIL_ENCRYPTION=tls
-            MAIL_FROM_NAME=Aadeo Vibes
-            ENVEOF
-
-            # Create required directories
             mkdir -p "$TARGET/uploads/products"
             mkdir -p "$TARGET/uploads/reviews"
             mkdir -p "$TARGET/uploads/avatars"
             mkdir -p "$TARGET/uploads/temp"
             mkdir -p "$TARGET/storage/logs"
             mkdir -p "$TARGET/storage/cache"
-            chmod 755 "$TARGET/uploads" "$TARGET/storage"
 
       # ──────────────────────────────────────────
-      # 3. SCP files to server
+      # 4. Deploy all files via SCP (including .env)
       # ──────────────────────────────────────────
       - name: Deploy files via SCP
         uses: appleboy/scp-action@v0.1.7
@@ -74,14 +74,14 @@ jobs:
           username: ${{ secrets.HOSTINGER_USERNAME }}
           password: ${{ secrets.HOSTINGER_PASSWORD }}
           port:     ${{ secrets.HOSTINGER_PORT }}
-          source:   ".,!.git,!.github,!.env,!.env.*,!node_modules,!storage"
+          source:   ".,!.git,!.github,!node_modules,!storage"
           target:   ~/domains/aadeo.digitalrubix.site/public_html
           strip_components: 0
 
       # ──────────────────────────────────────────
-      # 4. Post-deploy tasks
+      # 5. Post-deploy cleanup
       # ──────────────────────────────────────────
-      - name: Post-deploy setup
+      - name: Post-deploy cleanup
         uses: appleboy/ssh-action@v1.0.3
         with:
           host:     ${{ secrets.HOSTINGER_HOST }}
@@ -91,18 +91,22 @@ jobs:
           script: |
             TARGET=~/domains/aadeo.digitalrubix.site/public_html
 
-            # Remove default hostinger files if they exist so they don't override our app
+            # Remove default Hostinger placeholder files
             rm -f "$TARGET/index.html"
             rm -f "$TARGET/default.php"
+
+            # Set permissions
+            chmod 755 "$TARGET/uploads" "$TARGET/storage" 2>/dev/null || true
+            chmod 600 "$TARGET/.env" 2>/dev/null || true
 
             echo "Deployment complete: $(date)"
 
       # ──────────────────────────────────────────
-      # 5. Health check
+      # 6. Health check
       # ──────────────────────────────────────────
       - name: Health check
         run: |
-          sleep 10
+          sleep 15
           STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://aadeo.digitalrubix.site/)
           echo "HTTP Status: $STATUS"
           if [ "$STATUS" != "200" ] && [ "$STATUS" != "302" ]; then
