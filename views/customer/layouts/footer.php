@@ -54,18 +54,12 @@
 
             <!-- Newsletter -->
             <div>
-                <h3 class="footer-col__title">Stay Updated</h3>
-                <p class="footer-newsletter__label">Get exclusive deals and style inspiration straight to your inbox.</p>
-                <form class="footer-newsletter__form" id="newsletter-form" novalidate>
-                    <input
-                        type="email"
-                        class="footer-newsletter__input"
-                        id="newsletter-email"
-                        placeholder="Your email address"
-                        required
-                        aria-label="Email address for newsletter"
-                    >
-                    <button type="submit" class="btn btn--primary btn--sm">Subscribe</button>
+                <h4 class="site-footer__title">Newsletter</h4>
+                <p>Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.</p>
+                <form action="/newsletter/subscribe" method="POST" style="display: flex; gap: var(--space-2); margin-top: var(--space-4);">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken ?? '') ?>">
+                    <input type="email" name="email" class="form-input" placeholder="Enter your email" required style="flex: 1;">
+                    <button type="submit" class="btn btn--primary">Subscribe</button>
                 </form>
                 <p class="form-hint" style="margin-top: var(--space-3); color: rgba(255,255,255,0.35);">
                     No spam. Unsubscribe anytime.

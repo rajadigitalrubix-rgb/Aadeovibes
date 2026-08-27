@@ -11,6 +11,9 @@ use AadeoVibes\App\Controllers\Customer\HomeController;
 use AadeoVibes\App\Controllers\Customer\ShopController;
 use AadeoVibes\App\Controllers\Customer\CartController;
 use AadeoVibes\App\Controllers\Customer\AccountController;
+use AadeoVibes\App\Controllers\Customer\ReviewController;
+use AadeoVibes\App\Controllers\Customer\NewsletterController;
+use AadeoVibes\App\Controllers\Customer\SitemapController;
 use AadeoVibes\App\Controllers\Customer\AuthController;
 use AadeoVibes\App\Controllers\Customer\WishlistController;
 use AadeoVibes\App\Controllers\Customer\CheckoutController;
@@ -41,7 +44,10 @@ $router->post('/reset-password/{token}', AuthController::class . '@resetPassword
 $router->get('/shop',                ShopController::class . '@index');
 $router->get('/product/{slug}',      ShopController::class . '@show');
 $router->get('/category/{slug}',     ShopController::class . '@category');
-$router->get('/search',              ShopController::class . '@search');
+$router->get('/search',              HomeController::class . '@search');
+
+$router->post('/newsletter/subscribe', NewsletterController::class . '@subscribe');
+$router->get('/sitemap.xml',         SitemapController::class . '@index');
 
 // ──────────────────────────────────────────
 // Cart

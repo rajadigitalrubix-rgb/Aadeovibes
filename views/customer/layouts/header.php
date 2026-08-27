@@ -22,17 +22,28 @@ $announcementText = $siteSettings['announcement_text'] ?? 'Free shipping on orde
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
     <!-- SEO -->
-    <title><?= $this->escape($pageTitle ?? 'Aadeo Vibes — Premium Fashion') ?></title>
-    <meta name="description" content="<?= $this->escape($pageDescription ?? 'Discover premium fashion at Aadeo Vibes. Shop the latest collections in clothing, accessories, and more.') ?>">
-    <meta name="keywords"    content="<?= $this->escape($pageKeywords ?? 'fashion, clothing, premium, India') ?>">
-    <link rel="canonical"    href="<?= $this->escape((getenv('APP_URL') ?: '') . ($_SERVER['REQUEST_URI'] ?? '/')) ?>">
-
-    <!-- Open Graph -->
-    <meta property="og:type"        content="website">
-    <meta property="og:site_name"   content="Aadeo Vibes">
     <meta property="og:title"       content="<?= $this->escape($pageTitle ?? 'Aadeo Vibes') ?>">
     <meta property="og:description" content="<?= $this->escape($pageDescription ?? 'Premium fashion for every occasion.') ?>">
     <meta property="og:image"       content="<?= $this->escape(getenv('APP_URL') ?? '') ?>/assets/img/og-image.jpg">
+
+    <!-- JSON-LD Schema Markup for Products -->
+    <?php if (isset($product)): ?>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "Product",
+      "name": "<?= $this->escape($product['name']) ?>",
+      "description": "<?= $this->escape($pageDescription ?? $product['name']) ?>",
+      "sku": "<?= $this->escape($product['sku']) ?>",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "INR",
+        "price": "<?= $product['price'] ?>",
+        "availability": "<?= $product['stock_quantity'] > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock' ?>"
+      }
+    }
+    </script>
+    <?php endif; ?>
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico">
