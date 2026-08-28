@@ -21,14 +21,18 @@ class NewArrivalController extends BaseController
     public function index(): void
     {
         $products = $this->db->fetchAll(
-            "SELECT p.id, p.name, p.status
+            "SELECT p.id, p.name, p.status, p.is_new_arrival
              FROM products p
              WHERE p.status = 'published'
              ORDER BY p.name"
         );
         
-        $assigned = $this->db->fetchAll("SELECT product_id FROM new_arrivals");
-        $assignedIds = array_column($assigned, 'product_id');
+        $assignedIds = [];
+        foreach ($products as $p) {
+            if ($p['is_new_arrival']) {
+                $assignedIds[] = $p['id'];
+            }
+        }
 
         $pageTitle = 'Manage New Arrivals';
         $flash = $this->getFlash();
@@ -42,18 +46,20 @@ class NewArrivalController extends BaseController
         $productIds = array_map('intval', $_POST['product_ids'] ?? []);
 
         try {
-            $this->db->execute("DELETE FROM new_arrivals");
-            foreach ($productIds as $pid) {
-                if ($pid > 0) {
-                    $this->db->insert(
-                        "INSERT IGNORE INTO new_arrivals (product_id) VALUES (?)",
-                        [$pid]
-                    );
-                }
+            // Reset all to 0
+            $this->db->execute("UPDATE products SET is_new_arrival = 0");
+            
+            // Set selected to 1
+            if (!empty($productIds)) {
+                $placeholders = str_repeat('?,', count($productIds) - 1) . '?';
+                $this->db->execute(
+                    "UPDATE products SET is_new_arrival = 1 WHERE id IN ($placeholders)",
+                    $productIds
+                );
             }
             $this->flash('success', 'New Arrivals updated successfully.');
         } catch (\Exception $e) {
-            $this->flash('error', 'Failed to update New Arrivals.');
+            $this->flash('error', 'Failed to update New Arrivals: ' . $e->getMessage());
         }
 
         $this->redirect('/admin/new-arrivals');

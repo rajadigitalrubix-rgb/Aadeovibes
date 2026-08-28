@@ -548,7 +548,7 @@ function productCard(array $p, $ctrl): string {
                             <div class="hero-slide__eyebrow"><?= htmlspecialchars($slider['subtitle']) ?></div>
                         <?php endif; ?>
                         <h1 class="hero-slide__title">
-                            <?= nl2br(htmlspecialchars($slider['title'])) ?>
+                            <?= nl2br(str_replace(['&lt;em&gt;', '&lt;/em&gt;'], ['<em>', '</em>'], htmlspecialchars($slider['title'] ?? ''))) ?>
                         </h1>
                         <?php
                         $btnText = $slider['button_text'] ?? '';
@@ -657,9 +657,7 @@ function productCard(array $p, $ctrl): string {
                             <?= htmlspecialchars($offer['discount_text']) ?>
                         </p>
                     </div>
-                    <?php if ($offer['link']): ?>
-                    <a href="<?= htmlspecialchars($offer['link']) ?>" class="btn btn--secondary btn--sm">Shop Offer</a>
-                    <?php endif; ?>
+                    <a href="<?= htmlspecialchars($offer['link'] ?: '/offer/' . $offer['id']) ?>" class="btn btn--secondary btn--sm">Shop Offer</a>
                 </div>
 
                 <?php if (!empty($offer['products_list'])): ?>

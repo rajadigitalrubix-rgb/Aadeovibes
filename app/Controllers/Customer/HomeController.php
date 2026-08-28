@@ -34,10 +34,9 @@ class HomeController extends BaseController
                     b.name AS brand_name,
                     (SELECT url FROM product_images WHERE product_id = p.id AND is_primary = 1 LIMIT 1) AS image
              FROM products p
-             INNER JOIN new_arrivals na ON na.product_id = p.id
              LEFT JOIN brands b ON b.id = p.brand_id
-             WHERE p.status = ?
-             ORDER BY na.sort_order ASC, p.created_at DESC
+             WHERE p.status = ? AND p.is_new_arrival = 1
+             ORDER BY p.created_at DESC
              LIMIT 8',
             ['published']
         );
@@ -86,7 +85,8 @@ class HomeController extends BaseController
                      LEFT JOIN brands b ON b.id = p.brand_id
                      JOIN current_offer_products cop ON cop.product_id = p.id
                      WHERE cop.offer_id = ? AND p.status = 'published'
-                     ORDER BY p.created_at DESC",
+                     ORDER BY p.created_at DESC
+                     LIMIT 8",
                     [$offer['id']]
                 );
             }
@@ -119,7 +119,8 @@ class HomeController extends BaseController
                      LEFT JOIN brands b ON b.id = p.brand_id
                      JOIN collection_products cp ON cp.product_id = p.id
                      WHERE cp.collection_id = ? AND p.status = 'published'
-                     ORDER BY p.created_at DESC",
+                     ORDER BY p.created_at DESC
+                     LIMIT 8",
                     [$col['id']]
                 );
             }
