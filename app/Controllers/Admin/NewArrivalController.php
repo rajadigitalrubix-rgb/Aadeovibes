@@ -21,7 +21,7 @@ class NewArrivalController extends BaseController
     public function index(): void
     {
         $products = $this->db->fetchAll(
-            "SELECT p.id, p.name, c.name AS category_name, p.status, p.stock_quantity
+            "SELECT p.id, p.name, c.name AS category_name, p.status
              FROM products p
              LEFT JOIN categories c ON c.id = p.category_id
              WHERE p.status = 'published'

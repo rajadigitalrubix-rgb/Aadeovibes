@@ -61,8 +61,7 @@ class HomeController extends BaseController
             'SELECT id, name, slug, image, description
              FROM categories
              WHERE show_in_collections = 1 AND is_active = 1
-             ORDER BY sort_order
-             LIMIT 6'
+             ORDER BY sort_order'
         );
 
         // Fetch Current Offers
@@ -72,8 +71,7 @@ class HomeController extends BaseController
                 'SELECT id, title, discount_text, link, image, null AS category_name, null AS category_slug
                  FROM current_offers
                  WHERE is_active = 1
-                 ORDER BY sort_order ASC
-                 LIMIT 4'
+                 ORDER BY sort_order ASC'
             );
             foreach ($currentOffers as &$offer) {
                 // Fetch products for this offer
@@ -101,8 +99,7 @@ class HomeController extends BaseController
                 'SELECT c.*
                  FROM collections c
                  WHERE c.is_active = 1
-                 ORDER BY c.sort_order ASC, c.created_at DESC
-                 LIMIT 5'
+                 ORDER BY c.sort_order ASC, c.created_at DESC'
             );
             foreach ($bestCollections as &$col) {
                 // Fetch products for this collection
