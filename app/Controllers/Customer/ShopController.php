@@ -56,17 +56,17 @@ class ShopController extends BaseController
              b.name as brand_name 
              FROM products p
              LEFT JOIN brands b ON p.brand_id = b.id
-             WHERE p.status = 'published' AND EXISTS (SELECT 1 FROM category_product cp WHERE cp.product_id = p.id AND cp.category_id = ?)
+             WHERE p.status = 'published' AND EXISTS (SELECT 1 FROM category_product cp WHERE cp.product_id = p.id AND (cp.category_id = ? OR cp.category_id IN (SELECT id FROM categories WHERE parent_id = ?)))
              ORDER BY p.created_at DESC
              LIMIT $limit OFFSET $offset",
-            [$category['id']]
+            [$category['id'], $category['id']]
         );
 
         $totalProducts = $this->db->fetchOne(
             "SELECT COUNT(p.id) as cnt 
              FROM products p
-             WHERE p.status = 'published' AND EXISTS (SELECT 1 FROM category_product cp WHERE cp.product_id = p.id AND cp.category_id = ?)",
-            [$category['id']]
+             WHERE p.status = 'published' AND EXISTS (SELECT 1 FROM category_product cp WHERE cp.product_id = p.id AND (cp.category_id = ? OR cp.category_id IN (SELECT id FROM categories WHERE parent_id = ?)))",
+            [$category['id'], $category['id']]
         )['cnt'] ?? 0;
         $totalPages = ceil($totalProducts / $limit);
 
@@ -81,7 +81,7 @@ class ShopController extends BaseController
         // For collection, there is no slug column in collections table. We have type or id?
         // Wait, did we add a slug to collections? Let's check DB schema.
         // I will use type as slug since type is string like 'day_wear'.
-        $collection = $this->db->fetchOne("SELECT * FROM collections WHERE type = ? AND is_active = 1", [$slug]);
+        $collection = $this->db->fetchOne("SELECT * FROM collections WHERE slug = ? AND is_active = 1", [$slug]);
         if (!$collection) {
             $this->redirect('/404');
         }
