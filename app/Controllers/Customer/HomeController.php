@@ -64,6 +64,15 @@ class HomeController extends BaseController
              LIMIT 6'
         );
 
+        // Fetch categories marked as featured offer
+        $offerCategories = $this->db->fetchAll(
+            'SELECT id, name, slug, image, description
+             FROM categories
+             WHERE is_active = 1 AND is_featured = 1
+             ORDER BY sort_order
+             LIMIT 4'
+        );
+
         $pageTitle       = 'Aadeo Vibes — Premium Fashion Store India';
         $pageDescription = 'Shop premium clothing, ethnic wear, western fashion and accessories at Aadeo Vibes. Free shipping above ₹999.';
 
@@ -78,7 +87,8 @@ class HomeController extends BaseController
         }
 
         $this->render('customer/home/index', compact(
-            'featured', 'newArrivals', 'bestSellers', 'categories', 'sliders', 'homeSettings', 'pageTitle', 'pageDescription'
+            'featured', 'newArrivals', 'bestSellers', 'categories', 'offerCategories',
+            'sliders', 'homeSettings', 'pageTitle', 'pageDescription'
         ));
     }
 }
