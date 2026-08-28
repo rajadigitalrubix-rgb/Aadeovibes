@@ -47,6 +47,7 @@ $router->get('/product/{slug}',      ShopController::class . '@show');
 $router->post('/product/{id}/review', ReviewController::class . '@store');
 $router->get('/category/{slug}',     ShopController::class . '@category');
 $router->get('/collection/{slug}',   ShopController::class . '@collection');
+$router->get('/offer/{id}',          ShopController::class . '@offer');
 $router->get('/new-arrivals',        ShopController::class . '@newArrivals');
 $router->get('/search',              HomeController::class . '@search');
 
