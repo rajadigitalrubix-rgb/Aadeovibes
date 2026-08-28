@@ -21,8 +21,6 @@ use AadeoVibes\App\Controllers\Admin\ShippingController;
 use AadeoVibes\App\Controllers\Admin\ReportController;
 use AadeoVibes\App\Controllers\Admin\SettingsController;
 use AadeoVibes\App\Controllers\Admin\StaffController;
-use AadeoVibes\App\Controllers\Admin\MediaController;
-use AadeoVibes\App\Controllers\Admin\AuditController;
 use AadeoVibes\App\Controllers\Admin\AdminAuthController;
 use AadeoVibes\App\Controllers\Admin\HomepageSettingsController;
 use AadeoVibes\App\Controllers\Admin\SliderController;
@@ -157,18 +155,6 @@ $router->post('/admin/staff/{id}/edit',  StaffController::class . '@update');
 $router->post('/admin/staff/{id}/delete', StaffController::class . '@delete');
 $router->get('/admin/roles',             StaffController::class . '@roles');
 $router->post('/admin/roles/{id}/permissions', StaffController::class . '@updatePermissions');
-
-// ──────────────────────────────────────────
-// Admin Media
-// ──────────────────────────────────────────
-$router->get('/admin/media',         MediaController::class . '@index');
-$router->post('/admin/media/upload', MediaController::class . '@upload');
-$router->post('/admin/media/{id}/delete', MediaController::class . '@delete');
-
-// ──────────────────────────────────────────
-// Admin Audit Logs
-// ──────────────────────────────────────────
-$router->get('/admin/audit-logs', AuditController::class . '@index');
 
 // ──────────────────────────────────────────
 // Admin Sliders

@@ -19,11 +19,17 @@ class InventoryController extends BaseController
 
     public function index(): void
     {
-        // Get products with their stock levels
+        // Get variants with their stock levels
         $products = $this->db->fetchAll("
-            SELECT id, name, sku, stock_quantity, status 
-            FROM products 
-            ORDER BY stock_quantity ASC, name ASC
+            SELECT v.id, 
+                   TRIM(CONCAT(p.name, ' ', COALESCE(v.color, ''), ' ', COALESCE(v.size, ''))) as name, 
+                   v.sku, 
+                   p.status, 
+                   COALESCE(i.quantity_available, 0) as stock_quantity 
+            FROM product_variants v
+            JOIN products p ON v.product_id = p.id
+            LEFT JOIN inventory i ON v.id = i.variant_id
+            ORDER BY stock_quantity ASC, p.name ASC
         ");
 
         $pageTitle = 'Inventory Management';
@@ -40,11 +46,19 @@ class InventoryController extends BaseController
         
         $this->db->beginTransaction();
         try {
-            foreach ($updates as $productId => $quantity) {
-                $this->db->update(
-                    "UPDATE products SET stock_quantity = ?, updated_at = NOW() WHERE id = ?",
-                    [(int)$quantity, $productId]
-                );
+            foreach ($updates as $variantId => $quantity) {
+                $exists = $this->db->fetchOne("SELECT id FROM inventory WHERE variant_id = ?", [$variantId]);
+                if ($exists) {
+                    $this->db->update(
+                        "UPDATE inventory SET quantity_available = ?, updated_at = NOW() WHERE variant_id = ?",
+                        [(int)$quantity, $variantId]
+                    );
+                } else {
+                    $this->db->insert(
+                        "INSERT INTO inventory (variant_id, quantity_available, low_stock_threshold) VALUES (?, ?, 5)",
+                        [$variantId, (int)$quantity]
+                    );
+                }
             }
             $this->db->commit();
             $this->flash('success', 'Inventory updated successfully.');
