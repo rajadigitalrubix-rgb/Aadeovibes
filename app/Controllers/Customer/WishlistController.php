@@ -25,7 +25,7 @@ class WishlistController extends BaseController
             "SELECT p.* 
              FROM products p
              JOIN wishlists w ON p.id = w.product_id
-             WHERE w.user_id = ? AND p.is_active = 1
+             WHERE w.user_id = ? AND p.status = 'published'
              ORDER BY w.created_at DESC",
             [$userId]
         );

@@ -27,7 +27,7 @@ class CartController extends BaseController
             $placeholders = implode(',', array_fill(0, count($productIds), '?'));
             
             $products = $this->db->fetchAll(
-                "SELECT id, name, slug, base_price, sale_price FROM products WHERE id IN ($placeholders) AND status = 'active'",
+                "SELECT id, name, slug, base_price, sale_price FROM products WHERE id IN ($placeholders) AND status = 'published'",
                 $productIds
             );
 

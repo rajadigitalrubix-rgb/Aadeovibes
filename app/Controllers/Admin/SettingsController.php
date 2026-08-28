@@ -40,6 +40,9 @@ class SettingsController extends BaseController
             'site_name',
             'contact_email',
             'contact_phone',
+            'contact_address',
+            'contact_city',
+            'contact_state',
             'currency',
             'shipping_flat_rate',
             'free_shipping_threshold',
@@ -47,7 +50,16 @@ class SettingsController extends BaseController
             'social_facebook',
             'social_pinterest',
             'social_youtube',
-            'social_whatsapp' // Just mapping it in case we need
+            'social_twitter',
+            'social_whatsapp',
+            'social_linkedin',
+            'announcement_text',
+            'home_current_offers_title',
+            'home_current_offers_desc',
+            'footer_tagline',
+            'business_hours',
+            'seo_meta_title',
+            'seo_meta_description',
         ];
 
         foreach ($_POST as $key => $value) {
@@ -67,29 +79,38 @@ class SettingsController extends BaseController
             }
         }
 
-        // Handle file upload for footer_payment_icons
-        if (isset($_FILES['footer_payment_icons']) && $_FILES['footer_payment_icons']['error'] === UPLOAD_ERR_OK) {
-            $tmpName = $_FILES['footer_payment_icons']['tmp_name'];
-            $name = basename($_FILES['footer_payment_icons']['name']);
-            $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
-            if (in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'svg', 'webp'])) {
-                $uploadDir = PUBLIC_PATH . '/assets/uploads/settings/';
-                if (!is_dir($uploadDir)) {
-                    mkdir($uploadDir, 0777, true);
-                }
-                $filename = uniqid('pay_') . '.' . $ext;
-                if (move_uploaded_file($tmpName, $uploadDir . $filename)) {
-                    $url = '/assets/uploads/settings/' . $filename;
-                    
-                    $exists = $this->db->fetchOne("SELECT id FROM settings WHERE `key` = ?", ['footer_payment_icons']);
-                    if ($exists) {
-                        $this->db->execute("UPDATE settings SET `value` = ?, updated_at = NOW() WHERE `key` = ?", [$url, 'footer_payment_icons']);
-                    } else {
-                        $this->db->insert("INSERT INTO settings (`key`, `value`, `type`, `group`) VALUES (?, ?, 'string', 'general')", ['footer_payment_icons', $url]);
+        // Allowed image extensions
+        $allowedImageExts = ['jpg', 'jpeg', 'png', 'gif', 'svg', 'webp', 'avif', 'ico', 'bmp'];
+
+        // Helper: handle image upload
+        $handleUpload = function(string $fileKey, string $settingKey, string $prefix) use ($allowedImageExts): void {
+            if (isset($_FILES[$fileKey]) && $_FILES[$fileKey]['error'] === UPLOAD_ERR_OK) {
+                $tmpName = $_FILES[$fileKey]['tmp_name'];
+                $name    = basename($_FILES[$fileKey]['name']);
+                $ext     = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+
+                if (in_array($ext, $allowedImageExts)) {
+                    $uploadDir = PUBLIC_PATH . '/assets/uploads/settings/';
+                    if (!is_dir($uploadDir)) {
+                        mkdir($uploadDir, 0777, true);
+                    }
+                    $filename = uniqid($prefix . '_') . '.' . $ext;
+                    if (move_uploaded_file($tmpName, $uploadDir . $filename)) {
+                        $url    = '/assets/uploads/settings/' . $filename;
+                        $exists = $this->db->fetchOne("SELECT id FROM settings WHERE `key` = ?", [$settingKey]);
+                        if ($exists) {
+                            $this->db->execute("UPDATE settings SET `value` = ?, updated_at = NOW() WHERE `key` = ?", [$url, $settingKey]);
+                        } else {
+                            $this->db->insert("INSERT INTO settings (`key`, `value`, `type`, `group`) VALUES (?, ?, 'string', 'general')", [$settingKey, $url]);
+                        }
                     }
                 }
             }
-        }
+        };
+
+        $handleUpload('site_logo',            'site_logo',            'logo');
+        $handleUpload('site_favicon',         'site_favicon',         'favicon');
+        $handleUpload('footer_payment_icons', 'footer_payment_icons', 'pay');
 
         $this->flash('success', 'Settings updated successfully.');
         $this->redirect('/admin/settings');

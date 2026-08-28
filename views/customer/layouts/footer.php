@@ -205,40 +205,105 @@
         <div class="site-footer__bottom">
             <!-- Payment Icons -->
             <div class="footer-payment-icons">
-                <!-- UPI -->
-                <span class="footer-payment-badge">UPI</span>
-                <!-- Net Banking -->
-                <span class="footer-payment-badge">NetBanking</span>
-                <!-- PayTM -->
-                <span class="footer-payment-badge">Paytm</span>
-                <!-- PayPal -->
-                <span class="footer-payment-badge">PayPal</span>
-                <!-- RuPay -->
-                <span class="footer-payment-badge">RuPay</span>
-                <!-- Visa -->
-                <span class="footer-payment-badge">Visa</span>
-                <!-- Mastercard -->
-                <span class="footer-payment-badge">Mastercard</span>
+                <?php $paymentImg = $siteSettings['footer_payment_icons'] ?? ''; ?>
+                <?php if ($paymentImg): ?>
+                    <img src="<?= htmlspecialchars($paymentImg) ?>" alt="Payment Methods" style="max-height:36px;object-fit:contain;">
+                <?php else: ?>
+                    <span class="footer-payment-badge">UPI</span>
+                    <span class="footer-payment-badge">NetBanking</span>
+                    <span class="footer-payment-badge">Paytm</span>
+                    <span class="footer-payment-badge">PayPal</span>
+                    <span class="footer-payment-badge">RuPay</span>
+                    <span class="footer-payment-badge">Visa</span>
+                    <span class="footer-payment-badge">Mastercard</span>
+                <?php endif; ?>
             </div>
 
             <!-- Business hours & Contact -->
             <div class="footer-bottom-info">
-                10:00am – 6:00pm IST, Mon–Sat &nbsp;|&nbsp;
-                <?= htmlspecialchars($siteSettings['contact_phone'] ?? '+91 9999999999') ?> &nbsp;|&nbsp;
-                <a href="mailto:<?= htmlspecialchars($siteSettings['contact_email'] ?? 'hello@aadeovibes.com') ?>">
+                <?= htmlspecialchars($siteSettings['business_hours'] ?? '10:00am – 6:00pm IST, Mon–Sat') ?>
+                &nbsp;|&nbsp;
+                <?= htmlspecialchars($siteSettings['contact_phone'] ?? '+91 9999999999') ?>
+                &nbsp;|&nbsp;
+                <a href="mailto:<?= htmlspecialchars($siteSettings['contact_email'] ?? '') ?>">
                     <?= htmlspecialchars($siteSettings['contact_email'] ?? 'hello@aadeovibes.com') ?>
                 </a>
             </div>
 
             <!-- Copyright -->
             <p class="footer-copyright">
-                Aadeo Vibes — Premium Fashion &nbsp;|&nbsp; All Rights Reserved &copy; <?= date('Y') ?> aadeovibes.com
+                <?= htmlspecialchars($siteSettings['site_name'] ?? 'Aadeo Vibes') ?> — Premium Fashion
+                &nbsp;|&nbsp; All Rights Reserved &copy; <?= date('Y') ?>
+                <a href="https://aadeo.digitalrubix.site/" style="color:inherit;opacity:0.6;">aadeovibes.com</a>
             </p>
 
         </div><!-- /.site-footer__bottom -->
 
     </div><!-- /.container -->
+
+    <!-- ── LOGO MARQUEE ──────────────────────────────────── -->
+    <div class="footer-marquee-wrap" aria-hidden="true">
+        <div class="footer-marquee-track">
+            <?php
+            $logoText = $siteSettings['site_name'] ?? 'AADEO VIBES';
+            $logoImg  = $siteSettings['site_logo'] ?? '';
+            for ($i = 0; $i < 10; $i++):
+            ?>
+                <?php if ($logoImg): ?>
+                    <span class="footer-marquee-item">
+                        <img src="<?= htmlspecialchars($logoImg) ?>" alt="" style="height:28px;opacity:0.25;filter:brightness(2);">
+                    </span>
+                <?php else: ?>
+                    <span class="footer-marquee-item"><?= htmlspecialchars(strtoupper($logoText)) ?></span>
+                <?php endif; ?>
+            <?php endfor; ?>
+            <!-- Duplicate for seamless loop -->
+            <?php for ($i = 0; $i < 10; $i++): ?>
+                <?php if ($logoImg): ?>
+                    <span class="footer-marquee-item">
+                        <img src="<?= htmlspecialchars($logoImg) ?>" alt="" style="height:28px;opacity:0.25;filter:brightness(2);">
+                    </span>
+                <?php else: ?>
+                    <span class="footer-marquee-item"><?= htmlspecialchars(strtoupper($logoText)) ?></span>
+                <?php endif; ?>
+            <?php endfor; ?>
+        </div>
+    </div>
+
 </footer>
+
+<style>
+/* ── FOOTER MARQUEE ── */
+.footer-marquee-wrap {
+    overflow: hidden;
+    background: #153d3d;
+    padding: 0.8rem 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+}
+.footer-marquee-track {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    white-space: nowrap;
+    animation: marqueeScroll 22s linear infinite;
+    width: max-content;
+}
+.footer-marquee-track:hover { animation-play-state: paused; }
+.footer-marquee-item {
+    font-family: var(--font-heading, 'Cormorant Garamond', serif);
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: rgba(248,246,243,0.18);
+    text-transform: uppercase;
+    user-select: none;
+    flex-shrink: 0;
+}
+@keyframes marqueeScroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+</style>
 
 <!-- JavaScript -->
 <script src="/assets/js/app.js" defer></script>
