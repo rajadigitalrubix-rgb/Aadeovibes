@@ -538,7 +538,7 @@ function productCard(array $p, $ctrl): string {
             <?php foreach ($sliders as $i => $slider): ?>
             <div class="swiper-slide">
                 <div class="hero-slide">
-                    <img src="<?= htmlspecialchars($slider['image_path']) ?>"
+                    <img src="<?= htmlspecialchars($slider['image'] ?? $slider['image_path'] ?? '') ?>"
                          alt="<?= htmlspecialchars($slider['title']) ?>"
                          class="hero-slide__bg"
                          loading="<?= $i === 0 ? 'eager' : 'lazy' ?>">
@@ -550,10 +550,14 @@ function productCard(array $p, $ctrl): string {
                         <h1 class="hero-slide__title">
                             <?= nl2br(htmlspecialchars($slider['title'])) ?>
                         </h1>
-                        <?php if ($slider['button_text'] && $slider['button_link']): ?>
+                        <?php
+                        $btnText = $slider['button_text'] ?? '';
+                        $btnLink = $slider['link'] ?? $slider['button_link'] ?? '/shop';
+                        if ($btnText && $btnLink):
+                        ?>
                         <div class="hero-slide__cta-wrap">
-                            <a href="<?= htmlspecialchars($slider['button_link']) ?>" class="hero-btn-primary">
-                                <?= htmlspecialchars($slider['button_text']) ?> →
+                            <a href="<?= htmlspecialchars($btnLink) ?>" class="hero-btn-primary">
+                                <?= htmlspecialchars($btnText) ?> →
                             </a>
                             <a href="/shop" class="hero-btn-ghost">View All</a>
                         </div>
@@ -656,10 +660,10 @@ function productCard(array $p, $ctrl): string {
         }
         // Fill up to 4 with defaults
         $defaultOffers = [
-            ['name' => 'Women\'s Ethnic', 'desc' => 'Kurtis, Sarees & more', 'image' => '/assets/img/hero-collection.jpg', 'link' => '/category/women-ethnic', 'discount' => 'Up to 50% OFF'],
-            ['name' => 'Men\'s Casual',   'desc' => 'Shirts, Trousers & more', 'image' => '/assets/img/hero-collection.jpg', 'link' => '/category/men', 'discount' => 'Up to 40% OFF'],
-            ['name' => 'Kids Wear',       'desc' => 'Cute styles for little ones', 'image' => '/assets/img/hero-collection.jpg', 'link' => '/category/kids', 'discount' => 'Up to 35% OFF'],
-            ['name' => 'Accessories',     'desc' => 'Bags, Jewellery & more', 'image' => '/assets/img/hero-collection.jpg', 'link' => '/category/accessories', 'discount' => 'Up to 30% OFF'],
+            ['name' => "Women's Ethnic", 'desc' => 'Kurtis, Sarees & more', 'image' => '/assets/img/category-women.jpg', 'link' => '/category/women', 'discount' => 'Up to 50% OFF'],
+            ['name' => "Men's Casual",   'desc' => 'Shirts, Trousers & more', 'image' => '/assets/img/category-men.jpg', 'link' => '/category/men', 'discount' => 'Up to 40% OFF'],
+            ['name' => 'Kids Wear',       'desc' => 'Cute styles for little ones', 'image' => '/assets/img/category-kids.jpg', 'link' => '/category/kids', 'discount' => 'Up to 35% OFF'],
+            ['name' => 'Accessories',     'desc' => 'Bags, Jewellery & more', 'image' => '/assets/img/category-ethnic.jpg', 'link' => '/category/accessories', 'discount' => 'Up to 30% OFF'],
         ];
         while (count($offerCards) < 4) {
             $offerCards[] = array_shift($defaultOffers);
