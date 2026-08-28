@@ -23,7 +23,7 @@ class CategoryController extends BaseController
         // Fetch categories with product count
         $categories = $this->db->fetchAll(
             'SELECT c.*, 
-                    (SELECT COUNT(id) FROM products WHERE category_id = c.id) as product_count,
+                    (SELECT COUNT(DISTINCT p.id) FROM products p WHERE p.category_id = c.id OR EXISTS (SELECT 1 FROM category_product cp WHERE cp.product_id = p.id AND cp.category_id = c.id)) as product_count,
                     p.name as parent_name
              FROM categories c
              LEFT JOIN categories p ON c.parent_id = p.id
@@ -172,7 +172,7 @@ class CategoryController extends BaseController
         $this->validateCsrf();
         
         // Check for products
-        $productCount = $this->db->fetchOne('SELECT COUNT(*) as cnt FROM products WHERE category_id = ?', [$id])['cnt'];
+        $productCount = $this->db->fetchOne('SELECT COUNT(DISTINCT p.id) as cnt FROM products p WHERE p.category_id = ? OR EXISTS (SELECT 1 FROM category_product cp WHERE cp.product_id = p.id AND cp.category_id = ?)', [$id, $id])['cnt'];
         if ($productCount > 0) {
             $this->flash('error', 'Cannot delete category because it contains products.');
             $this->redirect('/admin/categories');

@@ -20,9 +20,10 @@ class ShopController extends BaseController
         // Fetch products
         $products = $this->db->fetchAll(
             "SELECT p.*, 
-             (SELECT c.name FROM categories c JOIN category_product cp ON cp.category_id = c.id WHERE cp.product_id = p.id LIMIT 1) as category_name, 
+             c.name as category_name, 
              b.name as brand_name 
              FROM products p
+             LEFT JOIN categories c ON p.category_id = c.id
              LEFT JOIN brands b ON p.brand_id = b.id
              WHERE p.status = 'published'
              ORDER BY p.created_at DESC
@@ -52,21 +53,30 @@ class ShopController extends BaseController
 
         $products = $this->db->fetchAll(
             "SELECT p.*, 
-             (SELECT cat.name FROM categories cat JOIN category_product catp ON catp.category_id = cat.id WHERE catp.product_id = p.id LIMIT 1) as category_name, 
+             c.name as category_name, 
              b.name as brand_name 
              FROM products p
+             LEFT JOIN categories c ON p.category_id = c.id
              LEFT JOIN brands b ON p.brand_id = b.id
-             WHERE p.status = 'published' AND EXISTS (SELECT 1 FROM category_product cp WHERE cp.product_id = p.id AND (cp.category_id = ? OR cp.category_id IN (SELECT id FROM categories WHERE parent_id = ?)))
+             WHERE p.status = 'published' AND (
+                 p.category_id = ? 
+                 OR p.category_id IN (SELECT id FROM categories WHERE parent_id = ?)
+                 OR EXISTS (SELECT 1 FROM category_product cp WHERE cp.product_id = p.id AND (cp.category_id = ? OR cp.category_id IN (SELECT id FROM categories WHERE parent_id = ?)))
+             )
              ORDER BY p.created_at DESC
              LIMIT $limit OFFSET $offset",
-            [$category['id'], $category['id']]
+            [$category['id'], $category['id'], $category['id'], $category['id']]
         );
 
         $totalProducts = $this->db->fetchOne(
             "SELECT COUNT(p.id) as cnt 
              FROM products p
-             WHERE p.status = 'published' AND EXISTS (SELECT 1 FROM category_product cp WHERE cp.product_id = p.id AND (cp.category_id = ? OR cp.category_id IN (SELECT id FROM categories WHERE parent_id = ?)))",
-            [$category['id'], $category['id']]
+             WHERE p.status = 'published' AND (
+                 p.category_id = ? 
+                 OR p.category_id IN (SELECT id FROM categories WHERE parent_id = ?)
+                 OR EXISTS (SELECT 1 FROM category_product cp WHERE cp.product_id = p.id AND (cp.category_id = ? OR cp.category_id IN (SELECT id FROM categories WHERE parent_id = ?)))
+             )",
+            [$category['id'], $category['id'], $category['id'], $category['id']]
         )['cnt'] ?? 0;
         $totalPages = ceil($totalProducts / $limit);
 
@@ -92,10 +102,11 @@ class ShopController extends BaseController
 
         $products = $this->db->fetchAll(
             "SELECT p.*, 
-             (SELECT cat.name FROM categories cat JOIN category_product cp2 ON cp2.category_id = cat.id WHERE cp2.product_id = p.id LIMIT 1) as category_name, 
+             c.name as category_name, 
              b.name as brand_name 
              FROM products p
              JOIN collection_products cp ON p.id = cp.product_id
+             LEFT JOIN categories c ON p.category_id = c.id
              LEFT JOIN brands b ON p.brand_id = b.id
              WHERE p.status = 'published' AND cp.collection_id = ?
              ORDER BY p.created_at DESC
@@ -131,10 +142,11 @@ class ShopController extends BaseController
 
         $products = $this->db->fetchAll(
             "SELECT p.*, 
-             (SELECT cat.name FROM categories cat JOIN category_product cp2 ON cp2.category_id = cat.id WHERE cp2.product_id = p.id LIMIT 1) as category_name, 
+             c.name as category_name, 
              b.name as brand_name 
              FROM products p
              JOIN current_offer_products cop ON p.id = cop.product_id
+             LEFT JOIN categories c ON p.category_id = c.id
              LEFT JOIN brands b ON p.brand_id = b.id
              WHERE p.status = 'published' AND cop.offer_id = ?
              ORDER BY p.created_at DESC
@@ -165,9 +177,10 @@ class ShopController extends BaseController
 
         $products = $this->db->fetchAll(
             "SELECT p.*, 
-             (SELECT cat.name FROM categories cat JOIN category_product cp ON cp.category_id = cat.id WHERE cp.product_id = p.id LIMIT 1) as category_name, 
+             c.name as category_name, 
              b.name as brand_name 
              FROM products p
+             LEFT JOIN categories c ON p.category_id = c.id
              LEFT JOIN brands b ON p.brand_id = b.id
              WHERE p.status = 'published' AND p.is_new_arrival = 1
              ORDER BY p.created_at DESC
@@ -201,9 +214,10 @@ class ShopController extends BaseController
             $likeQuery = '%' . $query . '%';
             $products = $this->db->fetchAll(
                 "SELECT p.*, 
-                 (SELECT c.name FROM categories c JOIN category_product cp ON cp.category_id = c.id WHERE cp.product_id = p.id LIMIT 1) as category_name, 
+                 c.name as category_name, 
                  b.name as brand_name 
                  FROM products p
+                 LEFT JOIN categories c ON p.category_id = c.id
                  LEFT JOIN brands b ON p.brand_id = b.id
                  WHERE p.status = 'published' AND (p.name LIKE ? OR p.description LIKE ? OR p.sku LIKE ?)
                  ORDER BY p.created_at DESC
@@ -230,10 +244,11 @@ class ShopController extends BaseController
     {
         $product = $this->db->fetchOne(
             "SELECT p.*, 
-             (SELECT c.name FROM categories c JOIN category_product cp ON cp.category_id = c.id WHERE cp.product_id = p.id LIMIT 1) as category_name, 
-             (SELECT c.slug FROM categories c JOIN category_product cp ON cp.category_id = c.id WHERE cp.product_id = p.id LIMIT 1) as category_slug, 
+             c.name as category_name, 
+             c.slug as category_slug, 
              b.name as brand_name 
              FROM products p
+             LEFT JOIN categories c ON p.category_id = c.id
              LEFT JOIN brands b ON p.brand_id = b.id
              WHERE p.slug = ? AND p.status = 'published'",
             [$slug]
@@ -256,8 +271,7 @@ class ShopController extends BaseController
             if ($categoryId) {
                 $relatedProducts = $this->db->fetchAll(
                     "SELECT p.* FROM products p 
-                     JOIN category_product cp ON cp.product_id = p.id
-                     WHERE cp.category_id = ? AND p.id != ? AND p.status = 'published' LIMIT 4",
+                     WHERE p.category_id = ? AND p.id != ? AND p.status = 'published' LIMIT 4",
                     [$categoryId, $product['id']]
                 );
             }

@@ -58,7 +58,7 @@ class HomeController extends BaseController
         // Fetch categories for "Shop by Collection" section (keep this as categories with show_in_collections)
         $collectionCategories = $this->db->fetchAll(
             'SELECT c.id, c.name, c.slug, c.image, c.description,
-                    (SELECT COUNT(*) FROM category_product cp JOIN products p ON p.id = cp.product_id WHERE cp.category_id = c.id AND p.status = "published") as product_count
+                    (SELECT COUNT(DISTINCT p.id) FROM products p WHERE (p.category_id = c.id OR p.category_id IN (SELECT id FROM categories WHERE parent_id = c.id) OR EXISTS (SELECT 1 FROM category_product cp WHERE cp.product_id = p.id AND (cp.category_id = c.id OR cp.category_id IN (SELECT id FROM categories WHERE parent_id = c.id)))) AND p.status = "published") as product_count
              FROM categories c
              WHERE c.show_in_collections = 1 AND c.is_active = 1 AND (c.parent_id IS NULL OR c.parent_id = 0)
              ORDER BY c.sort_order'
