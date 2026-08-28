@@ -70,7 +70,7 @@ class OrderController extends BaseController
             $this->redirect('/admin/orders/' . $id);
         }
 
-        $this->db->update(
+        $this->db->execute(
             "UPDATE orders SET status = ?, updated_at = NOW() WHERE id = ?",
             [$status, $id]
         );

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Admin Layout - Sidebar partial
  */
@@ -34,10 +34,14 @@ function isActive($prefix, $path) {
             <div class="admin-nav-group__title">Marketing</div>
             <a href="/admin/coupons" class="admin-nav-link <?= isActive('/admin/coupons', $path) ?>">Coupons</a>
             <a href="/admin/reviews" class="admin-nav-link <?= isActive('/admin/reviews', $path) ?>">Reviews</a>
+            <a href="/admin/current-offers" class="admin-nav-link <?= isActive('/admin/current-offers', $path) ?>">Current Offers</a>
+            <a href="/admin/new-arrivals" class="admin-nav-link <?= isActive('/admin/new-arrivals', $path) ?>">New Arrivals</a>
         </div>
         <div class="admin-nav-group">
             <div class="admin-nav-group__title">Content</div>
             <a href="/admin/sliders" class="admin-nav-link <?= isActive('/admin/sliders', $path) ?>">Hero Sliders</a>
+            <a href="/admin/collections" class="admin-nav-link <?= isActive('/admin/collections', $path) ?>">Best Collections</a>
+            <a href="/admin/testimonials" class="admin-nav-link <?= isActive('/admin/testimonials', $path) ?>">Testimonials</a>
             <a href="/admin/homepage-settings" class="admin-nav-link <?= isActive('/admin/homepage-settings', $path) ?>">Home Sections</a>
         </div>
         <div class="admin-nav-group">

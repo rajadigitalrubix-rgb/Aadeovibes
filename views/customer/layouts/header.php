@@ -62,6 +62,27 @@ $announcementText = $siteSettings['announcement_text'] ?? 'Free shipping on orde
             <link rel="stylesheet" href="<?= $this->escape($css) ?>">
         <?php endforeach; ?>
     <?php endif; ?>
+    <style>
+    .site-nav__item.has-dropdown { position: relative; }
+    .site-nav__dropdown {
+        position: absolute; top: 100%; left: 0; min-width: 200px;
+        background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border-radius: 8px; padding: 0.5rem 0;
+        opacity: 0; visibility: hidden; transform: translateY(10px);
+        transition: all 0.3s ease; z-index: 100;
+    }
+    .site-nav__item.has-dropdown:hover .site-nav__dropdown {
+        opacity: 1; visibility: visible; transform: translateY(0);
+    }
+    .site-nav__dropdown-link {
+        display: block; padding: 0.75rem 1.5rem; color: #4b5563;
+        font-size: 0.9rem; font-weight: 500; text-decoration: none;
+        transition: background 0.2s, color 0.2s;
+    }
+    .site-nav__dropdown-link:hover {
+        background: #f3f4f6; color: #1B4D4D;
+    }
+    </style>
 </head>
 <body>
 
@@ -89,30 +110,26 @@ $announcementText = $siteSettings['announcement_text'] ?? 'Free shipping on orde
         <!-- Desktop Navigation -->
         <nav class="site-nav" aria-label="Main navigation">
             <div class="site-nav__item">
-                <a href="/shop" class="site-nav__link">New Arrivals</a>
+                <a href="/new-arrivals" class="site-nav__link">New Arrivals ✨</a>
             </div>
-            <div class="site-nav__item">
-                <a href="/category/women" class="site-nav__link">Women ▾</a>
-                <div class="site-nav__dropdown">
-                    <a href="/category/women-tops" class="site-nav__dropdown-item">Tops & Blouses</a>
-                    <a href="/category/women-dresses" class="site-nav__dropdown-item">Dresses</a>
-                    <a href="/category/women-bottoms" class="site-nav__dropdown-item">Bottoms</a>
-                    <a href="/category/women-western" class="site-nav__dropdown-item">Western Wear</a>
-                    <a href="/category/women-ethnic" class="site-nav__dropdown-item">Ethnic Wear</a>
-                </div>
-            </div>
-            <div class="site-nav__item">
-                <a href="/category/men" class="site-nav__link">Men ▾</a>
-                <div class="site-nav__dropdown">
-                    <a href="/category/men-shirts" class="site-nav__dropdown-item">Shirts</a>
-                    <a href="/category/men-tshirts" class="site-nav__dropdown-item">T-Shirts</a>
-                    <a href="/category/men-bottoms" class="site-nav__dropdown-item">Trousers & Jeans</a>
-                    <a href="/category/men-ethnic" class="site-nav__dropdown-item">Ethnic Wear</a>
-                </div>
-            </div>
-            <div class="site-nav__item">
-                <a href="/category/accessories" class="site-nav__link">Accessories</a>
-            </div>
+            <?php if (!empty($topCategories)): ?>
+                <?php foreach ($topCategories as $category): ?>
+                    <div class="site-nav__item <?= !empty($category['children']) ? 'has-dropdown' : '' ?>">
+                        <a href="/category/<?= $this->escape($category['slug']) ?>" class="site-nav__link">
+                            <?= $this->escape($category['name']) ?>
+                        </a>
+                        <?php if (!empty($category['children'])): ?>
+                            <div class="site-nav__dropdown">
+                                <?php foreach ($category['children'] as $child): ?>
+                                    <a href="/category/<?= $this->escape($child['slug']) ?>" class="site-nav__dropdown-link">
+                                        <?= $this->escape($child['name']) ?>
+                                    </a>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                <?php endforeach; ?>
+            <?php endif; ?>
             <div class="site-nav__item">
                 <a href="/shop?sale=1" class="site-nav__link" style="color: var(--color-cta);">Sale 🔥</a>
             </div>
@@ -180,10 +197,17 @@ $announcementText = $siteSettings['announcement_text'] ?? 'Free shipping on orde
         </div>
 
         <div class="mobile-nav">
-            <a href="/shop"         class="mobile-nav__link">New Arrivals</a>
-            <a href="/category/women"   class="mobile-nav__link">Women</a>
-            <a href="/category/men"     class="mobile-nav__link">Men</a>
-            <a href="/category/accessories" class="mobile-nav__link">Accessories</a>
+            <a href="/new-arrivals" class="mobile-nav__link">New Arrivals ✨</a>
+            <?php if (!empty($topCategories)): ?>
+                <?php foreach ($topCategories as $category): ?>
+                    <a href="/category/<?= $this->escape($category['slug']) ?>" class="mobile-nav__link"><?= $this->escape($category['name']) ?></a>
+                    <?php if (!empty($category['children'])): ?>
+                        <?php foreach ($category['children'] as $child): ?>
+                            <a href="/category/<?= $this->escape($child['slug']) ?>" class="mobile-nav__link" style="padding-left: 2rem; font-size: 1rem; color: #6b7280;">- <?= $this->escape($child['name']) ?></a>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            <?php endif; ?>
             <a href="/shop?sale=1"  class="mobile-nav__link" style="color:var(--color-cta)">Sale 🔥</a>
             <a href="/search"           class="mobile-nav__link">Search</a>
         </div>

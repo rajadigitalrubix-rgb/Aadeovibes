@@ -3,20 +3,11 @@
  * Admin Reports View
  */
 require VIEWS_PATH . '/admin/layouts/header.php';
-require VIEWS_PATH . '/admin/layouts/sidebar.php';
 
 $monthNames = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 ?>
 
-<main class="admin-main">
-    <header class="admin-topbar">
-        <div class="admin-topbar__search"></div>
-        <div class="admin-topbar__actions">
-            <span>Admin</span>
-        </div>
-    </header>
 
-    <div class="admin-content">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6);">
             <h1 style="font-size: var(--text-2xl); font-family: var(--font-heading);">Reports & Analytics (<?= $currentYear ?>)</h1>
         </div>
@@ -90,7 +81,4 @@ $monthNames = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'
                 </div>
             </div>
         </div>
-    </div>
-</main>
-
-<?php require VIEWS_PATH . '/admin/layouts/footer.php'; ?>
+    <?php require VIEWS_PATH . '/admin/layouts/footer.php'; ?>

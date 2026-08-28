@@ -73,7 +73,7 @@ class HomepageSettingsController extends BaseController
                 $exists = $this->db->fetchOne("SELECT id FROM settings WHERE `key` = ?", [$key]);
                 
                 if ($exists) {
-                    $this->db->update(
+                    $this->db->execute(
                         "UPDATE settings SET `value` = ?, updated_at = NOW() WHERE `key` = ?",
                         [$value, $key]
                     );
@@ -109,7 +109,7 @@ class HomepageSettingsController extends BaseController
                     $exists = $this->db->fetchOne("SELECT id FROM settings WHERE `key` = ?", [$settingKey]);
                     
                     if ($exists) {
-                        $this->db->update(
+                        $this->db->execute(
                             "UPDATE settings SET `value` = ?, updated_at = NOW() WHERE `key` = ?",
                             [$value, $settingKey]
                         );

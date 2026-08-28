@@ -52,15 +52,15 @@ require VIEWS_PATH . '/admin/layouts/header.php';
                             <td style="color: var(--color-gray-500);"><?= htmlspecialchars($prod['sku']) ?></td>
                             <td><?= $prod['category_name'] ? htmlspecialchars($prod['category_name']) : '—' ?></td>
                             <td>
-                                <div>₹<?= number_format((float)$prod['price'], 2) ?></div>
-                                <?php if ($prod['compare_at_price']): ?>
+                                <div>₹<?= number_format((float)$prod['base_price'], 2) ?></div>
+                                <?php if ($prod['sale_price']): ?>
                                     <div style="font-size: var(--text-xs); color: var(--color-gray-400); text-decoration: line-through;">
-                                        ₹<?= number_format((float)$prod['compare_at_price'], 2) ?>
+                                        ₹<?= number_format((float)$prod['sale_price'], 2) ?>
                                     </div>
                                 <?php endif; ?>
                             </td>
                             <td>
-                                <?php if ($prod['is_active']): ?>
+                                <?php if ($prod['status'] === 'published'): ?>
                                     <span class="status-badge status-badge--success">Active</span>
                                 <?php else: ?>
                                     <span class="status-badge status-badge--neutral">Draft</span>

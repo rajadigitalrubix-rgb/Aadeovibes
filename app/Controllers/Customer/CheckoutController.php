@@ -111,7 +111,7 @@ class CheckoutController extends BaseController
                 
                 if (empty($keyId) || empty($keySecret)) {
                     // Fallback to COD if keys are missing
-                    $this->db->update("UPDATE orders SET payment_method = 'cod' WHERE id = ?", [$orderId]);
+                    $this->db->execute("UPDATE orders SET payment_method = 'cod' WHERE id = ?", [$orderId]);
                     $this->flash('warning', 'Online payment is currently unavailable. Order placed as Cash on Delivery.');
                     $this->redirect("/checkout/success/$orderNumber");
                 }
@@ -261,7 +261,7 @@ class CheckoutController extends BaseController
 
         if (hash_equals($generatedSignature, $razorpaySignature)) {
             // Success
-            $this->db->update(
+            $this->db->execute(
                 "UPDATE orders SET payment_status = 'paid', status = 'processing', updated_at = NOW() WHERE order_number = ?",
                 [$localOrderNumber]
             );

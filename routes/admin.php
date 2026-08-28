@@ -24,6 +24,10 @@ use AadeoVibes\App\Controllers\Admin\StaffController;
 use AadeoVibes\App\Controllers\Admin\AdminAuthController;
 use AadeoVibes\App\Controllers\Admin\HomepageSettingsController;
 use AadeoVibes\App\Controllers\Admin\SliderController;
+use AadeoVibes\App\Controllers\Admin\CollectionController;
+use AadeoVibes\App\Controllers\Admin\CurrentOfferController;
+use AadeoVibes\App\Controllers\Admin\TestimonialController;
+use AadeoVibes\App\Controllers\Admin\NewArrivalController;
 // ──────────────────────────────────────────
 // Admin Auth
 // ──────────────────────────────────────────
@@ -165,3 +169,39 @@ $router->post('/admin/sliders/store',      SliderController::class . '@store');
 $router->get('/admin/sliders/edit/{id}',   SliderController::class . '@edit');
 $router->post('/admin/sliders/update/{id}',SliderController::class . '@update');
 $router->post('/admin/sliders/delete/{id}',SliderController::class . '@delete');
+
+// ──────────────────────────────────────────
+// Admin Testimonials
+// ──────────────────────────────────────────
+$router->get('/admin/testimonials',             TestimonialController::class . '@index');
+$router->get('/admin/testimonials/create',      TestimonialController::class . '@create');
+$router->post('/admin/testimonials/store',      TestimonialController::class . '@store');
+$router->get('/admin/testimonials/edit/{id}',   TestimonialController::class . '@edit');
+$router->post('/admin/testimonials/update/{id}',TestimonialController::class . '@update');
+$router->post('/admin/testimonials/delete/{id}',TestimonialController::class . '@delete');
+
+// ──────────────────────────────────────────
+// Admin Collections (Best Collection Section)
+// ──────────────────────────────────────────
+$router->get('/admin/collections',                   CollectionController::class . '@index');
+$router->get('/admin/collections/create',            CollectionController::class . '@create');
+$router->post('/admin/collections/store',            CollectionController::class . '@store');
+$router->get('/admin/collections/{id}/edit',         CollectionController::class . '@edit');
+$router->post('/admin/collections/{id}/update',      CollectionController::class . '@update');
+$router->post('/admin/collections/{id}/delete',      CollectionController::class . '@delete');
+
+// ──────────────────────────────────────────
+// Admin Current Offers
+// ──────────────────────────────────────────
+$router->get('/admin/current-offers',                CurrentOfferController::class . '@index');
+$router->get('/admin/current-offers/create',         CurrentOfferController::class . '@create');
+$router->post('/admin/current-offers/store',         CurrentOfferController::class . '@store');
+$router->get('/admin/current-offers/{id}/edit',      CurrentOfferController::class . '@edit');
+$router->post('/admin/current-offers/{id}/update',   CurrentOfferController::class . '@update');
+$router->post('/admin/current-offers/{id}/delete',   CurrentOfferController::class . '@delete');
+
+// ──────────────────────────────────────────
+// Admin New Arrivals
+// ──────────────────────────────────────────
+$router->get('/admin/new-arrivals',                  NewArrivalController::class . '@index');
+$router->post('/admin/new-arrivals/store',           NewArrivalController::class . '@store');

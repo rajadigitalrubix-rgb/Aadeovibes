@@ -3,16 +3,9 @@
  * Admin - Sliders Index
  */
 require VIEWS_PATH . '/admin/layouts/header.php';
-require VIEWS_PATH . '/admin/layouts/sidebar.php';
 ?>
 
-<main class="admin-main">
-    <header class="admin-topbar">
-        <div class="admin-topbar__search"></div>
-        <div class="admin-topbar__actions"><span>Admin</span></div>
-    </header>
 
-    <div class="admin-content">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
             <div>
                 <h1 style="font-size:1.75rem; font-weight:800; color:var(--color-charcoal); margin-bottom:0.25rem;">Hero Sliders</h1>
@@ -23,17 +16,7 @@ require VIEWS_PATH . '/admin/layouts/sidebar.php';
             </a>
         </div>
 
-        <?php if (!empty($flash['success'])): ?>
-        <div style="background:#d1fae5; border:1px solid #6ee7b7; color:#065f46; padding:1rem 1.5rem; border-radius:12px; margin-bottom:1.5rem;">
-            <?= htmlspecialchars($flash['success']) ?>
-        </div>
-        <?php endif; ?>
-
-        <?php if (!empty($flash['error'])): ?>
-        <div style="background:#fee2e2; border:1px solid #fca5a5; color:#991b1b; padding:1rem 1.5rem; border-radius:12px; margin-bottom:1.5rem;">
-            <?= htmlspecialchars($flash['error']) ?>
-        </div>
-        <?php endif; ?>
+        
 
         <?php if (empty($sliders)): ?>
         <div style="text-align:center; padding:5rem 2rem; background:#f9fafb; border-radius:20px; border:2px dashed #d1d5db;">
@@ -106,7 +89,4 @@ require VIEWS_PATH . '/admin/layouts/sidebar.php';
         </div>
         <?php endif; ?>
 
-    </div>
-</main>
-
-<?php require VIEWS_PATH . '/admin/layouts/footer.php'; ?>
+    <?php require VIEWS_PATH . '/admin/layouts/footer.php'; ?>

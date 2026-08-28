@@ -3,34 +3,14 @@
  * Admin Inventory List View
  */
 require VIEWS_PATH . '/admin/layouts/header.php';
-require VIEWS_PATH . '/admin/layouts/sidebar.php';
 ?>
 
-<main class="admin-main">
-    <header class="admin-topbar">
-        <div class="admin-topbar__search">
-            <!-- Search placeholder -->
-        </div>
-        <div class="admin-topbar__actions">
-            <span>Admin</span>
-        </div>
-    </header>
 
-    <div class="admin-content">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6);">
             <h1 style="font-size: var(--text-2xl); font-family: var(--font-heading);">Inventory</h1>
         </div>
 
-        <?php if (!empty($flash['success'])): ?>
-            <div class="alert alert--success" style="margin-bottom: var(--space-6);">
-                <?= htmlspecialchars($flash['success']) ?>
-            </div>
-        <?php endif; ?>
-        <?php if (!empty($flash['error'])): ?>
-            <div class="alert alert--error" style="margin-bottom: var(--space-6);">
-                <?= htmlspecialchars($flash['error']) ?>
-            </div>
-        <?php endif; ?>
+        
 
         <div class="admin-table-card">
             <form action="/admin/inventory/update" method="POST">
@@ -84,7 +64,4 @@ require VIEWS_PATH . '/admin/layouts/sidebar.php';
                 </div>
             </form>
         </div>
-    </div>
-</main>
-
-<?php require VIEWS_PATH . '/admin/layouts/footer.php'; ?>
+    <?php require VIEWS_PATH . '/admin/layouts/footer.php'; ?>

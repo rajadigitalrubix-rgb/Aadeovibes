@@ -44,6 +44,42 @@ abstract class BaseController
         $csrfToken   = $this->getCsrfToken();
         $currentUser = $this->getCurrentUser();
 
+        // Inject global site settings into every view (used by footer for logo, social links, etc.)
+        if (!isset($siteSettings)) {
+            try {
+                $rawSettings = $this->db->fetchAll("SELECT `key`, `value` FROM settings");
+                $siteSettings = [];
+                foreach ($rawSettings as $row) {
+                    $siteSettings[$row['key']] = $row['value'];
+                }
+            } catch (\Exception $e) {
+                $siteSettings = [];
+            }
+        }
+
+        if (!isset($topCategories)) {
+            try {
+                $allCats = $this->db->fetchAll("SELECT * FROM categories WHERE is_active = 1 ORDER BY name ASC");
+                $topCategories = [];
+                $subCats = [];
+                foreach ($allCats as $cat) {
+                    if (empty($cat['parent_id'])) {
+                        $topCategories[$cat['id']] = $cat;
+                        $topCategories[$cat['id']]['children'] = [];
+                    } else {
+                        $subCats[] = $cat;
+                    }
+                }
+                foreach ($subCats as $sub) {
+                    if (isset($topCategories[$sub['parent_id']])) {
+                        $topCategories[$sub['parent_id']]['children'][] = $sub;
+                    }
+                }
+            } catch (\Exception $e) {
+                $topCategories = [];
+            }
+        }
+
         $viewFile = VIEWS_PATH . '/' . $view . '.php';
 
         if (!file_exists($viewFile)) {

@@ -36,6 +36,11 @@ $action = $isEdit ? "/admin/products/{$product['id']}/edit" : "/admin/products/c
                        value="<?= htmlspecialchars($product['slug'] ?? '') ?>">
             </div>
             
+            <div class="form-group" style="margin-bottom: var(--space-4);">
+                <label for="short_description" class="form-label">Short Description</label>
+                <textarea id="short_description" name="short_description" class="form-input" rows="3"><?= htmlspecialchars($product['short_description'] ?? '') ?></textarea>
+            </div>
+            
             <div class="form-group">
                 <label for="description" class="form-label">Description</label>
                 <textarea id="description" name="description" class="form-input" rows="8"><?= htmlspecialchars($product['description'] ?? '') ?></textarea>
@@ -43,20 +48,42 @@ $action = $isEdit ? "/admin/products/{$product['id']}/edit" : "/admin/products/c
         </div>
         
         <div class="admin-table-card" style="padding: var(--space-6);">
+            <h2 style="font-size: var(--text-lg); margin-bottom: var(--space-4);">Important Notes</h2>
+            <p class="form-hint" style="margin-bottom: var(--space-4);">Enter key features or important notes (e.g., 100% Secure, Fresh Packaging). Leave empty inputs blank to ignore.</p>
+            <div id="important-notes-container" style="display: flex; flex-direction: column; gap: var(--space-2);">
+                <?php 
+                $notes = isset($product['important_notes']) && $product['important_notes'] ? json_decode($product['important_notes'], true) : [''];
+                if (!is_array($notes) || empty($notes)) $notes = [''];
+                foreach ($notes as $note): 
+                ?>
+                <input type="text" name="important_notes[]" class="form-input" value="<?= htmlspecialchars($note) ?>" placeholder="e.g. Rich & Tangy Flavor">
+                <?php endforeach; ?>
+                <input type="text" name="important_notes[]" class="form-input" placeholder="e.g. Premium Quality Ingredients">
+                <input type="text" name="important_notes[]" class="form-input" placeholder="e.g. Natural & Preservative-Free">
+            </div>
+        </div>
+        
+        <div class="admin-table-card" style="padding: var(--space-6);">
             <h2 style="font-size: var(--text-lg); margin-bottom: var(--space-4);">Pricing & Inventory</h2>
             
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-4);">
                 <div class="form-group">
-                    <label for="price" class="form-label">Price (₹) <span style="color:var(--color-error)">*</span></label>
-                    <input type="number" step="0.01" min="0" id="price" name="price" class="form-input" required
-                           value="<?= htmlspecialchars((string)($product['price'] ?? '')) ?>">
+                    <label for="base_price" class="form-label">Base Price (₹) <span style="color:var(--color-error)">*</span></label>
+                    <input type="number" step="0.01" min="0" id="base_price" name="base_price" class="form-input" required
+                           value="<?= htmlspecialchars((string)($product['base_price'] ?? '')) ?>">
                 </div>
                 
                 <div class="form-group">
-                    <label for="compare_at_price" class="form-label">Compare at Price (₹)</label>
-                    <input type="number" step="0.01" min="0" id="compare_at_price" name="compare_at_price" class="form-input"
-                           value="<?= htmlspecialchars((string)($product['compare_at_price'] ?? '')) ?>">
-                    <p class="form-hint">To show a crossed-out original price.</p>
+                    <label for="sale_price" class="form-label">Sale Price (₹)</label>
+                    <input type="number" step="0.01" min="0" id="sale_price" name="sale_price" class="form-input"
+                           value="<?= htmlspecialchars((string)($product['sale_price'] ?? '')) ?>">
+                    <p class="form-hint">Leaves base price crossed out.</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cost_price" class="form-label">Cost Price (₹)</label>
+                    <input type="number" step="0.01" min="0" id="cost_price" name="cost_price" class="form-input"
+                           value="<?= htmlspecialchars((string)($product['cost_price'] ?? '')) ?>">
                 </div>
             </div>
             
@@ -64,6 +91,45 @@ $action = $isEdit ? "/admin/products/{$product['id']}/edit" : "/admin/products/c
                 <label for="sku" class="form-label">SKU (Stock Keeping Unit) <span style="color:var(--color-error)">*</span></label>
                 <input type="text" id="sku" name="sku" class="form-input" required
                        value="<?= htmlspecialchars($product['sku'] ?? '') ?>">
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-4); margin-top: var(--space-4);">
+                <div class="form-group">
+                    <label for="weight" class="form-label">Weight (kg)</label>
+                    <input type="number" step="0.01" min="0" id="weight" name="weight" class="form-input"
+                           value="<?= htmlspecialchars((string)($product['weight'] ?? '')) ?>">
+                </div>
+                <div class="form-group">
+                    <label for="tax_rate" class="form-label">Tax Rate (%)</label>
+                    <input type="number" step="0.01" min="0" id="tax_rate" name="tax_rate" class="form-input"
+                           value="<?= htmlspecialchars((string)($product['tax_rate'] ?? '0.00')) ?>">
+                </div>
+            </div>
+        </div>
+        
+        <div class="admin-table-card" style="padding: var(--space-6);">
+            <h2 style="font-size: var(--text-lg); margin-bottom: var(--space-4);">Product Details & SEO</h2>
+            
+            <div class="form-group" style="margin-bottom: var(--space-4);">
+                <label for="material" class="form-label">Material</label>
+                <input type="text" id="material" name="material" class="form-input" placeholder="e.g., 100% Cotton"
+                       value="<?= htmlspecialchars($product['material'] ?? '') ?>">
+            </div>
+            
+            <div class="form-group" style="margin-bottom: var(--space-4);">
+                <label for="care_instructions" class="form-label">Care Instructions</label>
+                <textarea id="care_instructions" name="care_instructions" class="form-input" rows="3" placeholder="e.g., Machine wash cold"><?= htmlspecialchars($product['care_instructions'] ?? '') ?></textarea>
+            </div>
+            
+            <div class="form-group" style="margin-bottom: var(--space-4);">
+                <label for="seo_title" class="form-label">SEO Title</label>
+                <input type="text" id="seo_title" name="seo_title" class="form-input"
+                       value="<?= htmlspecialchars($product['seo_title'] ?? '') ?>">
+            </div>
+            
+            <div class="form-group">
+                <label for="seo_description" class="form-label">SEO Description</label>
+                <textarea id="seo_description" name="seo_description" class="form-input" rows="3"><?= htmlspecialchars($product['seo_description'] ?? '') ?></textarea>
             </div>
         </div>
     </div>
@@ -75,7 +141,7 @@ $action = $isEdit ? "/admin/products/{$product['id']}/edit" : "/admin/products/c
             
             <div class="form-group" style="margin-bottom: var(--space-4);">
                 <label class="form-label" style="display:flex; align-items:center; gap:var(--space-2);">
-                    <input type="checkbox" name="is_active" value="1" <?= (!isset($product) || $product['is_active']) ? 'checked' : '' ?>>
+                    <input type="checkbox" name="is_active" value="1" <?= (!isset($product) || ($product['status'] ?? 'draft') === 'published') ? 'checked' : '' ?>>
                     Active (Visible in store)
                 </label>
             </div>
@@ -102,6 +168,14 @@ $action = $isEdit ? "/admin/products/{$product['id']}/edit" : "/admin/products/c
                         </option>
                     <?php endforeach; ?>
                 </select>
+            </div>
+            
+
+
+            <div class="form-group" style="margin-bottom: var(--space-2);">
+                <label for="badge" class="form-label">Badge Text (e.g., Sale, Hot)</label>
+                <input type="text" id="badge" name="badge" class="form-input"
+                       value="<?= htmlspecialchars($product['badge'] ?? '') ?>">
             </div>
         </div>
         

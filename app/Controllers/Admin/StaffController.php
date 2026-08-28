@@ -78,7 +78,7 @@ class StaffController extends BaseController
         if ((int)$id === (int)($_SESSION['user_id'] ?? 0)) {
             $this->flash('error', 'You cannot delete your own account.');
         } else {
-            $this->db->delete("DELETE FROM users WHERE id = ? AND role IN ('admin', 'manager')", [$id]);
+            $this->db->execute("DELETE FROM users WHERE id = ? AND role IN ('admin', 'manager')", [$id]);
             $this->flash('success', 'Staff member deleted.');
         }
         

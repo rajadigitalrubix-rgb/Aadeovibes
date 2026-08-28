@@ -3,20 +3,9 @@
  * Admin Settings View
  */
 require VIEWS_PATH . '/admin/layouts/header.php';
-require VIEWS_PATH . '/admin/layouts/sidebar.php';
 ?>
 
-<main class="admin-main">
-    <header class="admin-topbar">
-        <div class="admin-topbar__search">
-            <!-- Search placeholder -->
-        </div>
-        <div class="admin-topbar__actions">
-            <span>Admin</span>
-        </div>
-    </header>
 
-    <div class="admin-content">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6);">
             <h1 style="font-size: var(--text-2xl); font-family: var(--font-heading);">Site Settings</h1>
         </div>
@@ -28,7 +17,7 @@ require VIEWS_PATH . '/admin/layouts/sidebar.php';
         <?php endif; ?>
 
         <div class="admin-table-card" style="padding: var(--space-6); max-width: 800px;">
-            <form action="/admin/settings" method="POST">
+            <form action="/admin/settings" method="POST" enctype="multipart/form-data">
                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken) ?>">
                 
                 <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-4); padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-gray-200);">General Information</h3>
@@ -66,10 +55,46 @@ require VIEWS_PATH . '/admin/layouts/sidebar.php';
                     </div>
                 </div>
 
+                <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-4); padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-gray-200);">Social Media Links</h3>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-6);">
+                    <div class="form-group">
+                        <label class="form-label">Instagram URL</label>
+                        <input type="url" name="social_instagram" class="form-input" value="<?= htmlspecialchars($config['social_instagram'] ?? '') ?>">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Facebook URL</label>
+                        <input type="url" name="social_facebook" class="form-input" value="<?= htmlspecialchars($config['social_facebook'] ?? '') ?>">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Pinterest URL</label>
+                        <input type="url" name="social_pinterest" class="form-input" value="<?= htmlspecialchars($config['social_pinterest'] ?? '') ?>">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">YouTube URL</label>
+                        <input type="url" name="social_youtube" class="form-input" value="<?= htmlspecialchars($config['social_youtube'] ?? '') ?>">
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label class="form-label">WhatsApp Number (Including Country Code)</label>
+                        <input type="text" name="social_whatsapp" class="form-input" value="<?= htmlspecialchars($config['social_whatsapp'] ?? '') ?>" placeholder="e.g. +919876543210">
+                        <p class="form-hint" style="margin-top:0.25rem;">If empty, contact phone will be used.</p>
+                    </div>
+                </div>
+
+                <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-4); padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-gray-200);">Footer Settings</h3>
+
+                <div class="form-group" style="margin-bottom: var(--space-6);">
+                    <label class="form-label">Payment Methods Image</label>
+                    <?php if (!empty($config['footer_payment_icons'])): ?>
+                        <div style="margin-bottom:0.75rem;">
+                            <img src="<?= htmlspecialchars($config['footer_payment_icons']) ?>" style="max-height: 40px; background: #eee; padding: 5px; border-radius: 4px;" alt="Current Payment Icons">
+                        </div>
+                    <?php endif; ?>
+                    <input type="file" name="footer_payment_icons" class="form-input" accept="image/*">
+                    <p class="form-hint" style="margin-top:0.25rem;">Upload an image containing the payment methods (Visa, Mastercard, etc.) you accept.</p>
+                </div>
+
                 <button type="submit" class="btn btn--primary">Save Settings</button>
             </form>
         </div>
-    </div>
-</main>
-
-<?php require VIEWS_PATH . '/admin/layouts/footer.php'; ?>
+    <?php require VIEWS_PATH . '/admin/layouts/footer.php'; ?>

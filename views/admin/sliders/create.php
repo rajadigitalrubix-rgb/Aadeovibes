@@ -3,16 +3,9 @@
  * Admin - Create Slider
  */
 require VIEWS_PATH . '/admin/layouts/header.php';
-require VIEWS_PATH . '/admin/layouts/sidebar.php';
 ?>
 
-<main class="admin-main">
-    <header class="admin-topbar">
-        <div class="admin-topbar__search"></div>
-        <div class="admin-topbar__actions"><span>Admin</span></div>
-    </header>
 
-    <div class="admin-content">
         <div style="margin-bottom:2rem;">
             <a href="/admin/sliders" style="color:#6b7280; font-size:0.875rem; text-decoration:none;">&larr; Back to Sliders</a>
             <h1 style="font-size:1.75rem; font-weight:800; color:var(--color-charcoal); margin-top:0.5rem;">Add New Slider</h1>

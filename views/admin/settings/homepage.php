@@ -3,18 +3,9 @@
  * Admin Homepage Settings View
  */
 require VIEWS_PATH . '/admin/layouts/header.php';
-require VIEWS_PATH . '/admin/layouts/sidebar.php';
 ?>
 
-<main class="admin-main">
-    <header class="admin-topbar">
-        <div class="admin-topbar__search"></div>
-        <div class="admin-topbar__actions">
-            <span>Admin</span>
-        </div>
-    </header>
 
-    <div class="admin-content">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6);">
             <h1 style="font-size: var(--text-2xl); font-family: var(--font-heading);">Homepage Settings</h1>
         </div>

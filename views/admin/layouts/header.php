@@ -39,6 +39,7 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
             </div>
         </div>
         <div class="admin-header__right">
+
             <a href="/" target="_blank" class="btn btn--outline btn--sm" style="margin-right: var(--space-4);">
                 View Store
             </a>

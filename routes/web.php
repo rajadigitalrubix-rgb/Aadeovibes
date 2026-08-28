@@ -18,6 +18,7 @@ use AadeoVibes\App\Controllers\Customer\AuthController;
 use AadeoVibes\App\Controllers\Customer\WishlistController;
 use AadeoVibes\App\Controllers\Customer\CheckoutController;
 use AadeoVibes\App\Controllers\Customer\OrderController;
+use AadeoVibes\App\Controllers\Customer\PageController;
 // Add other controllers as needed
 
 // ──────────────────────────────────────────
@@ -45,10 +46,24 @@ $router->get('/shop',                ShopController::class . '@index');
 $router->get('/product/{slug}',      ShopController::class . '@show');
 $router->post('/product/{id}/review', ReviewController::class . '@store');
 $router->get('/category/{slug}',     ShopController::class . '@category');
+$router->get('/collection/{slug}',   ShopController::class . '@collection');
+$router->get('/new-arrivals',        ShopController::class . '@newArrivals');
 $router->get('/search',              HomeController::class . '@search');
 
 $router->post('/newsletter/subscribe', NewsletterController::class . '@subscribe');
 $router->get('/sitemap.xml',         SitemapController::class . '@index');
+
+// ──────────────────────────────────────────
+// Static Pages
+// ──────────────────────────────────────────
+$router->get('/track-order',         PageController::class . '@trackOrder');
+$router->get('/returns',             PageController::class . '@returns');
+$router->get('/size-guide',          PageController::class . '@sizeGuide');
+$router->get('/faq',                 PageController::class . '@faq');
+$router->get('/contact',             PageController::class . '@contact');
+$router->get('/shipping',            PageController::class . '@shipping');
+$router->get('/privacy-policy',      PageController::class . '@privacy');
+$router->get('/terms',               PageController::class . '@terms');
 
 // ──────────────────────────────────────────
 // Cart

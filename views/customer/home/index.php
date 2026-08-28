@@ -630,8 +630,9 @@ function productCard(array $p, $ctrl): string {
 </section>
 
 <!-- ============================================================
-     CURRENT OFFERS — 4 GRID CATEGORY BOXES
+     CURRENT OFFERS
      ============================================================ -->
+<?php if (!empty($currentOffers)): ?>
 <section class="offers-section" aria-labelledby="offers-heading">
     <div class="container">
         <div class="offers-section__header">
@@ -644,51 +645,72 @@ function productCard(array $p, $ctrl): string {
             </p>
         </div>
 
-        <?php
-        // Default offer cards when no categories are featured
-        $offerCards = [];
-        if (!empty($offerCategories)) {
-            foreach ($offerCategories as $cat) {
-                $offerCards[] = [
-                    'name'     => $cat['name'],
-                    'desc'     => $cat['description'] ?: 'Exclusive deals on ' . $cat['name'],
-                    'image'    => $cat['image'] ?: '/assets/img/hero-collection.jpg',
-                    'link'     => '/category/' . $cat['slug'],
-                    'discount' => 'Up to 40% OFF',
-                ];
-            }
-        }
-        // Fill up to 4 with defaults
-        $defaultOffers = [
-            ['name' => "Women's Ethnic", 'desc' => 'Kurtis, Sarees & more', 'image' => '/assets/img/category-women.jpg', 'link' => '/category/women', 'discount' => 'Up to 50% OFF'],
-            ['name' => "Men's Casual",   'desc' => 'Shirts, Trousers & more', 'image' => '/assets/img/category-men.jpg', 'link' => '/category/men', 'discount' => 'Up to 40% OFF'],
-            ['name' => 'Kids Wear',       'desc' => 'Cute styles for little ones', 'image' => '/assets/img/category-kids.jpg', 'link' => '/category/kids', 'discount' => 'Up to 35% OFF'],
-            ['name' => 'Accessories',     'desc' => 'Bags, Jewellery & more', 'image' => '/assets/img/category-ethnic.jpg', 'link' => '/category/accessories', 'discount' => 'Up to 30% OFF'],
-        ];
-        while (count($offerCards) < 4) {
-            $offerCards[] = array_shift($defaultOffers);
-        }
-        $offerCards = array_slice($offerCards, 0, 4);
-        ?>
-        <div class="offers-grid">
-            <?php foreach ($offerCards as $offer): ?>
-            <a href="<?= htmlspecialchars($offer['link']) ?>" class="offer-card" aria-label="<?= htmlspecialchars($offer['name']) ?> offers">
-                <img src="<?= htmlspecialchars($offer['image']) ?>"
-                     alt="<?= htmlspecialchars($offer['name']) ?>"
-                     class="offer-card__img"
-                     loading="lazy">
-                <div class="offer-card__overlay"></div>
-                <div class="offer-card__badge"><?= htmlspecialchars($offer['discount']) ?></div>
-                <div class="offer-card__content">
-                    <div class="offer-card__name"><?= htmlspecialchars($offer['name']) ?></div>
-                    <div class="offer-card__desc"><?= htmlspecialchars($offer['desc']) ?></div>
-                    <span class="offer-card__cta">Shop Now →</span>
+        <div class="offers-wrapper" style="display: flex; flex-direction: column; gap: 3rem;">
+            <?php foreach ($currentOffers as $offer): ?>
+            <div class="offer-block" style="background: #fff; border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
+                <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.5rem; border-bottom: 2px solid #F8F6F3; padding-bottom: 1rem;">
+                    <div>
+                        <h3 style="font-size: 1.8rem; font-weight: 800; color: #1B4D4D; margin-bottom: 0.25rem;">
+                            <?= htmlspecialchars($offer['title']) ?>
+                        </h3>
+                        <p style="color: #e63946; font-weight: 600; font-size: 1.1rem;">
+                            <?= htmlspecialchars($offer['discount_text']) ?>
+                        </p>
+                    </div>
+                    <?php if ($offer['link']): ?>
+                    <a href="<?= htmlspecialchars($offer['link']) ?>" class="btn btn--secondary btn--sm">Shop Offer</a>
+                    <?php endif; ?>
                 </div>
-            </a>
+
+                <?php if (!empty($offer['products_list'])): ?>
+                <div class="product-grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
+                    <?php foreach ($offer['products_list'] as $p): ?>
+                        <?= productCard($p, $this) ?>
+                    <?php endforeach; ?>
+                </div>
+                <?php else: ?>
+                    <p style="color: #6b7280;">No products selected for this offer yet.</p>
+                <?php endif; ?>
+            </div>
             <?php endforeach; ?>
         </div>
     </div>
 </section>
+<?php endif; ?>
+
+<!-- ============================================================
+     BEST COLLECTIONS
+     ============================================================ -->
+<?php if (!empty($bestCollections)): ?>
+<section class="best-coll section-padding" style="background: #fff; padding: 5rem 0;">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-header__left">
+                <p class="section-header__eyebrow">Handpicked For You</p>
+                <h2 class="section-header__title">Best Collection</h2>
+            </div>
+        </div>
+        
+        <div style="display: flex; flex-direction: column; gap: 3rem;">
+            <?php foreach ($bestCollections as $col): ?>
+            <?php if (!empty($col['products_list'])): ?>
+            <div style="margin-bottom: 2rem;">
+                <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #1B4D4D; border-bottom: 2px solid #F1ECE5; padding-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: baseline;">
+                    <?= htmlspecialchars($col['name']) ?>
+                    <a href="/collection/<?= htmlspecialchars($col['slug']) ?>" style="font-size: 0.9rem; font-weight: 500; color: #6b7280;">View All</a>
+                </h3>
+                <div class="product-grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
+                    <?php foreach ($col['products_list'] as $product): ?>
+                        <?= productCard($product, $this) ?>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+            <?php endif; ?>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
 
 <!-- ============================================================
      CATEGORIES SECTION
@@ -722,71 +744,7 @@ function productCard(array $p, $ctrl): string {
 </section>
 <?php endif; ?>
 
-<!-- ============================================================
-     FEATURED PRODUCTS
-     ============================================================ -->
-<?php if (!empty($featured)): ?>
-<section class="section" style="background: #F8F6F3;" aria-labelledby="featured-heading">
-    <div class="container">
-        <div class="section-header">
-            <div class="section-header__left">
-                <p class="section-header__eyebrow">Curated for You</p>
-                <h2 class="section-header__title" id="featured-heading">Featured Products</h2>
-            </div>
-            <a href="/shop?filter=featured" class="section-header__view-all">View all →</a>
-        </div>
-        <div class="product-grid">
-            <?php foreach ($featured as $p): ?>
-                <?= productCard($p, $this) ?>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
-<?php endif; ?>
 
-<!-- ============================================================
-     NEW ARRIVALS
-     ============================================================ -->
-<?php if (!empty($newArrivals)): ?>
-<section class="section" aria-labelledby="new-arrivals-heading">
-    <div class="container">
-        <div class="section-header">
-            <div class="section-header__left">
-                <p class="section-header__eyebrow">Just Dropped</p>
-                <h2 class="section-header__title" id="new-arrivals-heading">New Arrivals ✨</h2>
-            </div>
-            <a href="/shop?filter=new_arrival" class="section-header__view-all">View all →</a>
-        </div>
-        <div class="product-grid">
-            <?php foreach ($newArrivals as $p): ?>
-                <?= productCard($p, $this) ?>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
-<?php endif; ?>
-
-<!-- ============================================================
-     BEST SELLERS
-     ============================================================ -->
-<?php if (!empty($bestSellers)): ?>
-<section class="section" style="background: #F8F6F3;" aria-labelledby="best-sellers-heading">
-    <div class="container">
-        <div class="section-header">
-            <div class="section-header__left">
-                <p class="section-header__eyebrow">Customer Favourites</p>
-                <h2 class="section-header__title" id="best-sellers-heading">Best Sellers 🔥</h2>
-            </div>
-            <a href="/shop?filter=best_seller" class="section-header__view-all">View all →</a>
-        </div>
-        <div class="product-grid">
-            <?php foreach ($bestSellers as $p): ?>
-                <?= productCard($p, $this) ?>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
-<?php endif; ?>
 
 <!-- ============================================================
      WHY CHOOSE US — FULL SECTION

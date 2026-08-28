@@ -69,7 +69,7 @@ class OrderController extends BaseController
             $this->redirect('/account/orders/' . $id);
         }
 
-        $this->db->update(
+        $this->db->execute(
             "UPDATE orders SET status = 'cancelled', updated_at = NOW() WHERE id = ?",
             [$id]
         );

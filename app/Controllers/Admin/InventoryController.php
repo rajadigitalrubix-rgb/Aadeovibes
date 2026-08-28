@@ -49,7 +49,7 @@ class InventoryController extends BaseController
             foreach ($updates as $variantId => $quantity) {
                 $exists = $this->db->fetchOne("SELECT id FROM inventory WHERE variant_id = ?", [$variantId]);
                 if ($exists) {
-                    $this->db->update(
+                    $this->db->execute(
                         "UPDATE inventory SET quantity_available = ?, updated_at = NOW() WHERE variant_id = ?",
                         [(int)$quantity, $variantId]
                     );

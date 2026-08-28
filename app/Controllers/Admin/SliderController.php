@@ -38,10 +38,7 @@ class SliderController extends BaseController
     public function store(): void
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!$this->verifyCsrfToken($_POST['csrf_token'] ?? '')) {
-                $this->setFlash('error', 'Invalid security token.');
-                $this->redirect('/admin/sliders/create');
-            }
+            $this->validateCsrf();
 
             $title = trim($_POST['title'] ?? '');
             $subtitle = trim($_POST['subtitle'] ?? '');
@@ -51,7 +48,13 @@ class SliderController extends BaseController
             $is_active = isset($_POST['is_active']) ? 1 : 0;
 
             $imagePath = '';
-            if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
+            if (isset($_FILES['image']) && $_FILES['image']['error'] !== UPLOAD_ERR_NO_FILE) {
+                if ($_FILES['image']['error'] !== UPLOAD_ERR_OK) {
+                    $this->setFlash('error', 'Image upload failed (Error code: ' . $_FILES['image']['error'] . '). File might be too large.');
+                    $this->redirect('/admin/sliders/create');
+                    return;
+                }
+
                 $uploadDir = PUBLIC_PATH . '/assets/img/sliders/';
                 if (!is_dir($uploadDir)) {
                     mkdir($uploadDir, 0755, true);
@@ -61,6 +64,10 @@ class SliderController extends BaseController
 
                 if (move_uploaded_file($_FILES['image']['tmp_name'], $targetFile)) {
                     $imagePath = '/assets/img/sliders/' . $fileName;
+                } else {
+                    $this->setFlash('error', 'Failed to save uploaded image. Check directory permissions.');
+                    $this->redirect('/admin/sliders/create');
+                    return;
                 }
             }
 
@@ -97,10 +104,7 @@ class SliderController extends BaseController
     public function update(int $id): void
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!$this->verifyCsrfToken($_POST['csrf_token'] ?? '')) {
-                $this->setFlash('error', 'Invalid security token.');
-                $this->redirect('/admin/sliders/edit/' . $id);
-            }
+            $this->validateCsrf();
 
             $slider = $this->db->fetchOne('SELECT * FROM hero_sliders WHERE id = ?', [$id]);
             if (!$slider) {
@@ -116,7 +120,13 @@ class SliderController extends BaseController
             $is_active = isset($_POST['is_active']) ? 1 : 0;
 
             $imagePath = $slider['image_path'];
-            if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
+            if (isset($_FILES['image']) && $_FILES['image']['error'] !== UPLOAD_ERR_NO_FILE) {
+                if ($_FILES['image']['error'] !== UPLOAD_ERR_OK) {
+                    $this->setFlash('error', 'Image upload failed (Error code: ' . $_FILES['image']['error'] . '). File might be too large.');
+                    $this->redirect('/admin/sliders/edit/' . $id);
+                    return;
+                }
+
                 $uploadDir = PUBLIC_PATH . '/assets/img/sliders/';
                 if (!is_dir($uploadDir)) {
                     mkdir($uploadDir, 0755, true);
@@ -126,6 +136,10 @@ class SliderController extends BaseController
 
                 if (move_uploaded_file($_FILES['image']['tmp_name'], $targetFile)) {
                     $imagePath = '/assets/img/sliders/' . $fileName;
+                } else {
+                    $this->setFlash('error', 'Failed to save uploaded image. Check directory permissions.');
+                    $this->redirect('/admin/sliders/edit/' . $id);
+                    return;
                 }
             }
 
@@ -142,10 +156,7 @@ class SliderController extends BaseController
     public function delete(int $id): void
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            if (!$this->verifyCsrfToken($_POST['csrf_token'] ?? '')) {
-                $this->setFlash('error', 'Invalid security token.');
-                $this->redirect('/admin/sliders');
-            }
+            $this->validateCsrf();
 
             $this->db->query('DELETE FROM hero_sliders WHERE id = ?', [$id]);
             

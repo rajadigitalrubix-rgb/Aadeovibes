@@ -69,7 +69,7 @@ class CouponController extends BaseController
     {
         $this->validateCsrf();
         
-        $this->db->delete("DELETE FROM coupons WHERE id = ?", [$id]);
+        $this->db->execute("DELETE FROM coupons WHERE id = ?", [$id]);
         
         $this->flash('success', 'Coupon deleted successfully.');
         $this->redirect('/admin/coupons');

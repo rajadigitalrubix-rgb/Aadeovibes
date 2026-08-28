@@ -37,7 +37,7 @@ class ReviewController extends BaseController
     {
         $this->validateCsrf();
         
-        $this->db->update(
+        $this->db->execute(
             "UPDATE product_reviews SET status = 'approved', updated_at = NOW() WHERE id = ?",
             [$id]
         );
@@ -50,7 +50,7 @@ class ReviewController extends BaseController
     {
         $this->validateCsrf();
         
-        $this->db->update(
+        $this->db->execute(
             "UPDATE product_reviews SET status = 'rejected', updated_at = NOW() WHERE id = ?",
             [$id]
         );

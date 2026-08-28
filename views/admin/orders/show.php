@@ -3,20 +3,9 @@
  * Admin Order Detail View
  */
 require VIEWS_PATH . '/admin/layouts/header.php';
-require VIEWS_PATH . '/admin/layouts/sidebar.php';
 ?>
 
-<main class="admin-main">
-    <header class="admin-topbar">
-        <div class="admin-topbar__search">
-            <!-- Search placeholder -->
-        </div>
-        <div class="admin-topbar__actions">
-            <span>Admin</span>
-        </div>
-    </header>
 
-    <div class="admin-content">
         <div style="margin-bottom: var(--space-4);">
             <a href="/admin/orders" style="color: var(--color-gray-600); text-decoration: none;">&larr; Back to Orders</a>
         </div>
@@ -44,16 +33,7 @@ require VIEWS_PATH . '/admin/layouts/sidebar.php';
             </form>
         </div>
 
-        <?php if (!empty($flash['success'])): ?>
-            <div class="alert alert--success" style="margin-bottom: var(--space-6);">
-                <?= htmlspecialchars($flash['success']) ?>
-            </div>
-        <?php endif; ?>
-        <?php if (!empty($flash['error'])): ?>
-            <div class="alert alert--error" style="margin-bottom: var(--space-6);">
-                <?= htmlspecialchars($flash['error']) ?>
-            </div>
-        <?php endif; ?>
+        
 
         <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-6);">
             
@@ -131,7 +111,4 @@ require VIEWS_PATH . '/admin/layouts/sidebar.php';
 
             </div>
         </div>
-    </div>
-</main>
-
-<?php require VIEWS_PATH . '/admin/layouts/footer.php'; ?>
+    <?php require VIEWS_PATH . '/admin/layouts/footer.php'; ?>

@@ -63,8 +63,13 @@ require VIEWS_PATH . '/customer/layouts/header.php';
                     </div>
                 <?php endif; ?>
                 
-                <h1 style="font-family: var(--font-heading); font-size: var(--text-3xl); margin-bottom: var(--space-4);">
+                <h1 style="font-family: var(--font-heading); font-size: var(--text-3xl); margin-bottom: var(--space-4); display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2);">
                     <?= htmlspecialchars($product['name']) ?>
+                    <?php if (!empty($product['badge'])): ?>
+                        <span style="background: var(--color-charcoal); color: var(--color-white); font-size: var(--text-xs); font-weight: var(--weight-bold); padding: 4px 8px; border-radius: var(--radius-sm); text-transform: uppercase; letter-spacing: 1px;">
+                            <?= htmlspecialchars($product['badge']) ?>
+                        </span>
+                    <?php endif; ?>
                 </h1>
                 
                 <div style="font-size: var(--text-2xl); font-weight: var(--weight-medium); margin-bottom: var(--space-6); display: flex; gap: var(--space-3); align-items: center;">
@@ -140,9 +145,24 @@ require VIEWS_PATH . '/customer/layouts/header.php';
                 <!-- Description -->
                 <div>
                     <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-3);">Product Description</h3>
-                    <div style="line-height: 1.7; color: var(--color-gray-600);">
+                    <div style="line-height: 1.7; color: var(--color-gray-600); margin-bottom: var(--space-6);">
                         <?= nl2br(htmlspecialchars($product['description'] ?: 'No description available.')) ?>
                     </div>
+                    
+                    <?php if (!empty($product['material']) || !empty($product['care_instructions']) || !empty($product['weight'])): ?>
+                    <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-3);">Product Details</h3>
+                    <ul style="line-height: 1.7; color: var(--color-gray-600); padding-left: var(--space-4);">
+                        <?php if (!empty($product['material'])): ?>
+                            <li><strong>Material:</strong> <?= htmlspecialchars($product['material']) ?></li>
+                        <?php endif; ?>
+                        <?php if (!empty($product['care_instructions'])): ?>
+                            <li><strong>Care Instructions:</strong> <?= htmlspecialchars($product['care_instructions']) ?></li>
+                        <?php endif; ?>
+                        <?php if (!empty($product['weight'])): ?>
+                            <li><strong>Weight:</strong> <?= htmlspecialchars($product['weight']) ?> kg</li>
+                        <?php endif; ?>
+                    </ul>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>

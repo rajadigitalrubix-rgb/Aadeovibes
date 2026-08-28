@@ -34,9 +34,10 @@ class HomeController extends BaseController
                     b.name AS brand_name,
                     (SELECT url FROM product_images WHERE product_id = p.id AND is_primary = 1 LIMIT 1) AS image
              FROM products p
+             INNER JOIN new_arrivals na ON na.product_id = p.id
              LEFT JOIN brands b ON b.id = p.brand_id
-             WHERE p.status = ? AND p.is_new_arrival = 1
-             ORDER BY p.created_at DESC
+             WHERE p.status = ?
+             ORDER BY na.sort_order ASC, p.created_at DESC
              LIMIT 8',
             ['published']
         );
@@ -55,40 +56,107 @@ class HomeController extends BaseController
             ['published']
         );
 
-        // Fetch top-level categories
-        $categories = $this->db->fetchAll(
+        // Fetch categories for "Shop by Collection" section (keep this as categories with show_in_collections)
+        $collectionCategories = $this->db->fetchAll(
             'SELECT id, name, slug, image, description
              FROM categories
-             WHERE parent_id IS NULL AND is_active = 1
+             WHERE show_in_collections = 1 AND is_active = 1
              ORDER BY sort_order
              LIMIT 6'
         );
 
-        // Fetch categories marked as featured offer
-        $offerCategories = $this->db->fetchAll(
-            'SELECT id, name, slug, image, description
-             FROM categories
-             WHERE is_active = 1 AND is_featured = 1
-             ORDER BY sort_order
-             LIMIT 4'
-        );
+        // Fetch Current Offers
+        $currentOffers = [];
+        try {
+            $currentOffers = $this->db->fetchAll(
+                'SELECT id, title, discount_text, link, image, null AS category_name, null AS category_slug
+                 FROM current_offers
+                 WHERE is_active = 1
+                 ORDER BY sort_order ASC
+                 LIMIT 4'
+            );
+            foreach ($currentOffers as &$offer) {
+                // Fetch products for this offer
+                $offer['products_list'] = $this->db->fetchAll(
+                    "SELECT p.id, p.name, p.slug, p.base_price, p.sale_price, p.badge,
+                            p.average_rating, p.review_count, p.is_new_arrival, p.is_best_seller,
+                            b.name AS brand_name,
+                            (SELECT url FROM product_images WHERE product_id = p.id AND is_primary = 1 LIMIT 1) AS image
+                     FROM products p
+                     LEFT JOIN brands b ON b.id = p.brand_id
+                     JOIN current_offer_products cop ON cop.product_id = p.id
+                     WHERE cop.offer_id = ? AND p.status = 'published'
+                     ORDER BY p.created_at DESC",
+                    [$offer['id']]
+                );
+            }
+        } catch (\Exception $e) {}
+        
+        $offerCategories = []; // Not used anymore if currentOffers works
+
+        // Fetch Best Collections
+        $bestCollections = [];
+        try {
+            $bestCollections = $this->db->fetchAll(
+                'SELECT c.*
+                 FROM collections c
+                 WHERE c.is_active = 1
+                 ORDER BY c.sort_order ASC, c.created_at DESC
+                 LIMIT 5'
+            );
+            foreach ($bestCollections as &$col) {
+                // Fetch products for this collection
+                $col['products_list'] = $this->db->fetchAll(
+                    "SELECT p.id, p.name, p.slug, p.base_price, p.sale_price, p.badge,
+                            p.average_rating, p.review_count, p.is_new_arrival, p.is_best_seller,
+                            b.name AS brand_name,
+                            (SELECT url FROM product_images WHERE product_id = p.id AND is_primary = 1 LIMIT 1) AS image
+                     FROM products p
+                     LEFT JOIN brands b ON b.id = p.brand_id
+                     JOIN collection_products cp ON cp.product_id = p.id
+                     WHERE cp.collection_id = ? AND p.status = 'published'
+                     ORDER BY p.created_at DESC",
+                    [$col['id']]
+                );
+            }
+        } catch (\Exception $e) {}
 
         $pageTitle       = 'Aadeo Vibes — Premium Fashion Store India';
         $pageDescription = 'Shop premium clothing, ethnic wear, western fashion and accessories at Aadeo Vibes. Free shipping above ₹999.';
 
-        // Fetch sliders (table: sliders, columns: image, link, button_text, subtitle)
-        $sliders = $this->db->fetchAll('SELECT * FROM sliders WHERE is_active = 1 ORDER BY sort_order ASC');
+        // Fetch sliders (try hero_sliders table first, fallback to sliders)
+        $sliders = [];
+        try {
+            $sliders = $this->db->fetchAll('SELECT *, image_path AS image FROM hero_sliders WHERE is_active = 1 ORDER BY sort_order ASC');
+        } catch (\Exception $e) {
+            try {
+                $sliders = $this->db->fetchAll('SELECT * FROM sliders WHERE is_active = 1 ORDER BY sort_order ASC');
+            } catch (\Exception $e2) {
+                // No sliders table
+            }
+        }
 
-        // Fetch homepage settings
-        $settingsRaw = $this->db->fetchAll("SELECT `key`, `value` FROM settings WHERE `key` LIKE 'home_%'");
-        $homeSettings = [];
+        // Fetch testimonials
+        $testimonials = [];
+        try {
+            $testimonials = $this->db->fetchAll('SELECT * FROM testimonials WHERE is_active = 1 ORDER BY sort_order ASC, created_at DESC');
+        } catch (\Exception $e) {
+            // Table might not exist yet
+        }
+
+        // Fetch all homepage settings
+        $settingsRaw = $this->db->fetchAll("SELECT `key`, `value` FROM settings");
+        $homeSettings   = [];
+        $siteSettings   = [];
         foreach ($settingsRaw as $row) {
             $homeSettings[$row['key']] = $row['value'];
+            $siteSettings[$row['key']] = $row['value'];
         }
 
         $this->render('customer/home/index', compact(
-            'featured', 'newArrivals', 'bestSellers', 'categories', 'offerCategories',
-            'sliders', 'homeSettings', 'pageTitle', 'pageDescription'
+            'featured', 'newArrivals', 'bestSellers', 'collectionCategories',
+            'currentOffers', 'offerCategories', 'bestCollections',
+            'sliders', 'testimonials', 'homeSettings', 'siteSettings', 'pageTitle', 'pageDescription'
         ));
     }
 }

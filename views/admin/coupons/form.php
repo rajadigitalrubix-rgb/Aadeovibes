@@ -3,20 +3,9 @@
  * Admin Coupon Form View
  */
 require VIEWS_PATH . '/admin/layouts/header.php';
-require VIEWS_PATH . '/admin/layouts/sidebar.php';
 ?>
 
-<main class="admin-main">
-    <header class="admin-topbar">
-        <div class="admin-topbar__search">
-            <!-- Search placeholder -->
-        </div>
-        <div class="admin-topbar__actions">
-            <span>Admin</span>
-        </div>
-    </header>
 
-    <div class="admin-content">
         <div style="margin-bottom: var(--space-4);">
             <a href="/admin/coupons" style="color: var(--color-gray-600); text-decoration: none;">&larr; Back to Coupons</a>
         </div>
@@ -80,7 +69,4 @@ require VIEWS_PATH . '/admin/layouts/sidebar.php';
                 <button type="submit" class="btn btn--primary">Create Coupon</button>
             </form>
         </div>
-    </div>
-</main>
-
-<?php require VIEWS_PATH . '/admin/layouts/footer.php'; ?>
+    <?php require VIEWS_PATH . '/admin/layouts/footer.php'; ?>

@@ -43,7 +43,7 @@ class ReturnController extends BaseController
         $action = $_POST['action'] ?? '';
         
         if ($action === 'refund') {
-            $this->db->update("UPDATE orders SET status = 'refunded', updated_at = NOW() WHERE id = ?", [$id]);
+            $this->db->execute("UPDATE orders SET status = 'refunded', updated_at = NOW() WHERE id = ?", [$id]);
             $this->flash('success', 'Order marked as refunded.');
         } else {
             $this->flash('error', 'Invalid action.');

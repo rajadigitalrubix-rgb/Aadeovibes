@@ -41,8 +41,17 @@ class CategoryController extends BaseController
         // Fetch potential parents
         $parents = $this->db->fetchAll('SELECT id, name FROM categories WHERE parent_id IS NULL ORDER BY name');
         
+        $products = $this->db->fetchAll(
+            "SELECT p.id, p.name, c.name AS category_name
+             FROM products p
+             LEFT JOIN categories c ON c.id = p.category_id
+             WHERE p.status = 'published'
+             ORDER BY c.name, p.name"
+        );
+        $assignedIds = [];
+        
         $pageTitle = 'Add Category';
-        $this->render('admin/categories/form', compact('pageTitle', 'parents'));
+        $this->render('admin/categories/form', compact('pageTitle', 'parents', 'products', 'assignedIds'));
     }
 
     public function store(): void
@@ -54,6 +63,10 @@ class CategoryController extends BaseController
         $parentId = !empty($_POST['parent_id']) ? (int)$_POST['parent_id'] : null;
         $description = trim($_POST['description'] ?? '');
         $isActive = isset($_POST['is_active']) ? 1 : 0;
+        $showInCollections = isset($_POST['show_in_collections']) ? 1 : 0;
+        $showInOffers = isset($_POST['show_in_offers']) ? 1 : 0;
+        $showInBestSellers = isset($_POST['show_in_best_sellers']) ? 1 : 0;
+        $productIds = array_map('intval', $_POST['product_ids'] ?? []);
         
         if (empty($name) || empty($slug)) {
             $this->flash('error', 'Name and slug are required.');
@@ -67,9 +80,20 @@ class CategoryController extends BaseController
 
         try {
             $this->db->insert(
-                'INSERT INTO categories (name, slug, parent_id, description, is_active) VALUES (?, ?, ?, ?, ?)',
-                [$name, $slug, $parentId, $description, $isActive]
+                'INSERT INTO categories (name, slug, parent_id, description, is_active, show_in_collections, show_in_offers, show_in_best_sellers) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+                [$name, $slug, $parentId, $description, $isActive, $showInCollections, $showInOffers, $showInBestSellers]
             );
+            $categoryId = (int)$this->db->getPdo()->lastInsertId();
+
+            foreach ($productIds as $pid) {
+                if ($pid > 0) {
+                    $this->db->insert(
+                        "INSERT IGNORE INTO category_product (category_id, product_id) VALUES (?, ?)",
+                        [$categoryId, $pid]
+                    );
+                }
+            }
+
             $this->flash('success', 'Category created successfully.');
             $this->redirect('/admin/categories');
         } catch (\Exception $e) {
@@ -88,8 +112,18 @@ class CategoryController extends BaseController
 
         $parents = $this->db->fetchAll('SELECT id, name FROM categories WHERE parent_id IS NULL AND id != ? ORDER BY name', [$id]);
         
+        $products = $this->db->fetchAll(
+            "SELECT p.id, p.name, c.name AS category_name
+             FROM products p
+             LEFT JOIN categories c ON c.id = p.category_id
+             WHERE p.status = 'published'
+             ORDER BY c.name, p.name"
+        );
+        $assigned = $this->db->fetchAll("SELECT product_id FROM category_product WHERE category_id = ?", [$id]);
+        $assignedIds = array_column($assigned, 'product_id');
+
         $pageTitle = 'Edit Category';
-        $this->render('admin/categories/form', compact('pageTitle', 'category', 'parents'));
+        $this->render('admin/categories/form', compact('pageTitle', 'category', 'parents', 'products', 'assignedIds'));
     }
 
     public function update(int $id): void
@@ -101,6 +135,10 @@ class CategoryController extends BaseController
         $parentId = !empty($_POST['parent_id']) ? (int)$_POST['parent_id'] : null;
         $description = trim($_POST['description'] ?? '');
         $isActive = isset($_POST['is_active']) ? 1 : 0;
+        $showInCollections = isset($_POST['show_in_collections']) ? 1 : 0;
+        $showInOffers = isset($_POST['show_in_offers']) ? 1 : 0;
+        $showInBestSellers = isset($_POST['show_in_best_sellers']) ? 1 : 0;
+        $productIds = array_map('intval', $_POST['product_ids'] ?? []);
         
         if (empty($name) || empty($slug)) {
             $this->flash('error', 'Name and slug are required.');
@@ -109,9 +147,20 @@ class CategoryController extends BaseController
 
         try {
             $this->db->execute(
-                'UPDATE categories SET name = ?, slug = ?, parent_id = ?, description = ?, is_active = ?, updated_at = NOW() WHERE id = ?',
-                [$name, $slug, $parentId, $description, $isActive, $id]
+                'UPDATE categories SET name = ?, slug = ?, parent_id = ?, description = ?, is_active = ?, show_in_collections = ?, show_in_offers = ?, show_in_best_sellers = ?, updated_at = NOW() WHERE id = ?',
+                [$name, $slug, $parentId, $description, $isActive, $showInCollections, $showInOffers, $showInBestSellers, $id]
             );
+
+            $this->db->execute("DELETE FROM category_product WHERE category_id = ?", [$id]);
+            foreach ($productIds as $pid) {
+                if ($pid > 0) {
+                    $this->db->insert(
+                        "INSERT IGNORE INTO category_product (category_id, product_id) VALUES (?, ?)",
+                        [$id, $pid]
+                    );
+                }
+            }
+
             $this->flash('success', 'Category updated successfully.');
             $this->redirect('/admin/categories');
         } catch (\Exception $e) {

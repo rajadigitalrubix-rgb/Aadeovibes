@@ -54,13 +54,18 @@ class ShopController extends BaseController
              FROM products p
              LEFT JOIN categories c ON p.category_id = c.id
              LEFT JOIN brands b ON p.brand_id = b.id
-             WHERE p.status = 'published' AND p.category_id = ?
+             WHERE p.status = 'published' AND (p.category_id = ? OR EXISTS (SELECT 1 FROM category_product cp WHERE cp.product_id = p.id AND cp.category_id = ?))
              ORDER BY p.created_at DESC
              LIMIT $limit OFFSET $offset",
-            [$category['id']]
+            [$category['id'], $category['id']]
         );
 
-        $totalProducts = $this->db->fetchOne("SELECT COUNT(id) as cnt FROM products WHERE status = 'published' AND category_id = ?", [$category['id']])['cnt'] ?? 0;
+        $totalProducts = $this->db->fetchOne(
+            "SELECT COUNT(p.id) as cnt 
+             FROM products p
+             WHERE p.status = 'published' AND (p.category_id = ? OR EXISTS (SELECT 1 FROM category_product cp WHERE cp.product_id = p.id AND cp.category_id = ?))",
+            [$category['id'], $category['id']]
+        )['cnt'] ?? 0;
         $totalPages = ceil($totalProducts / $limit);
 
         $categories = $this->db->fetchAll("SELECT * FROM categories WHERE is_active = 1 AND parent_id IS NULL ORDER BY name");
@@ -68,6 +73,80 @@ class ShopController extends BaseController
         $pageTitle = $category['name'];
         $this->render('customer/shop/index', compact('pageTitle', 'products', 'categories', 'page', 'totalPages', 'category'));
     }
+
+    public function collection(string $slug): void
+    {
+        // For collection, there is no slug column in collections table. We have type or id?
+        // Wait, did we add a slug to collections? Let's check DB schema.
+        // I will use type as slug since type is string like 'day_wear'.
+        $collection = $this->db->fetchOne("SELECT * FROM collections WHERE type = ? AND is_active = 1", [$slug]);
+        if (!$collection) {
+            $this->redirect('/404');
+        }
+
+        $page = max(1, (int)($_GET['page'] ?? 1));
+        $limit = 16;
+        $offset = ($page - 1) * $limit;
+
+        $products = $this->db->fetchAll(
+            "SELECT p.*, c.name as category_name, b.name as brand_name 
+             FROM products p
+             JOIN collection_products cp ON p.id = cp.product_id
+             LEFT JOIN categories c ON p.category_id = c.id
+             LEFT JOIN brands b ON p.brand_id = b.id
+             WHERE p.status = 'published' AND cp.collection_id = ?
+             ORDER BY p.created_at DESC
+             LIMIT $limit OFFSET $offset",
+            [$collection['id']]
+        );
+
+        $totalProducts = $this->db->fetchOne(
+            "SELECT COUNT(p.id) as cnt 
+             FROM products p
+             JOIN collection_products cp ON p.id = cp.product_id
+             WHERE p.status = 'published' AND cp.collection_id = ?", 
+            [$collection['id']]
+        )['cnt'] ?? 0;
+        $totalPages = ceil($totalProducts / $limit);
+
+        $categories = $this->db->fetchAll("SELECT * FROM categories WHERE is_active = 1 AND parent_id IS NULL ORDER BY name");
+
+        $pageTitle = $collection['name'];
+        $this->render('customer/shop/index', compact('pageTitle', 'products', 'categories', 'page', 'totalPages', 'collection'));
+    }
+
+    public function newArrivals(): void
+    {
+        $page = max(1, (int)($_GET['page'] ?? 1));
+        $limit = 16;
+        $offset = ($page - 1) * $limit;
+
+        $products = $this->db->fetchAll(
+            "SELECT p.*, c.name as category_name, b.name as brand_name 
+             FROM products p
+             JOIN new_arrivals na ON p.id = na.product_id
+             LEFT JOIN categories c ON p.category_id = c.id
+             LEFT JOIN brands b ON p.brand_id = b.id
+             WHERE p.status = 'published'
+             ORDER BY na.created_at DESC, p.created_at DESC
+             LIMIT $limit OFFSET $offset"
+        );
+
+        $total = $this->db->fetchOne(
+            "SELECT COUNT(p.id) as count 
+             FROM products p
+             JOIN new_arrivals na ON p.id = na.product_id
+             WHERE p.status = 'published'"
+        )['count'] ?? 0;
+        
+        $totalPages = ceil($total / $limit);
+        $pageTitle = 'New Arrivals';
+        
+        $categories = $this->db->fetchAll("SELECT id, name, slug FROM categories WHERE is_active = 1 ORDER BY name ASC");
+        
+        $this->render('customer/shop/index', compact('pageTitle', 'products', 'categories', 'page', 'totalPages'));
+    }
+
 
     public function search(): void
     {

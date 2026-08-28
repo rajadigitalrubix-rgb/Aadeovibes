@@ -53,13 +53,27 @@ class ProductController extends BaseController
         $categoryId = !empty($_POST['category_id']) ? (int)$_POST['category_id'] : null;
         $brandId = !empty($_POST['brand_id']) ? (int)$_POST['brand_id'] : null;
         $sku = trim($_POST['sku'] ?? '');
-        $price = (float)($_POST['price'] ?? 0);
-        $compareAtPrice = !empty($_POST['compare_at_price']) ? (float)$_POST['compare_at_price'] : null;
+        $basePrice = (float)($_POST['base_price'] ?? 0);
+        $salePrice = !empty($_POST['sale_price']) ? (float)$_POST['sale_price'] : null;
+        $costPrice = !empty($_POST['cost_price']) ? (float)$_POST['cost_price'] : null;
         $description = trim($_POST['description'] ?? '');
-        $isActive = isset($_POST['is_active']) ? 1 : 0;
+        $shortDescription = trim($_POST['short_description'] ?? '');
+        $isActive = isset($_POST['is_active']) ? 'published' : 'draft';
         
-        if (empty($name) || empty($slug) || empty($sku) || $price <= 0) {
-            $this->flash('error', 'Name, slug, SKU, and a valid price are required.');
+        $material = trim($_POST['material'] ?? '');
+        $careInstructions = trim($_POST['care_instructions'] ?? '');
+        $weight = !empty($_POST['weight']) ? (float)$_POST['weight'] : null;
+        $taxRate = !empty($_POST['tax_rate']) ? (float)$_POST['tax_rate'] : 0.00;
+        $badge = trim($_POST['badge'] ?? '');
+        $seoTitle = trim($_POST['seo_title'] ?? '');
+        $seoDescription = trim($_POST['seo_description'] ?? '');
+        
+        $importantNotes = isset($_POST['important_notes']) && is_array($_POST['important_notes']) 
+            ? json_encode(array_values(array_filter($_POST['important_notes'], fn($v) => trim($v) !== '')))
+            : null;
+        
+        if (empty($name) || empty($slug) || empty($sku) || $basePrice <= 0) {
+            $this->flash('error', 'Name, slug, SKU, and a valid base price are required.');
             $this->redirect('/admin/products/create');
         }
 
@@ -71,9 +85,9 @@ class ProductController extends BaseController
             $this->db->pdo->beginTransaction();
 
             $this->db->insert(
-                'INSERT INTO products (category_id, brand_id, name, slug, sku, description, price, compare_at_price, is_active) 
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-                [$categoryId, $brandId, $name, $slug, $sku, $description, $price, $compareAtPrice, $isActive]
+                'INSERT INTO products (category_id, brand_id, name, slug, sku, important_notes, short_description, description, base_price, sale_price, cost_price, status, material, care_instructions, weight, tax_rate, badge, seo_title, seo_description) 
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                [$categoryId, $brandId, $name, $slug, $sku, $importantNotes, $shortDescription, $description, $basePrice, $salePrice, $costPrice, $isActive, $material, $careInstructions, $weight, $taxRate, $badge, $seoTitle, $seoDescription]
             );
             $productId = (int)$this->db->pdo->lastInsertId();
 
@@ -123,20 +137,34 @@ class ProductController extends BaseController
         $categoryId = !empty($_POST['category_id']) ? (int)$_POST['category_id'] : null;
         $brandId = !empty($_POST['brand_id']) ? (int)$_POST['brand_id'] : null;
         $sku = trim($_POST['sku'] ?? '');
-        $price = (float)($_POST['price'] ?? 0);
-        $compareAtPrice = !empty($_POST['compare_at_price']) ? (float)$_POST['compare_at_price'] : null;
+        $basePrice = (float)($_POST['base_price'] ?? 0);
+        $salePrice = !empty($_POST['sale_price']) ? (float)$_POST['sale_price'] : null;
+        $costPrice = !empty($_POST['cost_price']) ? (float)$_POST['cost_price'] : null;
         $description = trim($_POST['description'] ?? '');
-        $isActive = isset($_POST['is_active']) ? 1 : 0;
+        $shortDescription = trim($_POST['short_description'] ?? '');
+        $isActive = isset($_POST['is_active']) ? 'published' : 'draft';
         
-        if (empty($name) || empty($slug) || empty($sku) || $price <= 0) {
-            $this->flash('error', 'Name, slug, SKU, and a valid price are required.');
+        $material = trim($_POST['material'] ?? '');
+        $careInstructions = trim($_POST['care_instructions'] ?? '');
+        $weight = !empty($_POST['weight']) ? (float)$_POST['weight'] : null;
+        $taxRate = !empty($_POST['tax_rate']) ? (float)$_POST['tax_rate'] : 0.00;
+        $badge = trim($_POST['badge'] ?? '');
+        $seoTitle = trim($_POST['seo_title'] ?? '');
+        $seoDescription = trim($_POST['seo_description'] ?? '');
+        
+        $importantNotes = isset($_POST['important_notes']) && is_array($_POST['important_notes']) 
+            ? json_encode(array_values(array_filter($_POST['important_notes'], fn($v) => trim($v) !== '')))
+            : null;
+        
+        if (empty($name) || empty($slug) || empty($sku) || $basePrice <= 0) {
+            $this->flash('error', 'Name, slug, SKU, and a valid base price are required.');
             $this->redirect("/admin/products/$id/edit");
         }
 
         try {
             $this->db->execute(
-                'UPDATE products SET category_id = ?, brand_id = ?, name = ?, slug = ?, sku = ?, description = ?, price = ?, compare_at_price = ?, is_active = ?, updated_at = NOW() WHERE id = ?',
-                [$categoryId, $brandId, $name, $slug, $sku, $description, $price, $compareAtPrice, $isActive, $id]
+                'UPDATE products SET category_id = ?, brand_id = ?, name = ?, slug = ?, sku = ?, important_notes = ?, short_description = ?, description = ?, base_price = ?, sale_price = ?, cost_price = ?, status = ?, material = ?, care_instructions = ?, weight = ?, tax_rate = ?, badge = ?, seo_title = ?, seo_description = ?, updated_at = NOW() WHERE id = ?',
+                [$categoryId, $brandId, $name, $slug, $sku, $importantNotes, $shortDescription, $description, $basePrice, $salePrice, $costPrice, $isActive, $material, $careInstructions, $weight, $taxRate, $badge, $seoTitle, $seoDescription, $id]
             );
             $this->flash('success', 'Product updated successfully.');
             $this->redirect('/admin/products');
