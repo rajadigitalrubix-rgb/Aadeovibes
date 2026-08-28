@@ -645,31 +645,19 @@ function productCard(array $p, $ctrl): string {
             </p>
         </div>
 
-        <div class="offers-wrapper" style="display: flex; flex-direction: column; gap: 3rem;">
+        <div class="category-grid">
             <?php foreach ($currentOffers as $offer): ?>
-            <div class="offer-block" style="background: #fff; border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
-                <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.5rem; border-bottom: 2px solid #F8F6F3; padding-bottom: 1rem;">
-                    <div>
-                        <h3 style="font-size: 1.8rem; font-weight: 800; color: #1B4D4D; margin-bottom: 0.25rem;">
-                            <?= htmlspecialchars($offer['title']) ?>
-                        </h3>
-                        <p style="color: #e63946; font-weight: 600; font-size: 1.1rem;">
-                            <?= htmlspecialchars($offer['discount_text']) ?>
-                        </p>
-                    </div>
-                    <a href="<?= htmlspecialchars($offer['link'] ?: '/offer/' . $offer['id']) ?>" class="btn btn--secondary btn--sm">Shop Offer</a>
+            <a href="<?= htmlspecialchars($offer['link'] ?: '/offer/' . $offer['id']) ?>" class="category-card" aria-label="<?= htmlspecialchars($offer['title']) ?>">
+                <img class="category-card__img"
+                     src="<?= htmlspecialchars($offer['image'] ?: '/assets/img/hero-collection.jpg') ?>"
+                     alt="<?= htmlspecialchars($offer['title']) ?>"
+                     loading="lazy" width="300" height="400">
+                <div class="category-card__overlay" aria-hidden="true"></div>
+                <div class="category-card__content">
+                    <div class="category-card__name"><?= htmlspecialchars($offer['title']) ?></div>
+                    <div class="category-card__count"><?= htmlspecialchars($offer['discount_text']) ?></div>
                 </div>
-
-                <?php if (!empty($offer['products_list'])): ?>
-                <div class="product-grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
-                    <?php foreach ($offer['products_list'] as $p): ?>
-                        <?= productCard($p, $this) ?>
-                    <?php endforeach; ?>
-                </div>
-                <?php else: ?>
-                    <p style="color: #6b7280;">No products selected for this offer yet.</p>
-                <?php endif; ?>
-            </div>
+            </a>
             <?php endforeach; ?>
         </div>
     </div>
@@ -689,20 +677,20 @@ function productCard(array $p, $ctrl): string {
             </div>
         </div>
         
-        <div style="display: flex; flex-direction: column; gap: 3rem;">
+        <div class="category-grid">
             <?php foreach ($bestCollections as $col): ?>
             <?php if (!empty($col['products_list'])): ?>
-            <div style="margin-bottom: 2rem;">
-                <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #1B4D4D; border-bottom: 2px solid #F1ECE5; padding-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: baseline;">
-                    <?= htmlspecialchars($col['name']) ?>
-                    <a href="/collection/<?= htmlspecialchars($col['slug']) ?>" style="font-size: 0.9rem; font-weight: 500; color: #6b7280;">View All</a>
-                </h3>
-                <div class="product-grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
-                    <?php foreach ($col['products_list'] as $product): ?>
-                        <?= productCard($product, $this) ?>
-                    <?php endforeach; ?>
+            <a href="/collection/<?= htmlspecialchars($col['slug']) ?>" class="category-card" aria-label="<?= htmlspecialchars($col['name']) ?>">
+                <img class="category-card__img"
+                     src="/assets/img/hero-collection.jpg"
+                     alt="<?= htmlspecialchars($col['name']) ?>"
+                     loading="lazy" width="300" height="400">
+                <div class="category-card__overlay" aria-hidden="true"></div>
+                <div class="category-card__content">
+                    <div class="category-card__name"><?= htmlspecialchars($col['name']) ?></div>
+                    <div class="category-card__count">Explore →</div>
                 </div>
-            </div>
+            </a>
             <?php endif; ?>
             <?php endforeach; ?>
         </div>

@@ -60,7 +60,7 @@ class HomeController extends BaseController
             'SELECT c.id, c.name, c.slug, c.image, c.description,
                     (SELECT COUNT(*) FROM category_product cp JOIN products p ON p.id = cp.product_id WHERE cp.category_id = c.id AND p.status = "published") as product_count
              FROM categories c
-             WHERE c.show_in_collections = 1 AND c.is_active = 1
+             WHERE c.show_in_collections = 1 AND c.is_active = 1 AND (c.parent_id IS NULL OR c.parent_id = 0)
              HAVING product_count > 0
              ORDER BY c.sort_order'
         );
