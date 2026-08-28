@@ -21,11 +21,10 @@ class NewArrivalController extends BaseController
     public function index(): void
     {
         $products = $this->db->fetchAll(
-            "SELECT p.id, p.name, c.name AS category_name, p.status
+            "SELECT p.id, p.name, p.status
              FROM products p
-             LEFT JOIN categories c ON c.id = p.category_id
              WHERE p.status = 'published'
-             ORDER BY c.name, p.name"
+             ORDER BY p.name"
         );
         
         $assigned = $this->db->fetchAll("SELECT product_id FROM new_arrivals");

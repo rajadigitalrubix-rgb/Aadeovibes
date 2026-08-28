@@ -36,11 +36,10 @@ class CollectionController extends BaseController
     public function create(): void
     {
         $products = $this->db->fetchAll(
-            "SELECT p.id, p.name, c.name AS category_name
+            "SELECT p.id, p.name
              FROM products p
-             LEFT JOIN categories c ON c.id = p.category_id
              WHERE p.status = 'published'
-             ORDER BY c.name, p.name"
+             ORDER BY p.name"
         );
 
         $pageTitle = 'Create Collection';
@@ -93,11 +92,10 @@ class CollectionController extends BaseController
         }
 
         $products = $this->db->fetchAll(
-            "SELECT p.id, p.name, c.name AS category_name
+            "SELECT p.id, p.name
              FROM products p
-             LEFT JOIN categories c ON c.id = p.category_id
              WHERE p.status = 'published'
-             ORDER BY c.name, p.name"
+             ORDER BY p.name"
         );
 
         $assignedIds = array_column(

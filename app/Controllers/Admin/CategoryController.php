@@ -42,11 +42,10 @@ class CategoryController extends BaseController
         $parents = $this->db->fetchAll('SELECT id, name FROM categories WHERE parent_id IS NULL ORDER BY name');
         
         $products = $this->db->fetchAll(
-            "SELECT p.id, p.name, c.name AS category_name
+            "SELECT p.id, p.name
              FROM products p
-             LEFT JOIN categories c ON c.id = p.category_id
              WHERE p.status = 'published'
-             ORDER BY c.name, p.name"
+             ORDER BY p.name"
         );
         $assignedIds = [];
         
@@ -113,11 +112,10 @@ class CategoryController extends BaseController
         $parents = $this->db->fetchAll('SELECT id, name FROM categories WHERE parent_id IS NULL AND id != ? ORDER BY name', [$id]);
         
         $products = $this->db->fetchAll(
-            "SELECT p.id, p.name, c.name AS category_name
+            "SELECT p.id, p.name
              FROM products p
-             LEFT JOIN categories c ON c.id = p.category_id
              WHERE p.status = 'published'
-             ORDER BY c.name, p.name"
+             ORDER BY p.name"
         );
         $assigned = $this->db->fetchAll("SELECT product_id FROM category_product WHERE category_id = ?", [$id]);
         $assignedIds = array_column($assigned, 'product_id');

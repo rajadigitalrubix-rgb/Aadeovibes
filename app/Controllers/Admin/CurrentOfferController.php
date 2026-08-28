@@ -37,11 +37,10 @@ class CurrentOfferController extends BaseController
     {
         $categories = $this->db->fetchAll("SELECT id, name FROM categories ORDER BY name");
         $products   = $this->db->fetchAll(
-            "SELECT p.id, p.name, c.name AS category_name
+            "SELECT p.id, p.name
              FROM products p
-             LEFT JOIN categories c ON c.id = p.category_id
              WHERE p.status = 'published'
-             ORDER BY c.name, p.name"
+             ORDER BY p.name"
         );
 
         $assignedIds = [];
@@ -109,11 +108,10 @@ class CurrentOfferController extends BaseController
 
         $categories = $this->db->fetchAll("SELECT id, name FROM categories ORDER BY name");
         $products   = $this->db->fetchAll(
-            "SELECT p.id, p.name, c.name AS category_name
+            "SELECT p.id, p.name
              FROM products p
-             LEFT JOIN categories c ON c.id = p.category_id
              WHERE p.status = 'published'
-             ORDER BY c.name, p.name"
+             ORDER BY p.name"
         );
 
         $assigned = $this->db->fetchAll("SELECT product_id FROM current_offer_products WHERE offer_id = ?", [$id]);

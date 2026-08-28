@@ -58,10 +58,12 @@ class HomeController extends BaseController
 
         // Fetch categories for "Shop by Collection" section (keep this as categories with show_in_collections)
         $collectionCategories = $this->db->fetchAll(
-            'SELECT id, name, slug, image, description
-             FROM categories
-             WHERE show_in_collections = 1 AND is_active = 1
-             ORDER BY sort_order'
+            'SELECT c.id, c.name, c.slug, c.image, c.description,
+                    (SELECT COUNT(*) FROM category_product cp JOIN products p ON p.id = cp.product_id WHERE cp.category_id = c.id AND p.status = "published") as product_count
+             FROM categories c
+             WHERE c.show_in_collections = 1 AND c.is_active = 1
+             HAVING product_count > 0
+             ORDER BY c.sort_order'
         );
 
         // Fetch Current Offers
@@ -88,6 +90,11 @@ class HomeController extends BaseController
                     [$offer['id']]
                 );
             }
+            unset($offer);
+
+            $currentOffers = array_filter($currentOffers, function($o) {
+                return !empty($o['products_list']);
+            });
         } catch (\Exception $e) {}
         
         $offerCategories = []; // Not used anymore if currentOffers works
@@ -116,6 +123,11 @@ class HomeController extends BaseController
                     [$col['id']]
                 );
             }
+            unset($col);
+
+            $bestCollections = array_filter($bestCollections, function($c) {
+                return !empty($c['products_list']);
+            });
         } catch (\Exception $e) {}
 
         $pageTitle       = 'Aadeo Vibes — Premium Fashion Store India';

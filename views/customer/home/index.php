@@ -715,7 +715,7 @@ function productCard(array $p, $ctrl): string {
 <!-- ============================================================
      CATEGORIES SECTION
      ============================================================ -->
-<?php if (!empty($categories)): ?>
+<?php if (!empty($collectionCategories)): ?>
 <section class="section" aria-labelledby="categories-heading">
     <div class="container">
         <div class="section-header">
@@ -726,7 +726,7 @@ function productCard(array $p, $ctrl): string {
             <a href="/shop" class="section-header__view-all">View all →</a>
         </div>
         <div class="category-grid">
-            <?php foreach ($categories as $cat): ?>
+            <?php foreach ($collectionCategories as $cat): ?>
             <a href="/category/<?= htmlspecialchars($cat['slug']) ?>" class="category-card" aria-label="<?= htmlspecialchars($cat['name']) ?>">
                 <img class="category-card__img"
                      src="<?= htmlspecialchars($cat['image'] ?: '/assets/img/hero-collection.jpg') ?>"
