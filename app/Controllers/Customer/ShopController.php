@@ -168,18 +168,16 @@ class ShopController extends BaseController
              (SELECT cat.name FROM categories cat JOIN category_product cp ON cp.category_id = cat.id WHERE cp.product_id = p.id LIMIT 1) as category_name, 
              b.name as brand_name 
              FROM products p
-             JOIN new_arrivals na ON p.id = na.product_id
              LEFT JOIN brands b ON p.brand_id = b.id
-             WHERE p.status = 'published'
-             ORDER BY na.created_at DESC, p.created_at DESC
+             WHERE p.status = 'published' AND p.is_new_arrival = 1
+             ORDER BY p.created_at DESC
              LIMIT $limit OFFSET $offset"
         );
 
         $total = $this->db->fetchOne(
             "SELECT COUNT(p.id) as count 
              FROM products p
-             JOIN new_arrivals na ON p.id = na.product_id
-             WHERE p.status = 'published'"
+             WHERE p.status = 'published' AND p.is_new_arrival = 1"
         )['count'] ?? 0;
         
         $totalPages = ceil($total / $limit);

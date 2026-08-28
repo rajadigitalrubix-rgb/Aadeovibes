@@ -635,7 +635,7 @@ function productCard(array $p, $ctrl): string {
 <?php if (!empty($currentOffers)): ?>
 <section class="offers-section" aria-labelledby="offers-heading">
     <div class="container">
-        <div class="offers-section__header">
+        <div class="offers-section__header" style="text-align: center;">
             <div class="offers-section__eyebrow">🔥 Limited Time</div>
             <h2 class="offers-section__title" id="offers-heading">
                 <?= htmlspecialchars($homeSettings['home_current_offers_title'] ?? 'Current Offers') ?>
@@ -670,8 +670,8 @@ function productCard(array $p, $ctrl): string {
 <?php if (!empty($bestCollections)): ?>
 <section class="best-coll section-padding" style="background: #fff; padding: 5rem 0;">
     <div class="container">
-        <div class="section-header">
-            <div class="section-header__left">
+        <div class="section-header" style="text-align: center; justify-content: center;">
+            <div class="section-header__left" style="width: 100%;">
                 <p class="section-header__eyebrow">Handpicked For You</p>
                 <h2 class="section-header__title">Best Collection</h2>
             </div>
@@ -679,7 +679,6 @@ function productCard(array $p, $ctrl): string {
         
         <div class="category-grid">
             <?php foreach ($bestCollections as $col): ?>
-            <?php if (!empty($col['products_list'])): ?>
             <a href="/collection/<?= htmlspecialchars($col['slug']) ?>" class="category-card" aria-label="<?= htmlspecialchars($col['name']) ?>">
                 <img class="category-card__img"
                      src="/assets/img/hero-collection.jpg"
@@ -691,7 +690,6 @@ function productCard(array $p, $ctrl): string {
                     <div class="category-card__count">Explore →</div>
                 </div>
             </a>
-            <?php endif; ?>
             <?php endforeach; ?>
         </div>
     </div>
@@ -704,12 +702,11 @@ function productCard(array $p, $ctrl): string {
 <?php if (!empty($collectionCategories)): ?>
 <section class="section" aria-labelledby="categories-heading">
     <div class="container">
-        <div class="section-header">
-            <div class="section-header__left">
+        <div class="section-header" style="text-align: center; justify-content: center;">
+            <div class="section-header__left" style="width: 100%;">
                 <p class="section-header__eyebrow">Browse by Category</p>
-                <h2 class="section-header__title" id="categories-heading">Shop by Collection</h2>
+                <h2 class="section-header__title" id="categories-heading">Shop by Category</h2>
             </div>
-            <a href="/shop" class="section-header__view-all">View all →</a>
         </div>
         <div class="category-grid">
             <?php foreach ($collectionCategories as $cat): ?>
