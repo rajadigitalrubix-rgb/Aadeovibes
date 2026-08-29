@@ -526,6 +526,128 @@ function productCard(array $p, $ctrl): string {
 }
 .testimonial-card__name { color: #F8F6F3; font-weight: 700; font-size: 0.95rem; }
 .testimonial-card__location { color: rgba(248,246,243,0.6); font-size: 0.8rem; }
+
+/* ============================================================
+   LET'S TALK / CONTACT SECTION
+   ============================================================ */
+.contact-section {
+    background: linear-gradient(135deg, #1B4D4D 0%, #163E3E 100%);
+    padding: 6rem 0;
+}
+.contact-section__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+}
+@media (max-width: 900px) {
+    .contact-section__inner { grid-template-columns: 1fr; gap: 3rem; }
+}
+.contact-info-panel__eyebrow {
+    display: inline-block;
+    background: rgba(240,208,128,0.2);
+    color: #f0d080;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 1rem;
+}
+.contact-info-panel__title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    color: #F8F6F3;
+    margin-bottom: 1rem;
+    line-height: 1.15;
+}
+.contact-info-panel__desc {
+    color: rgba(248,246,243,0.75);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    font-size: 1rem;
+}
+.contact-details { display: flex; flex-direction: column; gap: 1.25rem; }
+.contact-detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+.contact-detail-item__icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+.contact-detail-item__label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: #f0d080;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+}
+.contact-detail-item__value {
+    color: rgba(248,246,243,0.9);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+/* Contact Form */
+.contact-form-panel {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 2.5rem;
+    backdrop-filter: blur(10px);
+}
+.contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+.contact-form__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+@media (max-width: 500px) { .contact-form__row { grid-template-columns: 1fr; } }
+.contact-form__field { display: flex; flex-direction: column; }
+.contact-form__input {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    color: #F8F6F3;
+    font-size: 0.95rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    width: 100%;
+    box-sizing: border-box;
+}
+.contact-form__input::placeholder { color: rgba(248,246,243,0.45); }
+.contact-form__input:focus {
+    border-color: #f0d080;
+    background: rgba(255,255,255,0.12);
+}
+.contact-form__select { cursor: pointer; }
+.contact-form__select option { background: #1B4D4D; color: #F8F6F3; }
+.contact-form__textarea { resize: vertical; min-height: 120px; }
+.contact-form__btn {
+    background: #f0d080;
+    color: #1B4D4D;
+    border: none;
+    border-radius: 10px;
+    padding: 1rem 2rem;
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.25s, transform 0.2s, box-shadow 0.2s;
+    align-self: flex-start;
+}
+.contact-form__btn:hover {
+    background: #e6c760;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(240,208,128,0.3);
+}
 </style>
 
 <!-- ============================================================
@@ -664,6 +786,35 @@ function productCard(array $p, $ctrl): string {
 </section>
 <?php endif; ?>
 
+<!-- SHOP BY CATEGORY moved here — right below Current Offers -->
+<?php if (!empty($collectionCategories)): ?>
+<section class="section" style="background: #fff; padding: 5rem 0;" aria-labelledby="categories-heading">
+    <div class="container">
+        <div class="section-header" style="text-align: center; justify-content: center;">
+            <div class="section-header__left" style="width: 100%;">
+                <p class="section-header__eyebrow">Browse by Category</p>
+                <h2 class="section-header__title" id="categories-heading">Shop by Category</h2>
+            </div>
+        </div>
+        <div class="category-grid">
+            <?php foreach ($collectionCategories as $cat): ?>
+            <a href="/category/<?= htmlspecialchars($cat['slug']) ?>" class="category-card" aria-label="<?= htmlspecialchars($cat['name']) ?>">
+                <img class="category-card__img"
+                     src="<?= htmlspecialchars($cat['image'] ?: '/assets/img/hero-collection.jpg') ?>"
+                     alt="<?= htmlspecialchars($cat['name']) ?>"
+                     loading="lazy" width="300" height="400">
+                <div class="category-card__overlay" aria-hidden="true"></div>
+                <div class="category-card__content">
+                    <div class="category-card__name"><?= htmlspecialchars($cat['name']) ?></div>
+                    <div class="category-card__count">Shop now →</div>
+                </div>
+            </a>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
+
 <!-- ============================================================
      BEST COLLECTIONS
      ============================================================ -->
@@ -695,38 +846,6 @@ function productCard(array $p, $ctrl): string {
     </div>
 </section>
 <?php endif; ?>
-
-<!-- ============================================================
-     CATEGORIES SECTION
-     ============================================================ -->
-<?php if (!empty($collectionCategories)): ?>
-<section class="section" aria-labelledby="categories-heading">
-    <div class="container">
-        <div class="section-header" style="text-align: center; justify-content: center;">
-            <div class="section-header__left" style="width: 100%;">
-                <p class="section-header__eyebrow">Browse by Category</p>
-                <h2 class="section-header__title" id="categories-heading">Shop by Category</h2>
-            </div>
-        </div>
-        <div class="category-grid">
-            <?php foreach ($collectionCategories as $cat): ?>
-            <a href="/category/<?= htmlspecialchars($cat['slug']) ?>" class="category-card" aria-label="<?= htmlspecialchars($cat['name']) ?>">
-                <img class="category-card__img"
-                     src="<?= htmlspecialchars($cat['image'] ?: '/assets/img/hero-collection.jpg') ?>"
-                     alt="<?= htmlspecialchars($cat['name']) ?>"
-                     loading="lazy" width="300" height="400">
-                <div class="category-card__overlay" aria-hidden="true"></div>
-                <div class="category-card__content">
-                    <div class="category-card__name"><?= htmlspecialchars($cat['name']) ?></div>
-                    <div class="category-card__count">Shop now →</div>
-                </div>
-            </a>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
-<?php endif; ?>
-
 
 
 <!-- ============================================================
@@ -845,6 +964,80 @@ function productCard(array $p, $ctrl): string {
                 </div>
             </article>
             <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     LET'S TALK — CONTACT SECTION (home page only)
+     ============================================================ -->
+<section class="contact-section" aria-labelledby="contact-heading">
+    <div class="container">
+        <div class="contact-section__inner">
+
+            <!-- Left: Info Panel -->
+            <div class="contact-info-panel">
+                <div class="contact-info-panel__eyebrow">📩 Get In Touch</div>
+                <h2 class="contact-info-panel__title" id="contact-heading">Let's Talk</h2>
+                <p class="contact-info-panel__desc">
+                    Reach out for any queries about orders, products, or anything else. We are here to help.
+                </p>
+                <div class="contact-details">
+                    <div class="contact-detail-item">
+                        <span class="contact-detail-item__icon">📞</span>
+                        <div>
+                            <div class="contact-detail-item__label">CALL US</div>
+                            <div class="contact-detail-item__value"><?= htmlspecialchars($siteSettings['contact_phone'] ?? '+91 9999999999') ?></div>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <span class="contact-detail-item__icon">✉️</span>
+                        <div>
+                            <div class="contact-detail-item__label">EMAIL</div>
+                            <div class="contact-detail-item__value"><?= htmlspecialchars($siteSettings['contact_email'] ?? 'hello@aadeovibes.com') ?></div>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <span class="contact-detail-item__icon">📍</span>
+                        <div>
+                            <div class="contact-detail-item__label">LOCATION</div>
+                            <div class="contact-detail-item__value"><?= htmlspecialchars(($siteSettings['contact_address'] ?? '') . ' ' . ($siteSettings['contact_city'] ?? 'India')) ?></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Contact Form -->
+            <div class="contact-form-panel">
+                <form class="contact-form" id="contactForm" action="/contact/send" method="POST" novalidate>
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken ?? '') ?>">
+                    <div class="contact-form__row">
+                        <div class="contact-form__field">
+                            <input type="text" name="name" id="cf_name" class="contact-form__input" placeholder="Your Name" required autocomplete="name">
+                        </div>
+                        <div class="contact-form__field">
+                            <input type="email" name="email" id="cf_email" class="contact-form__input" placeholder="Your Email" required autocomplete="email">
+                        </div>
+                    </div>
+                    <div class="contact-form__field">
+                        <select name="subject" id="cf_subject" class="contact-form__input contact-form__select">
+                            <option value="" disabled selected>Select Subject...</option>
+                            <option value="order">Order Enquiry</option>
+                            <option value="return">Return / Exchange</option>
+                            <option value="product">Product Query</option>
+                            <option value="wholesale">Wholesale / Bulk</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="contact-form__field">
+                        <textarea name="message" id="cf_message" class="contact-form__input contact-form__textarea" placeholder="Your Message..." required rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="contact-form__btn" id="contactSubmitBtn">
+                        SEND MESSAGE →
+                    </button>
+                </form>
+            </div>
+
         </div>
     </div>
 </section>

@@ -1,90 +1,10 @@
 <?php
 /**
  * Customer Layout — Footer partial
+ * $siteSettings is injected by BaseController::render()
  */
 ?>
 </main><!-- /#main-content -->
-
-<!-- ============================================================
-     CONTACT / LET'S TALK SECTION (before footer)
-     ============================================================ -->
-<section class="contact-section" aria-labelledby="contact-heading">
-    <div class="container">
-        <div class="contact-section__inner">
-
-            <!-- Left: Info Panel -->
-            <div class="contact-info-panel">
-                <div class="contact-info-panel__eyebrow">📩 Get In Touch</div>
-                <h2 class="contact-info-panel__title" id="contact-heading">Let's Talk</h2>
-                <p class="contact-info-panel__desc">
-                    Reach out for any queries about orders, products, or anything else. We are here to help.
-                </p>
-
-                <div class="contact-details">
-                    <div class="contact-detail-item">
-                        <span class="contact-detail-item__icon">📞</span>
-                        <div>
-                            <div class="contact-detail-item__label">CALL US</div>
-                            <div class="contact-detail-item__value">
-                                <?= htmlspecialchars($siteSettings['contact_phone'] ?? '+91 9999999999') ?>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="contact-detail-item">
-                        <span class="contact-detail-item__icon">✉️</span>
-                        <div>
-                            <div class="contact-detail-item__label">EMAIL</div>
-                            <div class="contact-detail-item__value">
-                                <?= htmlspecialchars($siteSettings['contact_email'] ?? 'hello@aadeovibes.com') ?>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="contact-detail-item">
-                        <span class="contact-detail-item__icon">📍</span>
-                        <div>
-                            <div class="contact-detail-item__label">LOCATION</div>
-                            <div class="contact-detail-item__value">
-                                <?= htmlspecialchars($siteSettings['contact_address'] ?? 'India') ?>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right: Contact Form -->
-            <div class="contact-form-panel">
-                <form class="contact-form" id="contactForm" action="/contact/send" method="POST" novalidate>
-                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken ?? '') ?>">
-                    <div class="contact-form__row">
-                        <div class="contact-form__field">
-                            <input type="text" name="name" id="cf_name" class="contact-form__input" placeholder="Your Name" required autocomplete="name">
-                        </div>
-                        <div class="contact-form__field">
-                            <input type="email" name="email" id="cf_email" class="contact-form__input" placeholder="Your Email" required autocomplete="email">
-                        </div>
-                    </div>
-                    <div class="contact-form__field">
-                        <select name="subject" id="cf_subject" class="contact-form__input contact-form__select">
-                            <option value="" disabled selected>Select Subject...</option>
-                            <option value="order">Order Enquiry</option>
-                            <option value="return">Return / Exchange</option>
-                            <option value="product">Product Query</option>
-                            <option value="wholesale">Wholesale / Bulk</option>
-                            <option value="other">Other</option>
-                        </select>
-                    </div>
-                    <div class="contact-form__field">
-                        <textarea name="message" id="cf_message" class="contact-form__input contact-form__textarea" placeholder="Your Message..." required rows="4"></textarea>
-                    </div>
-                    <button type="submit" class="contact-form__btn" id="contactSubmitBtn">
-                        SEND MESSAGE →
-                    </button>
-                </form>
-            </div>
-
-        </div>
-    </div>
-</section>
 
 <!-- ============================================================
      SITE FOOTER
@@ -109,7 +29,7 @@
                 <?php endif; ?>
 
                 <p class="footer-brand__desc">
-                    Premium fashion for every occasion. Discover curated collections that blend style, comfort &amp; quality.
+                    <?= htmlspecialchars($siteSettings['footer_tagline'] ?? 'Premium fashion for every occasion. Discover curated collections that blend style, comfort & quality.') ?>
                 </p>
 
                 <div class="footer-contact-list">

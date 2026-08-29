@@ -1,17 +1,15 @@
 <?php
 /**
  * Customer Layout — Header partial
- * Included in: views/customer/layouts/main.php
- *
- * Available vars:
- * - $currentUser (array|null)
- * - $csrfToken   (string)
- * - $cartCount   (int) — injected by BaseController
+ * Available vars: $currentUser, $csrfToken, $cartCount, $siteSettings (from BaseController)
  */
 
-$cartCount     = $_SESSION['cart_count'] ?? 0;
-$wishlistCount = $_SESSION['wishlist_count'] ?? 0;
-$siteSettings  = $_SESSION['site_settings'] ?? [];
+$cartCount        = $_SESSION['cart_count'] ?? 0;
+$wishlistCount    = $_SESSION['wishlist_count'] ?? 0;
+// $siteSettings is already injected by BaseController::render() — do NOT overwrite it
+if (empty($siteSettings)) {
+    $siteSettings = $_SESSION['site_settings'] ?? [];
+}
 $announcementText = $siteSettings['announcement_text'] ?? 'Free shipping on orders above ₹999 | Use code WELCOME10 for 10% off';
 ?>
 <!DOCTYPE html>
